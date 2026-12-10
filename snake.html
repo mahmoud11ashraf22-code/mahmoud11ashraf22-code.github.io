@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>سلم وثعبان — لعبة من تصميم محمود أشرف</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0b0b0d;color:#f5efe2;font-family:"Segoe UI",Tahoma,system-ui,sans-serif;user-select:none}
+#app{max-width:420px;margin:0 auto;padding:12px 12px 26px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+h1{margin:0;font-size:17px;letter-spacing:.06em;font-weight:800}
+h1 span{color:#e8b96a}
+.turn{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(232,220,192,.22);background:rgba(255,255,255,.04);white-space:nowrap}
+.board{position:relative;direction:ltr;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background:#101014;border:1px solid rgba(232,220,192,.14);border-radius:14px;padding:6px}
+.cell{position:relative;aspect-ratio:1;border-radius:5px;background:#15151b;display:flex;align-items:flex-start;justify-content:flex-end;padding:2px 3px;font-size:9px;color:rgba(232,220,192,.35)}
+.cell.lad{background:linear-gradient(180deg,rgba(127,208,192,.20),rgba(127,208,192,.06));color:#9fe0d4}
+.cell.snk{background:linear-gradient(180deg,rgba(226,120,120,.20),rgba(226,120,120,.06));color:#f0a6a6}
+.cell.last{outline:1px solid rgba(232,185,106,.7);outline-offset:-1px}
+.tok{position:absolute;width:46%;height:46%;border-radius:50%;bottom:4%;left:6%;box-shadow:0 2px 8px rgba(0,0,0,.5);transition:transform .18s}
+.tok.me{background:linear-gradient(180deg,#f5cf8d,#dca44a)}
+.tok.cpu{background:linear-gradient(180deg,#8fd6c8,#4a9e91);left:auto;right:6%}
+#dice{width:64px;height:64px;border-radius:16px;background:linear-gradient(180deg,#f5cf8d,#dca44a);color:#20180a;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(220,164,74,.22)}
+#dice.roll{animation:sh .35s ease}
+@keyframes sh{0%{transform:rotate(-9deg) scale(.94)}50%{transform:rotate(8deg) scale(1.06)}100%{transform:rotate(0) scale(1)}}
+.row{display:flex;align-items:center;gap:14px;margin-top:14px}
+#go{flex:1;border:0;cursor:pointer;background:linear-gradient(180deg,#f0c67c,#dca44a);color:#20180a;font-weight:800;font-size:15px;padding:15px 10px;border-radius:14px;letter-spacing:.04em}
+#go:disabled{opacity:.45}
+#log{margin-top:12px;font-size:12.5px;line-height:1.9;color:#c9c2b2;min-height:46px}
+#log b{color:#e8b96a}
+#ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(11,11,13,.94);z-index:9;text-align:center;padding:30px}
+#ov.hide{display:none}
+#ov p{margin:0;color:#c9c2b2;font-size:14px;line-height:1.9;max-width:300px}
+#ov .big{font-size:26px;font-weight:800;color:#e8b96a}
+#ov button{border:0;background:linear-gradient(180deg,#f0c67c,#dca44a);color:#20180a;font-weight:800;padding:13px 34px;border-radius:999px;font-size:15px;cursor:pointer}
+#credit{text-align:center;font-size:11px;color:rgba(232,220,192,.4);margin-top:16px;letter-spacing:.07em}
+#snd{position:fixed;bottom:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,220,192,.22);background:rgba(255,255,255,.05);color:#e8dcc0;font-size:15px;cursor:pointer;z-index:10}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>سلم <span>وثعبان</span></h1>
+    <div class="turn" id="turn">دورك</div>
+  </header>
+  <div class="board" id="board"></div>
+  <div class="row">
+    <div id="dice">١</div>
+    <button id="go">ارمي الزهر</button>
+  </div>
+  <div id="log">وصل ١٠٠ الأول يكسب. السلالم تطلعك والثعابين ترجعك.</div>
+  <div id="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+<div id="ov" class="hide"></div>
+<button id="snd" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+"use strict";
+var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function ar(n){ return String(n).split("").map(function(d){return AR[+d];}).join(""); }
+var LAD={4:14,9:31,20:38,28:84,40:59,51:67,63:81,71:91};
+var SNK={17:7,54:34,62:19,64:60,87:24,93:73,95:75,99:78};
+var board=document.getElementById("board");
+var cells={};
+function buildBoard(){
+  var html="";
+  for(var r=9;r>=0;r--){
+    var rowNums=[];
+    for(var c=0;c<10;c++){ rowNums.push(r*10+c+1); }
+    if(r%2===1) rowNums.reverse();
+    for(var k=0;k<10;k++){
+      var n=rowNums[k];
+      var cls="cell";
+      if(LAD[n]) cls+=" lad";
+      if(SNK[n]) cls+=" snk";
+      html+='<div class="'+cls+'" id="c'+n+'"><span>'+ar(n)+'</span></div>';
+    }
+  }
+  board.innerHTML=html;
+  for(var i=1;i<=100;i++) cells[i]=document.getElementById("c"+i);
+}
+buildBoard();
+var tokMe=document.createElement("i"), tokCpu=document.createElement("i");
+tokMe.className="tok me"; tokCpu.className="tok cpu";
+var pos={me:1, cpu:1}, busy=false, over=false;
+function place(){
+  var a=cells[pos.me], b=cells[pos.cpu];
+  if(a) a.appendChild(tokMe);
+  if(b) b.appendChild(tokCpu);
+  document.querySelectorAll(".cell.last").forEach(function(e){ e.classList.remove("last"); });
+  if(cells[pos.me]) cells[pos.me].classList.add("last");
+}
+place();
+var diceEl=document.getElementById("dice"), goBtn=document.getElementById("go"), turnEl=document.getElementById("turn"), logEl=document.getElementById("log");
+var actx=null, sndOn=true;
+function tone(f,d,t,v){
+  if(!sndOn) return;
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type=t||"triangle"; o.frequency.value=f; g.gain.value=v||0.05;
+    o.connect(g); g.connect(actx.destination);
+    var now=actx.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.0001, now+d);
+    o.start(now); o.stop(now+d+0.02);
+  }catch(e){}
+}
+document.getElementById("snd").addEventListener("click",function(){ sndOn=!sndOn; this.textContent=sndOn?"🔊":"🔇"; });
+function say(t){ logEl.innerHTML=t; }
+function roll(){
+  var r=Math.floor(Math.random()*6)+1;
+  diceEl.textContent=ar(r);
+  diceEl.classList.remove("roll");
+  void diceEl.offsetWidth;
+  diceEl.classList.add("roll");
+  tone(520+r*40,0.09,"square",0.045);
+  return r;
+}
+function move(who,r){
+  var from=pos[who], to=from+r;
+  if(to>100){
+    say(who==="me"?"الرقم كبير — محتاج <b>"+ar(100-from)+"</b> بالظبط":"الكمبيوتر رمى <b>"+ar(r)+"</b> — الرقم كبير عليه");
+    return false;
+  }
+  pos[who]=to;
+  var msg = (who==="me"?"رميت <b>"+ar(r)+"</b>":"الكمبيوتر رمى <b>"+ar(r)+"</b>");
+  if(LAD[to]){ pos[who]=LAD[to]; msg+=" — سلم! طلعت لـ<b>"+ar(LAD[to])+"</b>"; tone(760,0.16,"triangle",0.05); }
+  else if(SNK[to]){ pos[who]=SNK[to]; msg+=" — ثعبان! رجعت لـ<b>"+ar(SNK[to])+"</b>"; tone(200,0.22,"sawtooth",0.05); }
+  place();
+  say(msg);
+  if(pos[who]===100){ win(who); return false; }
+  return true;
+}
+function win(who){
+  over=true;
+  var ov=document.getElementById("ov");
+  ov.classList.remove("hide");
+  ov.innerHTML='<div class="big">'+(who==="me"?"كسبت! 🎉":"الكمبيوتر كسب")+'</div><p>'+(who==="me"?"وصلت ١٠٠ الأول.":"معلش، جرّب تاني — الزهر بيرمي معاك في الجولة الجديدة.")+'</p><button id="again">من جديد</button>';
+  document.getElementById("again").addEventListener("click",function(){ ov.classList.add("hide"); restart(); });
+  tone(who==="me"?880:220,0.35,"triangle",0.07);
+}
+function restart(){
+  pos={me:1,cpu:1}; over=false; busy=false;
+  place(); turnEl.textContent="دورك"; goBtn.disabled=false;
+  say("جولة جديدة. وصل ١٠٠ الأول يكسب.");
+  diceEl.textContent="١";
+}
+goBtn.addEventListener("click",function(){
+  if(busy||over) return;
+  busy=true; goBtn.disabled=true;
+  var r=roll();
+  setTimeout(function(){
+    var ok=move("me",r);
+    if(!ok||over){ busy=false; if(!over) goBtn.disabled=false; return; }
+    turnEl.textContent="دور الكمبيوتر";
+    setTimeout(function(){
+      var r2=roll();
+      setTimeout(function(){
+        var ok2=move("cpu",r2);
+        turnEl.textContent="دورك";
+        busy=false;
+        if(!over) goBtn.disabled=false;
+      },520);
+    },620);
+  },320);
+});
+})();
+</script>
+</body>
+</html>
