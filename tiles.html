@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>٢٠٤٨ — لعبة من تصميم محمود أشرف</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0b0b0d;color:#f5efe2;font-family:"Segoe UI",Tahoma,system-ui,sans-serif;user-select:none;overscroll-behavior:none}
+#app{max-width:420px;margin:0 auto;padding:14px 14px 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+h1{margin:0;font-size:18px;letter-spacing:.08em;font-weight:800}
+h1 span{color:#e8b96a}
+.scores{display:flex;gap:8px}
+.sc{background:rgba(255,255,255,.05);border:1px solid rgba(232,220,192,.18);border-radius:12px;padding:6px 12px;text-align:center;min-width:74px}
+.sc i{display:block;font-size:10px;color:rgba(232,220,192,.6);font-style:normal;letter-spacing:.06em}
+.sc b{font-size:16px;color:#e8b96a}
+#grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#101014;border:1px solid rgba(232,220,192,.13);border-radius:16px;padding:8px;touch-action:none}
+.t{aspect-ratio:1;border-radius:10px;background:#17171d;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#2a2a33;transition:background .12s,color .12s,transform .08s}
+.t.v2{background:#2b2b33;color:#e8dcc0}
+.t.v4{background:#3a352a;color:#f0e4c8}
+.t.v8{background:#5a4a2c;color:#fff3dc}
+.t.v16{background:#7a5f31;color:#fff6e6}
+.t.v32{background:#9a7434;color:#fff8ec}
+.t.v64{background:#b98a3c;color:#20180a}
+.t.v128{background:#d6a34a;color:#20180a;font-size:20px}
+.t.v256{background:#e3b25c;color:#20180a;font-size:20px}
+.t.v512{background:#eec272;color:#20180a;font-size:20px}
+.t.v1024{background:#f3cf8c;color:#20180a;font-size:17px}
+.t.v2048{background:linear-gradient(180deg,#f7d79b,#e8b96a);color:#20180a;font-size:17px;box-shadow:0 0 26px rgba(232,185,106,.45)}
+.t.pop{transform:scale(1.06)}
+#hint{margin-top:12px;font-size:12.5px;line-height:1.9;color:#c9c2b2}
+#new{margin-top:14px;width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,#f0c67c,#dca44a);color:#20180a;font-weight:800;font-size:15px;padding:14px;border-radius:14px;letter-spacing:.04em}
+#ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(11,11,13,.94);z-index:9;text-align:center;padding:30px}
+#ov.hide{display:none}
+#ov .big{font-size:26px;font-weight:800;color:#e8b96a}
+#ov p{margin:0;color:#c9c2b2;font-size:14px;line-height:1.9;max-width:300px}
+#ov button{border:0;background:linear-gradient(180deg,#f0c67c,#dca44a);color:#20180a;font-weight:800;padding:13px 34px;border-radius:999px;font-size:15px;cursor:pointer}
+#credit{text-align:center;font-size:11px;color:rgba(232,220,192,.4);margin-top:14px;letter-spacing:.07em}
+#snd{position:fixed;bottom:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,220,192,.22);background:rgba(255,255,255,.05);color:#e8dcc0;font-size:15px;cursor:pointer;z-index:10}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>٢٠<span>٤٨</span></h1>
+    <div class="scores">
+      <div class="sc"><i>النقط</i><b id="sc">٠</b></div>
+      <div class="sc"><i>أعلى</i><b id="bs">٠</b></div>
+    </div>
+  </header>
+  <div id="grid"></div>
+  <div id="hint">اسحب بإصبعك (أو استخدم أسهم الكيبورد). كل رقمين زي بعض يتجمعوا في رقم أكبر.</div>
+  <button id="new">لعبة جديدة</button>
+  <div id="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+<div id="ov" class="hide"></div>
+<button id="snd" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+"use strict";
+var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function ar(n){ return String(n).split("").map(function(d){return AR[+d];}).join(""); }
+var grid=document.getElementById("grid"), scEl=document.getElementById("sc"), bsEl=document.getElementById("bs"), ov=document.getElementById("ov");
+var cells=[], b=[], score=0, best=0, over=false, won=false;
+try{ best=parseInt(localStorage.getItem("tiles_best")||"0",10)||0; }catch(e){ best=0; }
+bsEl.textContent=ar(best);
+var actx=null, sndOn=true;
+function tone(f,d,t,v){
+  if(!sndOn) return;
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type=t||"triangle"; o.frequency.value=f; g.gain.value=v||0.05;
+    o.connect(g); g.connect(actx.destination);
+    var now=actx.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.0001, now+d);
+    o.start(now); o.stop(now+d+0.02);
+  }catch(e){}
+}
+document.getElementById("snd").addEventListener("click",function(){ sndOn=!sndOn; this.textContent=sndOn?"🔊":"🔇"; });
+for(var i=0;i<16;i++){ var d=document.createElement("div"); d.className="t"; grid.appendChild(d); cells.push(d); }
+function reset(){
+  b=[]; for(var i=0;i<16;i++) b.push(0);
+  score=0; over=false; won=false;
+  scEl.textContent=ar(0);
+  ov.classList.add("hide");
+  addTile(); addTile(); render();
+}
+function addTile(){
+  var free=[]; for(var i=0;i<16;i++) if(!b[i]) free.push(i);
+  if(!free.length) return;
+  var k=free[Math.floor(Math.random()*free.length)];
+  b[k]=Math.random()<0.9?2:4;
+  cells[k].classList.add("pop");
+  setTimeout(function(){ cells[k].classList.remove("pop"); }, 120);
+}
+function render(){
+  for(var i=0;i<16;i++){
+    var v=b[i], c=cells[i];
+    c.textContent = v?ar(v):"";
+    c.className = "t" + (v?(" v"+v):"");
+  }
+}
+function line(idx){
+  var out=[];
+  for(var i=0;i<4;i++) out.push(b[idx[i]]);
+  var arr=out.filter(function(x){return x;}), res=[];
+  for(var j=0;j<arr.length;j++){
+    if(arr[j]===arr[j+1]){ res.push(arr[j]*2); score+=arr[j]*2; if(arr[j]*2>=2048) won=true; j++; }
+    else res.push(arr[j]);
+  }
+  while(res.length<4) res.push(0);
+  var moved=false;
+  for(var k=0;k<4;k++){ if(b[idx[k]]!==res[k]) moved=true; b[idx[k]]=res[k]; }
+  return moved;
+}
+function rows(){ return [[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15]]; }
+function cols(){ return [[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15]]; }
+function move(dir){
+  if(over) return;
+  var moved=false;
+  var groups = (dir==="l"||dir==="r") ? rows() : cols();
+  for(var g=0;g<groups.length;g++){
+    var idx=groups[g].slice();
+    if(dir==="r"||dir==="d") idx.reverse();
+    if(line(idx)) moved=true;
+  }
+  if(moved){
+    addTile(); render();
+    scEl.textContent=ar(score);
+    if(score>best){ best=score; try{ localStorage.setItem("tiles_best",String(best)); }catch(e){} bsEl.textContent=ar(best); }
+    tone(360+Math.min(500,score*2),0.07,"triangle",0.04);
+    if(won){ end(true); return; }
+    if(!canMove()){ end(false); return; }
+  }
+}
+function canMove(){
+  for(var i=0;i<16;i++) if(!b[i]) return true;
+  for(var r=0;r<4;r++) for(var c=0;c<3;c++){ if(b[r*4+c]===b[r*4+c+1]) return true; }
+  for(var c2=0;c2<4;c2++) for(var r2=0;r2<3;r2++){ if(b[r2*4+c2]===b[(r2+1)*4+c2]) return true; }
+  return false;
+}
+function end(isWin){
+  over=true;
+  ov.classList.remove("hide");
+  ov.innerHTML='<div class="big">'+(isWin?"وصلت ٢٠٤٨! 🎉":"خلاص، مفيش حركة")+'</div><p>النقط: '+ar(score)+' · أعلى رقم: '+ar(best)+'</p><button id="again">من جديد</button>';
+  document.getElementById("again").addEventListener("click",reset);
+  tone(isWin?900:180,0.3,"triangle",0.06);
+}
+var sx=0, sy=0, tracking=false;
+grid.addEventListener("pointerdown",function(e){ sx=e.clientX; sy=e.clientY; tracking=true; });
+grid.addEventListener("pointerup",function(e){
+  if(!tracking) return; tracking=false;
+  var dx=e.clientX-sx, dy=e.clientY-sy;
+  if(Math.abs(dx)<22&&Math.abs(dy)<22) return;
+  if(Math.abs(dx)>Math.abs(dy)) move(dx>0?"r":"l");
+  else move(dy>0?"d":"u");
+});
+window.addEventListener("keydown",function(e){
+  var k=e.key;
+  if(k==="ArrowLeft"||k==="a"){ e.preventDefault(); move("l"); }
+  else if(k==="ArrowRight"||k==="d"){ e.preventDefault(); move("r"); }
+  else if(k==="ArrowUp"||k==="w"){ e.preventDefault(); move("u"); }
+  else if(k==="ArrowDown"||k==="s"){ e.preventDefault(); move("d"); }
+});
+document.getElementById("new").addEventListener("click",reset);
+reset();
+})();
+</script>
+</body>
+</html>
