@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أتيليه نُور — هدوم تشبهك</title>
+<meta name="description" content="أتيليه نُور: قطع أساسية بقماش مصري، تصميم بسيط يدوم. نموذج تصميم من أعمال محمود أشرف.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f2ea; --ink:#17150f; --mut:#6f6657; --line:#ddd2c1;
+  --gold:#a2762f; --card:#efe7da; --white:#fffdf9;
+  --serif:'Amiri',serif; --sans:'Tajawal',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.kicker{font-size:12px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.25;margin:0}
+p{margin:0}
+
+/* demo badge */
+.demo{position:fixed;inset-block-start:14px;inset-inline-start:14px;z-index:60;background:rgba(23,21,15,.9);color:#f7f2ea;font-size:11px;letter-spacing:.06em;padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px);display:flex;gap:6px;align-items:center}
+.demo b{color:#e3c088;font-weight:500}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(247,242,234,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.on{border-bottom-color:var(--line);box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:17px}
+.brand b{font-family:var(--serif);font-size:20px;letter-spacing:.01em}
+.brand small{display:block;font-size:9.5px;letter-spacing:.28em;color:var(--mut)}
+nav{display:flex;gap:22px;font-size:14px}
+nav a{position:relative;color:#3d372c}
+nav a::after{content:"";position:absolute;inset-inline-start:0;bottom:-4px;height:1px;width:0;background:var(--gold);transition:width .3s}
+nav a:hover::after{width:100%}
+.cartbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--white);padding:9px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;transition:transform .2s,border-color .2s}
+.cartbtn:hover{transform:translateY(-1px);border-color:var(--gold)}
+.cartbtn i{font-style:normal;background:var(--ink);color:var(--bg);border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px}
+@media(max-width:860px){nav{display:none}}
+
+/* hero */
+.hero{position:relative;padding:56px 0 40px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6.2vw,74px);margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.sub{font-size:16px;color:#4a4437;max-width:44ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-size:14.5px;border:1px solid var(--ink);transition:transform .25s,background .25s,color .25s}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary:hover{transform:translateY(-2px);background:#000}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{transform:translateY(-2px);background:#e9dfcf}
+.stage{position:relative;aspect-ratio:1/1.05;border-radius:200px 200px 18px 18px;background:linear-gradient(160deg,#e8ddc9,#d8c9ad);display:grid;place-items:center;overflow:hidden}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 70% 10%,rgba(255,255,255,.6),transparent 60%)}
+.stage svg{width:66%;color:#2b271d;position:relative;z-index:1}
+.ring{position:absolute;width:120%;aspect-ratio:1;border:1px solid rgba(162,118,47,.35);border-radius:50%;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.stats b{font-family:var(--serif);font-size:24px;display:block}
+.stats span{font-size:12.5px;color:var(--mut)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:26px}.stage{order:-1;aspect-ratio:1/.92}}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);background:var(--white);overflow:hidden;padding:12px 0}
+.mq-in{display:flex;gap:36px;width:max-content;animation:slide 26s linear infinite;font-size:13px;color:#5b5344;letter-spacing:.04em}
+.mq-in span{display:flex;align-items:center;gap:36px;white-space:nowrap}
+.mq-in span::after{content:"◆";color:var(--gold);font-size:8px}
+@keyframes slide{to{transform:translateX(50%)}}
+
+/* sections */
+section{padding:74px 0}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.sec-hd h2{font-size:clamp(28px,3.6vw,42px)}
+.sec-hd p{color:var(--mut);font-size:14px;max-width:42ch}
+
+/* products */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -30px rgba(0,0,0,.5)}
+.card .ph{aspect-ratio:1/1.05;background:var(--card);display:grid;place-items:center;position:relative;overflow:hidden}
+.card .ph svg{width:62%;color:#332e22;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph svg{transform:scale(1.06) translateY(-4px)}
+.card .tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--ink);color:var(--bg);font-size:10.5px;padding:4px 9px;border-radius:999px;letter-spacing:.06em}
+.card .body{padding:14px 15px 16px}
+.card h3{font-family:var(--sans);font-size:15px;font-weight:500}
+.card .price{color:var(--gold);font-size:14px;margin-top:2px}
+.card .add{margin-top:12px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.card .add:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card .add.done{background:#2f6b4f;color:#fff;border-color:#2f6b4f}
+
+/* sizes */
+.sizes{background:var(--white);border-block:1px solid var(--line)}
+.size-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px 10px;text-align:start;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.08em;color:var(--mut);font-weight:500}
+tbody tr:hover{background:#f4ece0}
+.note{font-size:13px;color:var(--mut);margin-top:14px;display:flex;gap:8px;align-items:flex-start}
+@media(max-width:860px){.size-grid{grid-template-columns:1fr;gap:24px}}
+
+/* cta band */
+.band{background:var(--ink);color:#f4ece0;border-radius:22px;padding:44px 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.band h2{font-size:clamp(26px,3.4vw,38px)}
+.band p{color:#c8bda8;font-size:14px;margin-top:10px}
+.sub-form{display:flex;gap:10px;flex-wrap:wrap}
+.sub-form input{flex:1 1 190px;padding:13px 16px;border-radius:12px;border:1px solid #3a352b;background:#221f18;color:#f4ece0;font:inherit;font-size:14px}
+.sub-form input::placeholder{color:#8d8574}
+.sub-form button{padding:13px 22px;border-radius:12px;border:0;background:#e3c088;color:#1a1710;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:transform .2s,background .2s}
+.sub-form button:hover{transform:translateY(-2px);background:#f0d4a3}
+.sub-msg{font-size:13px;color:#a9d8b8;margin-top:10px;min-height:20px}
+@media(max-width:860px){.band{grid-template-columns:1fr;padding:32px 22px}}
+
+/* footer */
+footer{padding:56px 0 34px;border-top:1px solid var(--line)}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.f-grid h4{font-family:var(--sans);font-size:13px;letter-spacing:.1em;color:var(--mut);font-weight:500;margin:0 0 12px}
+.f-grid a{display:block;font-size:14px;color:#3d372c;padding:4px 0}
+.f-grid a:hover{color:var(--gold)}
+.credit{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.credit a{color:var(--gold)}
+@media(max-width:860px){.f-grid{grid-template-columns:1fr 1fr}}
+
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(20,17,12,.45);opacity:0;pointer-events:none;transition:opacity .35s;z-index:70}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(400px,92vw);background:var(--bg);z-index:80;transform:translateX(-102%);transition:transform .42s cubic-bezier(.3,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px -40px rgba(0,0,0,.5)}
+html[dir=rtl] .drawer{transform:translateX(-102%)}
+.drawer.on{transform:translateX(0)}
+.dr-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dr-hd b{font-family:var(--serif);font-size:20px}
+.dr-hd button{background:none;border:0;font-size:22px;cursor:pointer;color:var(--mut);line-height:1}
+.dr-body{flex:1;overflow:auto;padding:16px 20px}
+.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li .th{width:52px;height:60px;border-radius:8px;background:var(--card);display:grid;place-items:center;flex:none}
+.li .th svg{width:70%;color:#3a3428}
+.li .nm{font-size:14px}
+.li .pr{font-size:12.5px;color:var(--gold)}
+.li .rm{margin-inline-start:auto;background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px;line-height:1}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:40px 0}
+.dr-ft{padding:18px 20px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-size:15px;margin-bottom:14px}
+.tot b{font-family:var(--serif);font-size:20px}
+.dr-ft .btn{width:100%;justify-content:center}
+.ok-msg{text-align:center;padding:40px 10px}
+.ok-msg .tick{width:54px;height:54px;border-radius:50%;background:#2f6b4f;color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:26px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1!important;transform:none!important;transition:none!important}
+  .ring,.mq-in{animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="demo">نموذج تصميم <b>·</b> محمود أشرف</div>
+
+<header id="hdr"><div class="wrap hd">
+  <a class="brand" href="#top"><span class="mark">ن</span><span><b>أتيليه نُور</b><small>ATELIER NOOR</small></span></a>
+  <nav>
+    <a href="#new">الجديد</a><a href="#shop">المتجر</a><a href="#sizes">المقاسات</a><a href="#offer">العرض</a>
+  </nav>
+  <button class="cartbtn" id="openCart">السلة <i id="cnt">٠</i></button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="kicker">خريف — شتاء ٢٠٢٦</div>
+    <h1>هدوم <em>تشبهك</em>،<br>مش تشبه الترند</h1>
+    <p class="sub">قطع أساسية بقماش مصري، قصّة مريحة، وألوان تعيش معاك سنين. بنعمل كميات صغيرة، وبنخيط على مقاسك لو حبيت.</p>
+    <div class="btns">
+      <a class="btn primary" href="#shop">اتفرج على الجديد</a>
+      <a class="btn ghost" href="#sizes">اعرف مقاسك</a>
+    </div>
+    <div class="stats">
+      <div><b>٤٨</b><span>قطعة في الكولكشن</span></div>
+      <div><b>٤٨ ساعة</b><span>توصيل داخل أسيوط</span></div>
+      <div><b>١٤ يوم</b><span>استبدال مجاني</span></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="ring"></div>
+    <svg viewBox="0 0 200 240" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M62 44 L88 32 L100 54 L112 32 L138 44 L152 100 L136 108 L136 210 L64 210 L64 108 L48 100 Z"/>
+      <path d="M88 32 L100 54 L100 210"/><path d="M112 32 L100 54"/>
+      <path d="M64 108 L136 108" stroke-dasharray="3 7"/>
+    </svg>
+  </div>
+</div></div>
+
+<div class="mq" aria-hidden="true"><div class="mq-in">
+  <span>قطن مصري</span><span>كتان مغسول</span><span>صوف ميرينو</span><span>قصّات واسعة</span><span>خياطة يد</span><span>كميات صغيرة</span>
+  <span>قطن مصري</span><span>كتان مغسول</span><span>صوف ميرينو</span><span>قصّات واسعة</span><span>خياطة يد</span><span>كميات صغيرة</span>
+</div></div>
+
+<section id="shop"><div class="wrap">
+  <div class="sec-hd rv">
+    <div><div class="kicker">الكولكشن</div><h2>٦ قطع تبدأ بيها</h2></div>
+    <p>كل قطعة متصوّرة تشتغل مع التانية. اضغط «أضف للسلة» وشوف السلة بتتحسب لوحدها.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sizes" id="sizes"><div class="wrap size-grid">
+  <div class="rv">
+    <div class="kicker">دليل المقاسات</div>
+    <h2 style="font-size:clamp(26px,3.4vw,38px);margin:10px 0 14px">مقاسك بالسنتيمتر</h2>
+    <p style="color:var(--mut);font-size:14.5px">قيس على جسمك مش على هدومك، ولو بين مقاسين خد الأكبر. الخياطة على المقاس بتاخد ٥ أيام.</p>
+    <div class="note"><span style="color:var(--gold)">◆</span><span>الجدول ده مثال توضيحي جوه نموذج التصميم.</span></div>
+  </div>
+  <div class="rv"><table>
+    <thead><tr><th>المقاس</th><th>الصدر</th><th>الوسط</th><th>الطول</th></tr></thead>
+    <tbody>
+      <tr><td>S</td><td>٩٢</td><td>٧٦</td><td>٦٦</td></tr>
+      <tr><td>M</td><td>٩٨</td><td>٨٢</td><td>٦٨</td></tr>
+      <tr><td>L</td><td>١٠٤</td><td>٨٨</td><td>٧٠</td></tr>
+      <tr><td>XL</td><td>١١٠</td><td>٩٤</td><td>٧٢</td></tr>
+      <tr><td>XXL</td><td>١١٦</td><td>١٠٠</td><td>٧٤</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="offer"><div class="wrap">
+  <div class="band rv">
+    <div>
+      <h2>١٠٪ على أول أوردر</h2>
+      <p>سيب إيميلك ونبعتلك كود الخصم مع أول إطلالة على الكولكشن الجديد. من غير رسايل كتير، وعد.</p>
+    </div>
+    <div>
+      <form class="sub-form" id="subForm" novalidate>
+        <input type="email" id="mail" placeholder="إيميلك" aria-label="الإيميل" required>
+        <button type="submit">ابعت الكود</button>
+      </form>
+      <div class="sub-msg" id="subMsg"></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="f-grid">
+    <div>
+      <a class="brand" href="#top" style="margin-bottom:10px"><span class="mark">ن</span><span><b>أتيليه نُور</b><small>ATELIER NOOR</small></span></a>
+      <p style="font-size:13.5px;color:var(--mut);max-width:34ch;margin-top:12px">ملابس بتتعمل ببطء في أسيوط، للي بيحب الهدوم الهادية اللي تعيش.</p>
+    </div>
+    <div><h4>المتجر</h4><a href="#shop">الكولكشن</a><a href="#sizes">المقاسات</a><a href="#offer">الخصم</a></div>
+    <div><h4>تواصل</h4><a href="#">واتساب</a><a href="#">إنستجرام</a><a href="#">الاستبدال والشحن</a></div>
+  </div>
+  <div class="credit">
+    <span>© ٢٠٢٦ أتيليه نُور — كل الحقوق محفوظة.</span>
+    <span>نموذج تصميم من أعمال <a href="https://mahmoud11ashraf22-code.github.io/">محمود أشرف</a> — الصور والأسعار توضيحية.</span>
+  </div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <div class="dr-hd"><b>السلة</b><button id="closeCart" aria-label="إغلاق">✕</button></div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-ft" id="drFt"></div>
+</aside>
+
+<script>
+const P=[
+ {n:"معطف صوف — بيج",p:1450,tag:"جديد",svg:'<path d="M62 44 L88 32 L100 54 L112 32 L138 44 L152 100 L136 108 L136 210 L64 210 L64 108 L48 100 Z"/><path d="M88 32 L100 54 L100 210"/><path d="M112 32 L100 54"/>'},
+ {n:"فستان كتان — زيتي",p:980,tag:"",svg:'<path d="M74 32 L126 32 L134 70 L158 210 L42 210 L66 70 Z"/><path d="M66 70 L134 70"/><path d="M100 70 L100 210" stroke-dasharray="3 8"/>'},
+ {n:"قميص قطن — أبيض",p:620,tag:"",svg:'<path d="M64 44 L86 34 L100 48 L114 34 L136 44 L146 92 L132 98 L132 206 L68 206 L68 98 L54 92 Z"/><path d="M86 34 L100 48 L114 34"/><circle cx="100" cy="120" r="1.6"/><circle cx="100" cy="150" r="1.6"/><circle cx="100" cy="180" r="1.6"/>'},
+ {n:"عباية كريب — أسود",p:1180,tag:"الأكثر طلبًا",svg:'<path d="M78 30 L122 30 L134 60 L152 210 L48 210 L66 60 Z"/><path d="M100 60 L100 210"/><path d="M78 30 L100 60 L122 30"/>'},
+ {n:"شنطة جلد — بني",p:890,tag:"",svg:'<path d="M56 92 H144 L152 196 H48 Z"/><path d="M76 92 C76 54 124 54 124 92"/><path d="M100 92 L100 196" stroke-dasharray="3 8"/>'},
+ {n:"حزام جلد طبيعي",p:340,tag:"",svg:'<path d="M36 118 H164 V150 H36 Z" rx="8"/><rect x="140" y="112" width="26" height="44" rx="6"/><path d="M118 134 H136" stroke-dasharray="4 6"/>'}
+];
+const ar=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const money=v=>ar(v.toLocaleString('en-US'))+" ج.م";
+const grid=document.getElementById('grid');
+P.forEach((it,i)=>{
+  const d=document.createElement('article');
+  d.className='card rv';
+  d.style.transitionDelay=(i%3)*90+'ms';
+  d.innerHTML='<div class="ph">'+(it.tag?'<span class="tag">'+it.tag+'</span>':'')+
+    '<svg viewBox="0 0 200 240" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+it.svg+'</svg></div>'+
+    '<div class="body"><h3>'+it.n+'</h3><div class="price">'+money(it.p)+'</div>'+
+    '<button class="add" data-i="'+i+'">أضف للسلة</button></div>';
+  grid.appendChild(d);
+});
+
+/* reveal */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* header */
+addEventListener('scroll',()=>{document.getElementById('hdr').classList.toggle('on',scrollY>12)},{passive:true});
+
+/* cart */
+let cart=[];
+const cnt=document.getElementById('cnt'),body=document.getElementById('drBody'),ft=document.getElementById('drFt'),
+      dr=document.getElementById('drawer'),sc=document.getElementById('scrim');
+function render(){
+  const n=cart.reduce((a,c)=>a+c.q,0);
+  cnt.textContent=ar(n);
+  if(!cart.length){body.innerHTML='<div class="empty">السلة فاضية.<br>اختار قطعة من الكولكشن وابدأ.</div>';ft.innerHTML='';return}
+  body.innerHTML=cart.map((c,i)=>'<div class="li"><div class="th"><svg viewBox="0 0 200 240" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">'+P[c.i].svg+'</svg></div>'+
+    '<div><div class="nm">'+P[c.i].n+'</div><div class="pr">'+c.q+' × '+money(P[c.i].p)+'</div></div>'+
+    '<button class="rm" data-r="'+i+'" aria-label="حذف">✕</button></div>').join('');
+  const tot=cart.reduce((a,c)=>a+c.q*P[c.i].p,0);
+  ft.innerHTML='<div class="tot"><span>الإجمالي</span><b>'+money(tot)+'</b></div><button class="btn primary" id="pay">إتمام الطلب</button>';
+  document.getElementById('pay').onclick=()=>{
+    body.innerHTML='<div class="ok-msg"><div class="tick">✓</div><b style="font-family:var(--serif);font-size:20px">تم تسجيل الطلب</b><p style="color:var(--mut);font-size:13.5px;margin-top:8px">ده نموذج تصميم — مفيش دفع حقيقي. في المتجر الحقيقي هنا بتتحول لصفحة الدفع.</p></div>';
+    ft.innerHTML='<button class="btn ghost" id="again" style="width:100%;justify-content:center">رجّع السلة</button>';
+    document.getElementById('again').onclick=()=>{cart=[];render()};
+    cart=[];
+  };
+}
+function open(){dr.classList.add('on');sc.classList.add('on')}
+function close(){dr.classList.remove('on');sc.classList.remove('on')}
+document.getElementById('openCart').onclick=open;
+document.getElementById('closeCart').onclick=close;
+sc.onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.add'); if(!b)return;
+  const i=+b.dataset.i, f=cart.find(c=>c.i===i);
+  if(f)f.q++;else cart.push({i,q:1});
+  render();
+  b.textContent='اتضافت ✓';b.classList.add('done');
+  setTimeout(()=>{b.textContent='أضف للسلة';b.classList.remove('done')},1400);
+  cnt.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:320});
+});
+body.addEventListener('click',e=>{
+  const r=e.target.closest('[data-r]'); if(!r)return;
+  cart.splice(+r.dataset.r,1); render();
+});
+
+/* sub form */
+document.getElementById('subForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=document.getElementById('mail').value.trim(), m=document.getElementById('subMsg');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){m.style.color='#f0a9a9';m.textContent='اكتب إيميل صحيح.';return}
+  m.style.color='#a9d8b8';m.textContent='تم. كود الخصم هيوصلك على '+v;
+  document.getElementById('mail').value='';
+});
+</script>
+</body>
+</html>

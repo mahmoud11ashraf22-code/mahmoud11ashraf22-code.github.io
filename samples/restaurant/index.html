@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نار وطين — مشويات على الحطب</title>
+<meta name="description" content="نار وطين: مشويات على الحطب وفرن طيني في أسيوط. نموذج تصميم من أعمال محمود أشرف.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110e; --bg2:#1c1713; --cream:#f5e9d7; --mut:#b6a691;
+  --terra:#c2542f; --terra2:#e07a4f; --gold:#d9a35b; --line:#332b23;
+  --serif:'Amiri',serif; --sans:'Tajawal',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+svg{display:block;max-width:100%}
+.wrap{width:min(1140px,92vw);margin-inline:auto}
+.kicker{font-size:11.5px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;line-height:1.22}
+p{margin:0}
+.demo{position:fixed;inset-block-start:14px;inset-inline-start:14px;z-index:60;background:rgba(245,233,215,.94);color:#1a1613;font-size:11px;padding:7px 12px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.demo b{color:#a8451f;font-weight:500}
+
+header{position:fixed;inset-block-start:0;inset-inline:0;z-index:50;padding:14px 0;transition:background .35s,backdrop-filter .35s,border-color .35s;border-bottom:1px solid transparent}
+header.on{background:rgba(20,17,14,.85);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(150deg,var(--terra),#8f3418);display:grid;place-items:center;font-family:var(--serif);font-size:19px;color:#fff}
+.brand b{font-family:var(--serif);font-size:21px}
+.brand small{display:block;font-size:9px;letter-spacing:.3em;color:var(--mut)}
+nav{display:flex;gap:24px;font-size:14px;color:#d8cab6}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;font-size:14px;border:1px solid var(--terra);background:var(--terra);color:#fff;transition:transform .25s,background .25s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);background:#a8451f}
+.btn.ghost{background:transparent;border-color:#5a4a3a;color:var(--cream)}
+.btn.ghost:hover{background:#241d17;border-color:var(--gold)}
+@media(max-width:880px){nav{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 45% at 50% 8%,rgba(194,84,47,.34),transparent 70%),
+  radial-gradient(40% 30% at 82% 70%,rgba(217,163,91,.14),transparent 70%)}
+.arch{position:absolute;inset-block-start:50%;inset-inline-start:50%;transform:translate(-50%,-50%);width:min(520px,86vw);opacity:.5;color:#5a2f1c;z-index:0}
+.hero-in{position:relative;z-index:1;max-width:760px}
+.hero h1{font-size:clamp(40px,8vw,88px);margin:16px 0 18px;letter-spacing:-.01em}
+.hero h1 span{color:var(--terra2)}
+.hero p{color:#cbbba5;font-size:16.5px;max-width:52ch;margin:0 auto}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.strip{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:44px;font-size:13px;color:var(--mut)}
+.strip span{display:flex;align-items:center;gap:7px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--terra2)}
+.glow{position:absolute;bottom:-140px;left:50%;transform:translateX(-50%);width:70vw;height:280px;background:radial-gradient(ellipse at center,rgba(224,122,79,.3),transparent 70%);filter:blur(20px);animation:flicker 6s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:.65;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
+
+/* sections */
+section{padding:80px 0;position:relative}
+.sec-hd{text-align:center;max-width:640px;margin:0 auto 44px}
+.sec-hd h2{font-size:clamp(28px,4.4vw,46px);margin:12px 0 12px}
+.sec-hd p{color:var(--mut);font-size:14.5px}
+
+/* menu */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.tab{padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#cbbba5;font:inherit;font-size:13.5px;cursor:pointer;transition:.25s}
+.tab:hover{border-color:var(--gold);color:var(--cream)}
+.tab.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px 44px;max-width:940px;margin-inline:auto}
+@media(max-width:820px){.menu{grid-template-columns:1fr;gap:0}}
+.mrow{display:flex;align-items:baseline;gap:10px;padding:15px 12px;border-radius:12px;transition:background .25s,transform .25s}
+.mrow:hover{background:#1f1914;transform:translateX(-4px)}
+.mrow .nm{font-size:15.5px;color:var(--cream)}
+.mrow .ds{font-size:12.5px;color:var(--mut);display:block;margin-top:2px}
+.mrow .ld{flex:1;border-bottom:1px dotted #4a3d31;margin-bottom:5px}
+.mrow .pr{font-family:var(--serif);font-size:16px;color:var(--gold);white-space:nowrap}
+.mhide{display:none}
+
+/* fire */
+.fire{background:var(--bg2);border-block:1px solid var(--line)}
+.fire-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.big{font-family:var(--serif);font-size:clamp(64px,13vw,150px);line-height:1;color:var(--terra2);display:flex;align-items:flex-start;gap:6px}
+.big sup{font-size:.28em;color:var(--gold);margin-top:.5em}
+.fire h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:14px}
+.fire p{color:var(--mut);font-size:14.5px}
+.flame{width:100%;max-width:330px;color:var(--terra);margin-inline:auto}
+@media(max-width:820px){.fire-grid{grid-template-columns:1fr;gap:22px;text-align:center}.flame{max-width:210px}}
+
+/* booking */
+.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
+.book-card{background:linear-gradient(170deg,#211a15,#191410);border:1px solid var(--line);border-radius:20px;padding:26px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:var(--mut);margin-bottom:6px;letter-spacing:.04em}
+.field input,.field select{width:100%;padding:12px 14px;border-radius:11px;border:1px solid #3a3027;background:#161210;color:var(--cream);font:inherit;font-size:14px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--terra2);box-shadow:0 0 0 3px rgba(224,122,79,.15)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.book-card .btn{width:100%;justify-content:center;margin-top:8px}
+.hint{font-size:12px;color:var(--mut);margin-top:12px;text-align:center}
+.ok{text-align:center;padding:26px 8px}
+.ok .tick{width:56px;height:56px;border-radius:50%;background:#2f6b4f;display:grid;place-items:center;margin:0 auto 14px;font-size:26px;color:#fff}
+.ok b{font-family:var(--serif);font-size:22px;display:block;margin-bottom:8px}
+.ok p{color:var(--mut);font-size:13.5px}
+.info li{list-style:none;display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;color:#d8cab6}
+.info{padding:0;margin:20px 0 0}
+.info i{font-style:normal;color:var(--gold)}
+@media(max-width:880px){.book-grid{grid-template-columns:1fr;gap:26px}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:44px 0 30px;background:#100d0b}
+.f-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mut)}
+.f-in a{color:var(--gold)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}.glow{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">نموذج تصميم <b>·</b> محمود أشرف</div>
+
+<header id="hdr"><div class="wrap hd">
+  <a class="brand" href="#top"><span class="mark">ن</span><span><b>نار وطين</b><small>NAR W TEEN</small></span></a>
+  <nav><a href="#menu">المنيو</a><a href="#fire">الفرن</a><a href="#book">احجز</a><a href="#where">مكانّا</a></nav>
+  <a class="btn" href="#book">احجز طاولة</a>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <svg class="arch" viewBox="0 0 400 520" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M40 500 V220 C40 120 120 40 200 40 C280 40 360 120 360 220 V500"/>
+    <path d="M80 500 V230 C80 145 140 80 200 80 C260 80 320 145 320 230 V500" stroke-dasharray="4 10"/>
+    <path d="M200 500 V300"/>
+  </svg>
+  <div class="hero-in">
+    <div class="kicker">مشويات على الحطب · أسيوط</div>
+    <h1>على الحطب،<br>من غير <span>استعجال</span></h1>
+    <p>لحمة تتشوى على نار هادية أربع ساعات، عيش بيتزا من الفرن الطيني، وسلطات بتتعمل قبل ما توصل بدقايق. طاولة واحدة في المرة، وخدمة على راحتك.</p>
+    <div class="btns">
+      <a class="btn" href="#book">احجز طاولة</a>
+      <a class="btn ghost" href="#menu">شوف المنيو</a>
+    </div>
+    <div class="strip">
+      <span><i class="dot"></i> مفتوح يوميًا ١ ظهرًا — ١٢ بالليل</span>
+      <span><i class="dot"></i> جلسة خارجية</span>
+      <span><i class="dot"></i> حجز للمجموعات</span>
+    </div>
+  </div>
+  <div class="glow"></div>
+</div>
+
+<section id="menu"><div class="wrap">
+  <div class="sec-hd rv">
+    <div class="kicker">المنيو</div>
+    <h2>اللي بيطلع من الفرن</h2>
+    <p>المنيو بيتغير كل شهر على حسب اللي بيوصل من السوق. الأسعار توضيحية جوه النموذج.</p>
+  </div>
+  <div class="tabs rv">
+    <button class="tab on" data-t="0">مقبلات</button>
+    <button class="tab" data-t="1">من الفرن</button>
+    <button class="tab" data-t="2">حلويات</button>
+  </div>
+  <div class="menu" id="menu"></div>
+</div></section>
+
+<section class="fire" id="fire"><div class="wrap fire-grid">
+  <div class="rv">
+    <div class="big"><span id="temp">٠</span><sup>°م</sup></div>
+    <div style="margin-top:18px">
+      <h2>فرن طيني، حرارة واحدة، صبر</h2>
+      <p>بنولّع الفرن قبل الفتح بساعتين. الحرارة بتوصل ٤٨٠ درجة، وبعدها بنقفل عليه ونشوي بالحرارة المخزّنة — الطريقة اللي بتخلي اللحمة طريّة من جوه ومقرمشة من بره.</p>
+    </div>
+  </div>
+  <div class="rv">
+    <svg class="flame" viewBox="0 0 240 260" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M120 40 C150 84 178 104 178 146 C178 186 148 214 120 214 C92 214 62 186 62 146 C62 118 78 100 92 82 C104 66 112 54 120 40 Z"/>
+      <path d="M120 118 C134 140 146 152 146 170 C146 188 134 198 120 198 C106 198 94 188 94 170 C94 154 108 138 120 118 Z" stroke-dasharray="4 8"/>
+      <path d="M40 232 H200" stroke-dasharray="3 9"/>
+    </svg>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap book-grid">
+  <div class="rv">
+    <div class="kicker">حجز</div>
+    <h2 style="font-size:clamp(26px,3.4vw,38px);margin:12px 0 14px">احجز طاولتك</h2>
+    <p style="color:var(--mut);font-size:14.5px">بنحجز لحد ٣٠ فرد. للمجموعات الكبيرة كلمنا واتساب قبلها بيوم. الحجز بيتأكد بمكالمة قصيرة.</p>
+    <ul class="info">
+      <li><i>◆</i><span>١٢ شارع الجمهورية، أسيوط — الدور الأرضي</span></li>
+      <li><i>◆</i><span>يوميًا من ١ ظهرًا لـ ١٢ بالليل</span></li>
+      <li><i>◆</i><span>باركينج فاضي بعد ٨ بالليل</span></li>
+    </ul>
+  </div>
+  <div class="book-card rv" id="bookCard">
+    <form id="bookForm" novalidate>
+      <div class="field"><label for="nm">الاسم</label><input id="nm" required placeholder="اسمك"></div>
+      <div class="field"><label for="ph">الموبايل</label><input id="ph" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="two">
+        <div class="field"><label for="dt">اليوم</label><input id="dt" type="date" required></div>
+        <div class="field"><label for="tm">الساعة</label>
+          <select id="tm"><option>٢:٠٠ م</option><option>٤:٠٠ م</option><option>٦:٠٠ م</option><option>٨:٠٠ م</option><option>١٠:٠٠ م</option></select>
+        </div>
+      </div>
+      <div class="field"><label for="gs">عدد الأفراد</label>
+        <select id="gs"><option>٢</option><option>٣</option><option>٤</option><option>٥</option><option>٦</option><option>٨</option><option>١٠+</option></select>
+      </div>
+      <button class="btn" type="submit">تأكيد الحجز</button>
+      <div class="hint" id="bh"></div>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer id="where"><div class="wrap f-in">
+  <span>© ٢٠٢٦ نار وطين — أسيوط</span>
+  <span>نموذج تصميم من أعمال <a href="https://mahmoud11ashraf22-code.github.io/">محمود أشرف</a> — الأسماء والأسعار توضيحية.</span>
+</div></footer>
+
+<script>
+const M=[
+ [["بابا غنوج بالفحم","باذنجان مشوي على النار مع طحينة بلدي","٦٥"],
+  ["سلطة بلدي","طماطم، خيار، بصل، وسمّاق","٤٥"],
+  ["مشروعة فرن","عجينة رقيقة مع زعتر وزيت زيتون","٧٥"],
+  ["جبنة مشوية","جبنة بيضاء مع طماطم مشوية وريحان","٨٥"],
+  ["شوربة عدس","عدس أصفر مع كمون وليمون","٥٥"],
+  ["بطاطس بالردة","مقرمشة من بره وطرية من جوه","٦٠"]],
+ [["ريش ضاني","تشوى ٤ ساعات على حرارة هادية","٤٢٠"],
+  ["فرخة كاملة","متبّلة ١٢ ساعة، بتتقدم مع خبز الفرن","٣٨٠"],
+  ["كفتة مشوية","لحمة مفرومة طازة مع بقدونس وبصل","٢٩٠"],
+  ["سمك بلطي على الحطب","بالليمون والشمرة","٣١٠"],
+  ["بيتزا الفرن","عجينة مخمّرة ٤٨ ساعة","٢٤٠"],
+  ["خضار مشوي","كوسة، فلفل، باذنجان، بصل","١٥٠"]],
+ [["أم علي","بالقشطة والمكسرات","٩٥"],
+  ["كنافة بالمانجا","كنافة ناعمة مع مانجا طازة","١١٠"],
+  ["مهلبية بالفستق","خفيفة وبايدة","٧٠"],
+  ["قهوة تركي","على الرملة","٤٥"],
+  ["شاي بالنعناع","","٣٠"],
+  ["عصير ليمون بالنعناع","","٤٠"]]
+];
+const menu=document.getElementById('menu');
+function paint(t){
+  menu.innerHTML=M[t].map(([n,d,p])=>
+    '<div class="mrow"><div><span class="nm">'+n+'</span>'+(d?'<span class="ds">'+d+'</span>':'')+'</div>'+
+    '<div class="ld"></div><div class="pr">'+p+' ج.م</div></div>').join('');
+}
+paint(0);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); paint(+b.dataset.t);
+  menu.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'});
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('on',scrollY>40),{passive:true});
+
+/* counter 480 */
+let done=false;
+new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting||done)return; done=true;
+  const el=document.getElementById('temp'),ar=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+  let v=0; const t=setInterval(()=>{v+=16; if(v>=480){v=480;clearInterval(t)} el.textContent=ar(v)},26);
+}),{threshold:.4}).observe(document.querySelector('.big'));
+
+/* booking */
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=document.getElementById('nm').value.trim(), ph=document.getElementById('ph').value.trim(),
+        dt=document.getElementById('dt').value, tm=document.getElementById('tm').value,
+        gs=document.getElementById('gs').value, h=document.getElementById('bh');
+  if(!nm||ph.replace(/\D/g,'').length<10||!dt){h.style.color='#f0a9a9';h.textContent='كمّل الاسم والموبايل واليوم.';return}
+  document.getElementById('bookCard').innerHTML='<div class="ok"><div class="tick">✓</div><b>تم استلام الحجز</b>'+
+    '<p>'+nm+' — '+gs+' أفراد، '+dt+' الساعة '+tm+'.<br>هنكلمك على '+ph+' لتأكيد الطاولة.</p>'+
+    '<p style="margin-top:14px;font-size:12px;color:#8d8071">ده نموذج تصميم — مفيش حجز حقيقي اتعمل.</p></div>';
+});
+</script>
+</body>
+</html>
