@@ -250,7 +250,7 @@
   .hero .wrap{z-index:1}
 
   .offer-pill{
-    display:inline-flex;align-items:center;gap:12px;margin-top:24px;text-align:start;
+    display:flex;width:max-content;margin:24px auto 0;align-items:center;gap:12px;text-align:start;
     border:1px solid rgba(211,171,95,.42);border-radius:999px;padding:8px 18px 8px 8px;
     background:linear-gradient(120deg,rgba(211,171,95,.16),rgba(211,171,95,.03));
     transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
@@ -286,7 +286,7 @@
     .aurora{filter:blur(34px);opacity:.5}
   }
   @media (max-width:520px){
-    .offer-pill{flex-wrap:wrap;justify-content:center;text-align:center;border-radius:16px;padding:10px 14px;gap:8px}
+    .offer-pill{width:auto;max-width:100%;flex-wrap:wrap;justify-content:center;text-align:center;border-radius:16px;padding:10px 14px;gap:8px}
     .offer-pill i{width:100%}
     .offer-cta{justify-content:center;text-align:center}
   }
