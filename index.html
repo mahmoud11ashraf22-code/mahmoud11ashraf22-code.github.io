@@ -52,8 +52,9 @@
     display:grid;place-items:center;font-family:var(--serif);font-size:19px;color:var(--gold);
     background:linear-gradient(160deg,rgba(211,171,95,.14),transparent 70%);
   }
-  .brand b{font-weight:500;font-size:14px;letter-spacing:.06em}
-  .brand span{display:block;font-family:var(--latin);font-size:10px;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+  .brand .txt{display:block;line-height:1.15}
+  .brand .txt b{display:block;font-weight:500;font-size:14px;letter-spacing:.06em}
+  .brand .txt i{display:block;font-style:normal;font-family:var(--latin);font-size:10px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase;margin-top:1px}
   nav{display:flex;gap:26px}
   nav a{font-size:13.5px;color:var(--muted);transition:color .25s}
   nav a:hover{color:var(--gold-2)}
@@ -229,7 +230,9 @@
   }
   @media (max-width:520px){
     .bar{height:60px}
-    .brand span{display:none}
+    .brand .txt i{display:none}
+    .eyebrow{font-size:10px;letter-spacing:.26em;gap:9px}
+    .eyebrow::before,.eyebrow::after{width:22px}
     .btn{padding:10px 16px;font-size:12.5px}
     .head{margin-bottom:34px}
     .grid{grid-template-columns:1fr}
@@ -249,7 +252,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="محمود أشرف">
       <span class="mono">م</span>
-      <span><b>محمود أشرف</b><span>DEVELOPER &amp; DESIGNER</span></span>
+      <span class="txt"><b>محمود أشرف</b><i>Developer &amp; Designer</i></span>
     </a>
     <nav>
       <a href="#work">شغلي</a>
@@ -458,6 +461,7 @@
           <span class="kicker">About</span>
           <h2>عني</h2>
         </div>
+        <p>أنا اللي بكتب الكود، وأنا اللي بسلّمه — من غير وسطاء.</p>
       </div>
       <div class="about">
         <div class="rv">
