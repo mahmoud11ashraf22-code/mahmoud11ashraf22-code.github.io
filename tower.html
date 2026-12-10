@@ -156,7 +156,7 @@ function start(){
 btn.addEventListener("click",start);
 
 function drawBlock(b, idx){
-  var y = H - (b.y+1)*BH - cam + (b.h||1)*0;
+  var y = H - (b.y+1)*BH - cam - H*0.13;
   var hh = BH;
   var top = idx===blocks.length-1;
   var grad=ctx.createLinearGradient(b.x,y,b.x,y+hh);
@@ -183,7 +183,7 @@ function draw(){
   ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
   for(var i=0;i<blocks.length;i++) drawBlock(blocks[i], i);
   if(cur){
-    var y=H-(cur.y+1)*BH-cam;
+    var y=H-(cur.y+1)*BH-cam-H*0.13;
     var cg=ctx.createLinearGradient(cur.x,y,cur.x,y+BH);
     cg.addColorStop(0,"#f7d79b"); cg.addColorStop(1,"#dca44a");
     ctx.fillStyle=cg;
