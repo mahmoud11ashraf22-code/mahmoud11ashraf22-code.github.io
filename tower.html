@@ -162,9 +162,9 @@ function drawBlock(b, idx){
   var grad=ctx.createLinearGradient(b.x,y,b.x,y+hh);
   if(b.glow){ grad.addColorStop(0,"#f7d79b"); grad.addColorStop(1,"#dca44a"); }
   else{
-    var l=(hue+idx*6)%360;
-    grad.addColorStop(0,"hsl("+l+",26%,34%)");
-    grad.addColorStop(1,"hsl("+l+",30%,20%)");
+    var l=36+((idx%6)*3);
+    grad.addColorStop(0,"hsl("+l+",34%,"+(30-((idx%4)*2))+"%)");
+    grad.addColorStop(1,"hsl("+(l-6)+",40%,"+(17-((idx%4)*1))+"%)");
   }
   ctx.fillStyle=grad;
   ctx.fillRect(b.x, y, b.w, hh-2);
