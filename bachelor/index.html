@@ -290,7 +290,7 @@ a{color:var(--gold2)}
   background:linear-gradient(180deg,rgba(7,9,13,.86),rgba(7,9,13,.99));
   border-top:1px solid var(--line2);backdrop-filter:blur(14px);
 }
-.actionbar .btn{flex:1;padding:12px 8px;font-size:13px}
+.actionbar .btn{flex:1;padding:11px 5px;font-size:12.5px;border-radius:12px;white-space:nowrap}
 
 /* ---------- sheets (research pages) ---------- */
 .sheets{display:grid;gap:14px}
@@ -595,6 +595,7 @@ a{color:var(--gold2)}
     <div class="actionbar">
       <button class="btn primary" id="pdfBtn" type="button">حفظ PDF</button>
       <button class="btn ghost" id="copyBtn" type="button">نسخ البحث</button>
+      <button class="btn ghost" id="linkBtn" type="button">نسخ اللينك</button>
       <button class="btn ghost" id="newBtn" type="button">مشروع جديد</button>
     </div>
   </section>
@@ -2449,6 +2450,61 @@ window.SUBJECTS.push(
   const subject = id => window.SUBJECTS.find(s => s.id === id) || window.SUBJECTS[0];
   const topic = id => { for(const s of window.SUBJECTS){ const t = s.topics.find(t => t.id === id); if(t) return {subject: s, topic: t}; } return null; };
 
+
+  /* ---------- مشاركة/فتح مشروع من لينك ---------- */
+  function b64enc(str){
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for(let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64dec(s){
+    s = s.replace(/-/g, '+').replace(/_/g, '/');
+    while(s.length % 4) s += '=';
+    const bin = atob(s);
+    const bytes = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function payloadFromState(){
+    return {
+      t: state.topicId,
+      n: (state.form.students || []).filter(x => x && x.trim()),
+      s: state.form.school, a: state.form.admin, te: state.form.teacher,
+      g: state.form.group, c: state.form.classNo,
+      d1: state.form.start, d2: state.form.due, p: +state.form.pages || 12
+    };
+  }
+  function projectLink(){
+    return location.origin + location.pathname + '#p=' + b64enc(JSON.stringify(payloadFromState()));
+  }
+  function applyPayload(obj){
+    if(!obj) return false;
+    const found = topic(obj.t || obj.topicId);
+    if(!found) return false;
+    state.subjectId = found.subject.id;
+    state.topicId = found.topic.id;
+    const st = obj.n || obj.students;
+    state.form = {
+      students: (Array.isArray(st) && st.length ? st : ['']).slice(0,5).map(x => String(x || '')),
+      school: obj.s || obj.school || '', admin: obj.a || obj.admin || '',
+      teacher: obj.te || obj.teacher || '', group: obj.g || obj.group || '',
+      classNo: obj.c || obj.classNo || '', start: obj.d1 || obj.start || '',
+      due: obj.d2 || obj.due || '',
+      pages: Math.min(24, Math.max(6, +obj.p || +obj.pages || 12))
+    };
+    return true;
+  }
+  function readHash(){
+    const raw = (location.hash || '').replace(/^#/, '');
+    if(!raw) return null;
+    const m = raw.match(/(?:^|&)p=([^&]+)/);
+    if(!m) return null;
+    let val = m[1];
+    try{ val = decodeURIComponent(val); }catch(e){}
+    try{ return JSON.parse(b64dec(val)); }catch(e){ return null; }
+  }
+
   /* ---------- toast ---------- */
   let toastT;
   function toast(msg){
@@ -2493,14 +2549,19 @@ window.SUBJECTS.push(
     $('#pageChips').innerHTML = PAGES.map(p =>
       '<button type="button" class="chip' + (p === state.form.pages ? ' on' : '') + '" data-pages="' + p + '">' + an(p) + ' صفحة</button>').join('');
   }
+  function fillForm(){
+    const f = $('#projectForm');
+    if(!f) return;
+    ['school','admin','teacher','group','classNo','start','due'].forEach(k => { if(f[k]) f[k].value = state.form[k] || ''; });
+    renderNames(); renderPageChips();
+  }
+
   function openForm(){
     const picked = topic(state.topicId);
     if(!picked){ toast('اختار فكرة الأول'); return; }
     $('#formPicked').innerHTML = '<div><small>المادة</small><br><b>' + esc(picked.subject.name) + '</b></div>' +
       '<div style="border-inline-start:1px solid rgba(255,255,255,.12);padding-inline-start:10px"><small>الفكرة</small><br><b>' + esc(picked.topic.title) + '</b></div>';
-    const f = $('#projectForm');
-    ['school','admin','teacher','group','classNo','start','due'].forEach(k => { if(f[k]) f[k].value = state.form[k] || ''; });
-    renderNames(); renderPageChips();
+    fillForm();
     show('screen-form');
   }
 
@@ -2723,6 +2784,12 @@ window.SUBJECTS.push(
     $('#newBtn').addEventListener('click', newProject);
     $('#pdfBtn').addEventListener('click', printView);
     $('#copyBtn').addEventListener('click', copyResearch);
+    $('#linkBtn').addEventListener('click', () => {
+      const url = projectLink();
+      const done = () => toast('اتنسخ لينك المشروع — أي حد يفتحه يلاقي البحث جاهز');
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+      else fallbackCopy(url, done);
+    });
     $('#generateBtn').addEventListener('click', (e) => { e.preventDefault(); generate(); });
     $('#projectForm').addEventListener('submit', (e) => { e.preventDefault(); generate(); });
 
@@ -2809,9 +2876,19 @@ window.SUBJECTS.push(
     state.form.start = iso(today); state.form.due = iso(due);
   }
 
-  document.addEventListener('DOMContentLoaded', boot);
+  function bootFromHash(){
+    const obj = readHash();
+    if(!obj) return false;
+    if(!applyPayload(obj)) return false;
+    renderChips(); renderTopics(); fillForm();
+    generate();
+    return true;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => { boot(); bootFromHash(); });
+  window.addEventListener('hashchange', () => { if(readHash()) bootFromHash(); });
 })();
 
 </script>
 </body>
-  </html>
+                </html>
