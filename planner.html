@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>منظّم المذاكرة — محمود أشرف</title>
+<meta name="description" content="مولّد جدول مذاكرة أسبوعي: دخّل موادك وعدد ساعات كل مادة وطلّع جدول موزّع على الأيام.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--gold2:#b9924a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;justify-content:center;padding:16px 14px 28px;overflow-x:hidden}
+.wrap{width:100%;max-width:460px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:23px;margin-bottom:5px;letter-spacing:-.2px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.8;margin-bottom:16px}
+.panel{background:linear-gradient(180deg,#16161c,#0f0f13);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:1fr 74px 32px;gap:6px;align-items:center}
+.row input{width:100%;background:#14141a;border:1px solid var(--line);border-radius:11px;padding:11px 10px;color:var(--txt);font-family:inherit;font-size:14px}
+.row input.name{text-align:right}
+.row input.h{text-align:center}
+.row input:focus{outline:0;border-color:var(--gold2);background:#1a1a21}
+.row .del{background:transparent;border:1px solid var(--line);border-radius:10px;color:#8a6a6a;font-size:16px;height:38px;cursor:pointer;font-family:inherit}
+.head{display:grid;grid-template-columns:1fr 74px 32px;gap:6px;font-size:10.5px;color:var(--mut);padding:0 2px;margin-bottom:6px}
+.head span:nth-child(2){text-align:center}
+.head span:first-child{text-align:right}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opts label{font-size:11.5px;color:var(--mut);display:block;margin-bottom:5px}
+.opts select{width:100%;background:#14141a;border:1px solid var(--line);border-radius:11px;padding:10px;color:var(--txt);font-family:inherit;font-size:13.5px}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600;font-size:14px;margin-top:8px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sched{display:none;margin-top:6px}
+.sched.on{display:block}
+.day{background:linear-gradient(180deg,#16161c,#0f0f13);border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:9px}
+.day.off{opacity:.45}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.dh b{font-size:14px}
+.dh span{font-size:11px;color:var(--mut)}
+.ses{display:flex;flex-wrap:wrap;gap:6px}
+.ses i{font-style:normal;font-size:12px;padding:6px 10px;border-radius:9px;background:#221d14;border:1px solid #3d3323;color:var(--gold)}
+.ses i.rest{background:transparent;border-style:dashed;border-color:#33333c;color:#6c6a66}
+.sum{font-size:11.5px;color:var(--mut);text-align:center;margin:12px 0 4px;line-height:1.8}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:14px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:21px}
+  .row,.head{grid-template-columns:1fr 62px 30px;gap:5px}
+  .row input{padding:10px 6px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">منظّم المذاكرة</div></div>
+  <h1>اعمل <span>جدول مذاكرة</span></h1>
+  <p class="sub">اكتب موادك وعدد الساعات اللي محتاجها كل أسبوع، والمنظّم هيوزّعها على أيام الأسبوع بالتساوي.</p>
+
+  <div class="panel">
+    <div class="head"><span>المادة</span><span>ساعات/أسبوع</span><span></span></div>
+    <div class="rows" id="rows"></div>
+    <div class="tools">
+      <button class="btn ghost" id="add">+ مادة</button>
+      <button class="btn ghost" id="clear">امسح الكل</button>
+    </div>
+    <div class="opts">
+      <div>
+        <label>أيام المذاكرة</label>
+        <select id="days">
+          <option value="5">٥ أيام</option>
+          <option value="6" selected>٦ أيام</option>
+          <option value="7">٧ أيام</option>
+        </select>
+      </div>
+      <div>
+        <label>أقصى ساعات في اليوم</label>
+        <select id="maxh">
+          <option value="2">٢ ساعات</option>
+          <option value="3" selected>٣ ساعات</option>
+          <option value="4">٤ ساعات</option>
+          <option value="6">٦ ساعات</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn" id="build">اعمل الجدول</button>
+  <button class="btn ghost" id="copy">انسخ الجدول كنص</button>
+
+  <div class="sched" id="sched"></div>
+  <div class="sum" id="sum"></div>
+  <div class="credit">أداة من تصميم محمود أشرف</div>
+</div>
+
+<script>
+(function(){
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return AR[+c]||c}).join('')}
+  var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+  var rowsEl=document.getElementById('rows'),schedEl=document.getElementById('sched'),sumEl=document.getElementById('sum');
+  var lastText='';
+
+  function addRow(name,hours){
+    var d=document.createElement('div');
+    d.className='row';
+    d.innerHTML='<input class="name" type="text" placeholder="اسم المادة" value="'+(name||'')+'">'+
+      '<input class="h" type="number" inputmode="numeric" min="1" max="20" placeholder="٣" value="'+(hours||'')+'">'+
+      '<button class="del" type="button" aria-label="امسح">✕</button>';
+    d.querySelector('.del').addEventListener('click',function(){
+      if(rowsEl.children.length===1){d.querySelector('.name').value='';d.querySelector('.h').value='';return}
+      d.remove();
+    });
+    rowsEl.appendChild(d);
+    return d;
+  }
+
+  function collect(){
+    var out=[];
+    Array.prototype.forEach.call(rowsEl.children,function(d){
+      var n=d.querySelector('.name').value.trim();
+      var h=parseInt(d.querySelector('.h').value,10);
+      if(!n||!h||h<1)return;
+      out.push({name:n,hours:Math.min(h,20)});
+    });
+    return out;
+  }
+
+  function build(){
+    var subs=collect();
+    if(!subs.length){
+      schedEl.classList.remove('on');
+      sumEl.textContent='اكتب مادة واحدة على الأقل بالساعات.';
+      lastText='';
+      return;
+    }
+    var dayCount=+document.getElementById('days').value;
+    var maxH=+document.getElementById('maxh').value;
+    // sessions of one hour, ordered by subject so they spread out
+    var units=[];
+    subs.forEach(function(s){
+      for(var i=0;i<s.hours;i++)units.push(s.name);
+    });
+    var total=units.length;
+    var days=[];
+    for(var i=0;i<7;i++)days.push([]);
+    // first dayCount days get sessions, rest are rest days
+    var active=days.slice(0,dayCount);
+    var idx=0;
+    var guard=0;
+    while(idx<units.length&&guard<5000){
+      guard++;
+      var placed=false;
+      for(var d=0;d<active.length&&idx<units.length;d++){
+        if(active[d].length>=maxH)continue;
+        // avoid same subject twice in a row on the same day when possible
+        if(active[d].length&&active[d][active[d].length-1]===units[idx]&&active.length>1){
+          var alt=-1;
+          for(var k=1;k<active.length;k++){
+            var dd=(d+k)%active.length;
+            if(active[dd].length<maxH&&active[dd][active[dd].length-1]!==units[idx]){alt=dd;break}
+          }
+          if(alt>=0){active[alt].push(units[idx]);idx++;placed=true;continue}
+        }
+        active[d].push(units[idx]);idx++;placed=true;
+      }
+      if(!placed)break;
+    }
+    // render
+    schedEl.innerHTML='';
+    var text='جدول المذاكرة الأسبوعي\n';
+    days.forEach(function(list,i){
+      var isRest=list.length===0;
+      var box=document.createElement('div');
+      box.className='day'+(isRest?' off':'');
+      var h='<div class="dh"><b>'+DAYS[i]+'</b><span>'+(isRest?'يوم راحة':ar(list.length)+' ساعة')+'</span></div>';
+      var ses='<div class="ses">';
+      if(isRest){ses+='<i class="rest">راحة</i>'}
+      else{list.forEach(function(n){ses+='<i>'+n+'</i>'})}
+      ses+='</div>';
+      box.innerHTML=h+ses;
+      schedEl.appendChild(box);
+      text+=DAYS[i]+': '+(isRest?'راحة':list.join(' · '))+'\n';
+    });
+    schedEl.classList.add('on');
+    var left=units.length-idx;
+    sumEl.textContent='إجمالي '+ar(total)+' ساعة في الأسبوع'+(left>0?' — فيه '+ar(left)+' ساعة مش لاقية مكان، زوّد أقصى ساعات في اليوم':'');
+    lastText=text;
+  }
+
+  document.getElementById('add').addEventListener('click',function(){addRow();});
+  document.getElementById('clear').addEventListener('click',function(){
+    rowsEl.innerHTML='';addRow('',3);schedEl.classList.remove('on');sumEl.textContent='';
+  });
+  document.getElementById('build').addEventListener('click',build);
+  document.getElementById('copy').addEventListener('click',function(){
+    if(!lastText){build();}
+    if(!lastText){sumEl.textContent='اعمل الجدول الأول.';return}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastText).then(function(){sumEl.textContent='اتنسخ الجدول، الصقه في أي مكان.'},function(){sumEl.textContent='مش قادر أنسخ، جرّب تحدد النص بنفسك.'});
+    }else{sumEl.textContent='المتصفح مش بيسمح بالنسخ هنا.'}
+  });
+  addRow('رياضيات',4);
+  addRow('فيزياء',3);
+  addRow('إنجليزي',2);
+  build();
+})();
+</script>
+</body>
+</html>
