@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>تحدي المعلومات — محمود أشرف</title>
+<meta name="description" content="لعبة أسئلة عامة بالعربي: ١٠ أسئلة و١٥ ثانية لكل سؤال، شوف بتعرف كام.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--gold2:#b9924a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;justify-content:center;padding:14px;overflow-x:hidden}
+.wrap{width:100%;max-width:430px;display:flex;flex-direction:column;min-height:calc(100dvh - 28px)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:22px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.7;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.st i{display:block;font-size:10.5px;color:var(--mut);font-style:normal;margin-bottom:3px}
+.st b{font-size:16px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.qcard{background:linear-gradient(160deg,#1b1b22,#101014);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.qtext{font-size:16.5px;line-height:1.8;font-weight:700;min-height:60px}
+.bar{height:5px;border-radius:99px;background:#241f16;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e6c07a,#b9924a);transition:width .25s linear}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{width:100%;text-align:right;border:1px solid #34343d;background:linear-gradient(160deg,#22222b,#15151b);color:var(--txt);
+  border-radius:14px;padding:14px 15px;font-size:14.5px;font-family:inherit;cursor:pointer;transition:.12s;line-height:1.6}
+.opt:active{transform:scale(.99)}
+.opt.ok{border-color:#4f8a4f;background:linear-gradient(160deg,#1d2a1d,#141a14);color:#a9e2a9}
+.opt.bad{border-color:#8a4f4f;background:linear-gradient(160deg,#2a1d1d,#141a14);color:#e2a9a9}
+.opt:disabled{cursor:default}
+.btn{width:100%;border:0;border-radius:15px;padding:15px;font-size:15.5px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.msg{position:fixed;inset:0;background:rgba(6,6,8,.86);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.msg.on{display:flex}
+.card2{width:100%;max-width:340px;background:linear-gradient(180deg,#1a1a21,#101014);border:1px solid var(--gold2);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.card2 h2{font-size:21px;margin-bottom:6px}
+.card2 h2 span{color:var(--gold)}
+.card2 p{font-size:13.5px;color:var(--mut);line-height:1.9;margin-bottom:16px}
+.big{font-size:34px;color:var(--gold);font-weight:800;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:auto;padding-top:12px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:20px}
+  .qtext{font-size:15.5px}
+  .opt{font-size:13.5px;padding:12px 12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">تحدي المعلومات</div></div>
+  <h1>تحدي <span>المعلومات</span></h1>
+  <p class="sub">١٠ أسئلة عامة، ١٥ ثانية للسؤال. كل إجابة صح بنقطة، ولو الوقت خلص السؤال بيتحسب غلط.</p>
+
+  <div class="stats">
+    <div class="st"><i>السؤال</i><b id="qn">١/١٠</b></div>
+    <div class="st"><i>النقط</i><b id="sc">٠</b></div>
+    <div class="st"><i>الوقت</i><b id="tm">١٥</b></div>
+  </div>
+
+  <div class="qcard">
+    <div class="qtext" id="q">اضغط ابدأ عشان تبدأ التحدي</div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+
+  <div class="opts" id="opts"></div>
+  <button class="btn" id="start" style="margin-top:12px">ابدأ التحدي</button>
+  <div class="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+
+<div class="msg" id="msg">
+  <div class="card2">
+    <h2>نتيجتك <span>النهائية</span></h2>
+    <div class="big" id="ms">٠/١٠</div>
+    <p id="mp"></p>
+    <button class="btn" id="mbtn">العب تاني</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return AR[+c]||c}).join('')}
+  var BANK=[
+    {q:'إيه أطول نهر في العالم؟',o:['النيل','الأمازون','المسيسيبي','اليانغتسي'],a:0},
+    {q:'كوكب إيه أقرب للشمس؟',o:['الزهرة','عطارد','المريخ','المشتري'],a:1},
+    {q:'كم عدد أيام شهر فبراير في السنة الكبيسة؟',o:['٢٨','٢٩','٣٠','٣١'],a:1},
+    {q:'مين مؤلف رواية «الحرافيش»؟',o:['طه حسين','نجيب محفوظ','يوسف إدريس','توفيق الحكيم'],a:1},
+    {q:'إيه أكبر دولة في العالم من حيث المساحة؟',o:['الصين','كندا','روسيا','أمريكا'],a:2},
+    {q:'الكلمة اللي معناها عكس «الكرم»؟',o:['البخل','السخاء','الجود','العطاء'],a:0},
+    {q:'في الكيمياء، الرمز H بيرمز لإيه؟',o:['الأكسجين','الهيدروجين','الحديد','النيتروجين'],a:1},
+    {q:'كم عدد أضلاع المثلث؟',o:['٢','٣','٤','٥'],a:1},
+    {q:'أعلى قمة جبلية في العالم؟',o:['كليمنجارو','إيفرست','الألب','مونت بلانك'],a:1},
+    {q:'الجهاز اللي بيضخ الدم في الجسم؟',o:['الكبد','الرئة','القلب','الكلى'],a:2},
+    {q:'إيه أسرع حيوان بري؟',o:['الأسد','الفهد الصياد','الحصان','الغزال'],a:1},
+    {q:'كم عدد قارات العالم؟',o:['٥','٦','٧','٨'],a:2},
+    {q:'«الأهرامات» موجودة في أي مدينة؟',o:['الأقصر','أسوان','الجيزة','الإسكندرية'],a:2},
+    {q:'إيه وحدة قياس شدة التيار الكهربي؟',o:['الفولت','الأمبير','الأوم','الواط'],a:1},
+    {q:'كم عدد حروف اللغة العربية؟',o:['٢٦','٢٧','٢٨','٢٩'],a:2},
+    {q:'أي حيوان بيُعرف بـ«سفينة الصحراء»؟',o:['الحصان','الجمل','الحمار','الثور'],a:1},
+    {q:'الشمس بتشرق من ناحية إيه؟',o:['الغرب','الشرق','الشمال','الجنوب'],a:1},
+    {q:'إيه أطول عظمة في جسم الإنسان؟',o:['عظمة الفخذ','عظمة الساق','عظمة العضد','الترقوة'],a:0},
+    {q:'مين مكتشف قانون الجذب العام؟',o:['أينشتاين','نيوتن','غاليليو','كبلر'],a:1},
+    {q:'إيه عاصمة اليابان؟',o:['أوساكا','كيوتو','طوكيو','سابورو'],a:2},
+    {q:'كم مللي في اللتر الواحد؟',o:['١٠٠','٥٠٠','١٠٠٠','١٠٠٠٠'],a:2},
+    {q:'«المتنبي» كان إيه؟',o:['طبيب','شاعر','فلكي','رحّالة'],a:1}
+  ];
+  var qnEl=document.getElementById('qn'),scEl=document.getElementById('sc'),tmEl=document.getElementById('tm'),
+      qEl=document.getElementById('q'),optsEl=document.getElementById('opts'),barEl=document.getElementById('bar'),msgEl=document.getElementById('msg');
+  var TOTAL=10, PER=15;
+  var deck=[],idx=0,score=0,left=PER,timer=null,locked=true,playing=false;
+
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function start(){
+    deck=shuffle(BANK.slice()).slice(0,TOTAL);
+    idx=0;score=0;playing=true;
+    msgEl.classList.remove('on');
+    scEl.textContent='٠';
+    document.getElementById('start').style.display='none';
+    show();
+  }
+  function show(){
+    locked=false;
+    var item=deck[idx];
+    qnEl.textContent=ar(idx+1)+'/'+ar(TOTAL);
+    qEl.textContent=item.q;
+    optsEl.innerHTML='';
+    item.o.forEach(function(txt,i){
+      var b=document.createElement('button');
+      b.className='opt';b.type='button';b.textContent=txt;
+      b.addEventListener('click',function(){answer(i,b)});
+      optsEl.appendChild(b);
+    });
+    left=PER;tmEl.textContent=ar(left);barEl.style.width='100%';
+    clearInterval(timer);
+    timer=setInterval(function(){
+      left--;tmEl.textContent=ar(Math.max(0,left));
+      barEl.style.width=Math.max(0,left/PER*100)+'%';
+      if(left<=0){clearInterval(timer);answer(-1,null)}
+    },1000);
+  }
+  function answer(pick,btn){
+    if(locked)return;
+    locked=true;clearInterval(timer);
+    var item=deck[idx];
+    var kids=optsEl.children;
+    for(var i=0;i<kids.length;i++){
+      kids[i].disabled=true;
+      if(i===item.a)kids[i].classList.add('ok');
+    }
+    if(pick===item.a){score++;scEl.textContent=ar(score)}
+    else if(btn)btn.classList.add('bad');
+    setTimeout(function(){
+      idx++;
+      if(idx>=deck.length){finish();return}
+      show();
+    },pick===item.a?520:900);
+  }
+  function finish(){
+    playing=false;clearInterval(timer);
+    document.getElementById('ms').textContent=ar(score)+'/'+ar(TOTAL);
+    var pct=Math.round(score/TOTAL*100);
+    var msg= pct>=90?'ممتاز! معلوماتك قوية جدًا.': pct>=70?'حلو جدًا، محتاج تراجع حاجات بسيطة.': pct>=50?'مقبول، جرّب تاني وتقدر أحسن.':'جرّب تاني، التحدي محتاج تركيز.';
+    document.getElementById('mp').textContent=msg;
+    msgEl.classList.add('on');
+    document.getElementById('start').style.display='block';
+    document.getElementById('start').textContent='العب تاني';
+    qEl.textContent='خلص التحدي — نتيجتك '+ar(score)+' من '+ar(TOTAL);
+    optsEl.innerHTML='';
+  }
+  document.getElementById('start').addEventListener('click',start);
+  document.getElementById('mbtn').addEventListener('click',start);
+})();
+</script>
+</body>
+</html>
