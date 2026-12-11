@@ -613,6 +613,9 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   .topbar.scrolled{background:rgba(7,9,13,.95)}
 }
 
+.share-link{margin-top:8px;background:none;border:0;padding:0;color:#d9b45b;font-family:inherit;
+  font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -808,6 +811,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
         <small class="kicker" id="resSubject">—</small>
         <h2 id="resTitle">—</h2>
         <div class="meta" id="resMeta"></div>
+        <button class="share-link" id="linkBtn" type="button">انسخ لينك المشروع</button>
       </div>
       <button class="back" id="newProject" type="button" title="مشروع جديد">✕</button>
     </div>
@@ -828,7 +832,6 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       <button class="btn primary" id="pdfBtn" type="button">حفظ PDF</button>
       <button class="btn ghost" id="wordBtn" type="button">تحميل Word</button>
       <button class="btn ghost" id="copyBtn" type="button">نسخ البحث</button>
-      <button class="btn ghost" id="linkBtn" type="button">نسخ اللينك</button>
       <button class="btn ghost" id="newBtn" type="button">مشروع جديد</button>
     </div>
   </section>
@@ -2196,7 +2199,6 @@ window.SUBJECTS.push(
         '<span class="ts">' + esc(t.summary) + '</span>' +
         '<span class="tfoot"><span class="tag">' + esc(t.method_type || s.name) + '</span>' +
           ((s.badge === 'official' || OFFICIAL[s.id]) ? '<span class="tag off">القائمة الرسمية</span>' : '') +
-          '<span class="price">' + money(CFG.price.single) + '</span>' +
           '<span class="pick">✓ مختارة</span></span>' +
       '</button>').join('');
     const note = $('#topicNote');
@@ -2206,6 +2208,7 @@ window.SUBJECTS.push(
     const picked = state.topicId && topic(state.topicId);
     $('#pickedTopic').textContent = picked ? picked.topic.title : 'لسه مختارتش';
     $('#toFormBtn').disabled = !picked;
+    $('#toFormBtn').textContent = picked ? 'كمّل البيانات' : 'اختار فكرة الأول';
   }
 
   /* ---------- form ---------- */
