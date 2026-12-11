@@ -1924,6 +1924,8 @@ window.SUBJECTS.push(
 
   function showPaywall(){
     const picked = topic(state.topicId);
+    const payAmt = $('#ordAmount');
+    if(payAmt && !payAmt.value) payAmt.value = String(PRICES.single);
     const el = $('#lockTopic');
     if(el){ if(picked){ el.textContent = 'هتفتح: ' + picked.topic.title + ' — ' + picked.subject.name; el.hidden = false; } else { el.hidden = true; } }
     lockMsg('');
