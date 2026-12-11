@@ -2368,7 +2368,7 @@ window.SUBJECTS.push(
   }
 
   function blockHTML(bl){
-    if(bl.t === 'h2') return '<h2>' + esc(bl.x) + '</h2>';
+    if(bl.t === 'h2') return '<h2' + (bl.id ? ' id="' + esc(bl.id) + '"' : '') + '>' + esc(bl.x) + '</h2>';
     if(bl.t === 'h3') return '<h3>' + esc(bl.x) + '</h3>';
     if(bl.t === 'p') return '<p>' + esc(bl.x) + '</p>';
     if(bl.t === 'ul') return '<ul>' + bl.x.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
