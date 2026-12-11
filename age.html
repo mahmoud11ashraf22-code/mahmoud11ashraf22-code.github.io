@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>حاسبة العمر — محمود أشرف</title>
+<meta name="description" content="احسب عمرك بالسنين والشهور والأيام، وشوف عيد ميلادك الجاي بعد كام يوم.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;justify-content:center;padding:14px;overflow-x:hidden}
+.wrap{width:100%;max-width:420px;display:flex;flex-direction:column;min-height:calc(100dvh - 28px)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:22px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.7;margin-bottom:14px}
+.card{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:7px}
+input[type=date]{width:100%;background:#0d0d11;border:1px solid #2f2f38;border-radius:13px;color:var(--txt);
+  font-family:inherit;font-size:17px;font-weight:700;padding:13px 14px;outline:none;color-scheme:dark}
+input[type=date]:focus{border-color:#7d6534;box-shadow:0 0 0 3px rgba(230,192,122,.1)}
+.out{background:linear-gradient(160deg,#1d1a13,#121115);border:1px solid #3c3524;border-radius:20px;padding:18px;text-align:center}
+.out i{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-bottom:6px}
+.out .big{font-size:34px;font-weight:800;color:var(--gold);line-height:1.2;font-variant-numeric:tabular-nums}
+.out .big small{font-size:15px;font-weight:700;color:var(--txt)}
+.out .det{font-size:12.5px;color:var(--mut);line-height:1.95;margin-top:12px;border-top:1px solid #2c2a22;padding-top:12px}
+.out .det b{color:var(--txt);font-variant-numeric:tabular-nums}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:auto;padding-top:12px;letter-spacing:.04em}
+@media (max-width:360px){h1{font-size:20px}.out .big{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">حاسبة العمر</div></div>
+  <h1>احسب <span>عمرك</span></h1>
+  <p class="sub">اكتب تاريخ ميلادك، وتشوف عمرك بالسنين والشهور والأيام، وكمان عيد ميلادك الجاي بعد كام يوم.</p>
+
+  <div class="card">
+    <label>تاريخ الميلاد</label>
+    <input type="date" id="bd" max="2026-12-31">
+  </div>
+
+  <div class="out">
+    <i>عمرك</i>
+    <div class="big" id="main">—</div>
+    <div class="det" id="det">اختار التاريخ الأول.</div>
+  </div>
+
+  <div class="credit">أداة من تصميم محمود أشرف</div>
+</div>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(s){return String(s).replace(/[0-9]/g,function(d){return AR[+d];});}
+  function arNum(n){return ar(String(n));}
+  var bd=document.getElementById("bd"), mainEl=document.getElementById("main"), detEl=document.getElementById("det");
+
+  function daysIn(y,m){return new Date(y,m+1,0).getDate();}
+
+  function calc(){
+    var v=bd.value;
+    if(!v){mainEl.textContent="—";detEl.textContent="اختار التاريخ الأول.";return;}
+    var p=v.split("-").map(Number);
+    var by=p[0], bm=p[1]-1, bday=p[2];
+    var now=new Date();
+    var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var birth=new Date(by,bm,bday);
+    if(birth>today){mainEl.textContent="—";detEl.textContent="التاريخ ده في المستقبل.";return;}
+
+    var y=today.getFullYear()-by, m=today.getMonth()-bm, d=today.getDate()-bday;
+    if(d<0){ m--; d+=daysIn(today.getFullYear(), (today.getMonth()-1+12)%12); }
+    if(m<0){ y--; m+=12; }
+
+    var totalDays=Math.round((today-birth)/86400000);
+    var next=new Date(today.getFullYear(),bm,bday);
+    if(next<today) next=new Date(today.getFullYear()+1,bm,bday);
+    var toNext=Math.round((next-today)/86400000);
+    var isToday=toNext===0;
+    var weeks=Math.floor(totalDays/7);
+    var hours=totalDays*24;
+
+    mainEl.innerHTML=arNum(y)+" <small>سنة</small> "+arNum(m)+" <small>شهر</small> "+arNum(d)+" <small>يوم</small>";
+    detEl.innerHTML=
+      "إجمالي أيام عمرك <b>"+arNum(totalDays)+"</b> يوم · يعني <b>"+arNum(weeks)+"</b> أسبوع تقريبًا"+
+      "<br>عيد ميلادك الجاي "+(isToday?"<b>النهاردة!</b>":"بعد <b>"+arNum(toNext)+"</b> يوم")+
+      "<br>ساعات عمرك حوالي <b>"+arNum(hours)+"</b> ساعة";
+  }
+  bd.addEventListener("input",calc);
+  bd.addEventListener("change",calc);
+  calc();
+})();
+</script>
+</body>
+</html>
