@@ -486,6 +486,10 @@ a{color:var(--gold2)}
 .lock-topic{margin:0 0 16px;font-size:13px;color:var(--gold2);background:rgba(217,180,91,.08);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 .lock-box .btn.ghost{margin-top:12px;width:100%}
 
+.tag.off{color:#0d0b07;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent;font-weight:700}
+.tag.sug{color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.src-note{margin:6px 0 14px;font-size:12.5px;color:var(--muted);line-height:1.9}
+
 </style>
 </head>
 <body>
@@ -575,7 +579,7 @@ a{color:var(--gold2)}
       <div><small class="kicker">الخطوة ١ من ٢</small><h2>اختر المادة والفكرة</h2></div>
     </div>
     <div class="chips" id="subjectChips" role="tablist"></div>
-    <p class="tracknote">الطالب يدرس ٣ مواد إجبارية (العربية · اللغة الأجنبية الأولى · التاريخ المصري) + مادة تخصصية واحدة حسب مساره. والأفكار هنا مقترحة من المنصة وليست قائمة الوزارة الرسمية — اختر فكرتك أو فكرة معلمك.</p>
+    <p class="tracknote" id="topicNote">الطالب يدرس ٣ مواد إجبارية (العربية · اللغة الأجنبية الأولى · التاريخ المصري) + مادة تخصصية واحدة حسب مساره. والأفكار هنا مقترحة من المنصة وليست قائمة الوزارة الرسمية — اختر فكرتك أو فكرة معلمك.</p>
     <div class="topic-grid" id="topicGrid"></div>
     <div class="sticky-bar">
       <div class="sticky-info"><small>الفكرة المختارة</small><b id="pickedTopic">لسه مختارتش</b></div>
@@ -935,7 +939,7 @@ window.SUBJECTS.push(
 
 </script>
 <script>
-<script src="content/arabic.js?v=3f4da7be"></script>
+<script src="content/arabic.js?v=c6476bf6"></script>
 <script src="content/english.js?v=904b8736"></script>
 <script src="content/history.js?v=a55262c3"></script>
 <script src="content/physics.js?v=052aa75b"></script>
@@ -1079,6 +1083,7 @@ window.SUBJECTS.push(
     /* المقدمة */
     H2('المقدمة', 'intro');
     (t.intro || []).forEach(P);
+    if(t.main_question) P('السؤال الرئيسي للبحث: «' + t.main_question + '»');
     P('أُعِدّ هذا البحث ضمن النشاط التعليمي لمادة ' + ctx.subject.name + '، الصف الثاني الثانوي — ' + TEACHER +
       '، بإشراف ' + ctx.teacher + ' في ' + ctx.school + '، الإدارة التعليمية: ' + ctx.admin +
       '، ويقدّمه ' + ctx.teamPhrase + (ctx.group ? ' ضمن «' + ctx.group + '»' : '') +
@@ -1412,6 +1417,7 @@ window.SUBJECTS.push(
   const an = E.an, esc = E.esc, DOTS = E.DOTS;
   const KEY = 'ms_research_project_v1';
   const PAGES = [7, 9, 11, 13, 15, 17];
+  const OFFICIAL = {arabic: true}; // المواد اللي عندها قائمة رسمية منشورة
 
   const state = {
     subjectId: (window.SUBJECTS[0] || {}).id,
@@ -1628,8 +1634,14 @@ window.SUBJECTS.push(
       '<button type="button" class="topic' + (t.id === state.topicId ? ' on' : '') + '" data-topic="' + t.id + '">' +
         '<span class="tt">' + esc(t.title) + '</span>' +
         '<span class="ts">' + esc(t.summary) + '</span>' +
-        '<span class="tfoot"><span class="tag">' + esc(t.method_type || s.name) + '</span><span class="pick">✓ مختارة</span></span>' +
+        '<span class="tfoot"><span class="tag">' + esc(t.method_type || s.name) + '</span>' +
+          (OFFICIAL[s.id] ? '<span class="tag off">القائمة الرسمية</span>' : '<span class="tag sug">مقترحة</span>') +
+          '<span class="pick">✓ مختارة</span></span>' +
       '</button>').join('');
+    const note = $('#topicNote');
+    if(note) note.textContent = OFFICIAL[s.id]
+      ? 'الطالب يدرس ٣ مواد إجبارية (العربية · اللغة الأجنبية الأولى · التاريخ المصري) + مادة تخصصية. عناوين وأسئلة العربي هنا من القائمة الرسمية للوزارة بالترتيب، وباقي المواد أفكار مقترحة.'
+      : 'الطالب يدرس ٣ مواد إجبارية (العربية · اللغة الأجنبية الأولى · التاريخ المصري) + مادة تخصصية. الأفكار هنا مقترحة من المنصة، والقائمة الرسمية للمادة دي مش منشورة — اختر فكرتنا أو فكرة معلمك.';
     const picked = state.topicId && topic(state.topicId);
     $('#pickedTopic').textContent = picked ? picked.topic.title : 'لسه مختارتش';
     $('#toFormBtn').disabled = !picked;
@@ -1715,7 +1727,7 @@ window.SUBJECTS.push(
   /* ---------- result ---------- */
   function renderResult(){
     const p = state.project, c = p.ctx;
-    $('#resSubject').textContent = c.subject.name + (c.topic.method_type ? ' · أداة البحث: ' + c.topic.method_type : '');
+    $('#resSubject').textContent = c.subject.name + (c.topic.method_type ? ' · أداة البحث: ' + c.topic.method_type : '') + (OFFICIAL[c.subject.id] ? ' · القائمة الرسمية' : '');
     $('#resTitle').textContent = c.topic.title;
     const words = p.research.sheets.reduce((a, sh) => a + sh.reduce((x, bl) => x + (bl.w || 0), 0), 0);
     const chips = [
