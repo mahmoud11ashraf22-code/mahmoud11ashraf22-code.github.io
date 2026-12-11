@@ -490,6 +490,30 @@ a{color:var(--gold2)}
 .tag.sug{color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line2)}
 .src-note{margin:6px 0 14px;font-size:12.5px;color:var(--muted);line-height:1.9}
 
+
+  /* ---------- MAH PAY داخل شاشة الدفع ---------- */
+  .pay-price{display:flex;gap:8px;margin:0 0 12px}
+  .pay-price>div{flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:14px;padding:10px 12px;text-align:center}
+  .pay-price small{display:block;color:var(--muted);font-size:10.5px;margin-bottom:4px}
+  .pay-price b{font-size:16px;color:var(--gold2);letter-spacing:.3px}
+  .pay-price .bundle{border-color:rgba(217,180,91,.45);background:rgba(217,180,91,.08)}
+  .pay-price .bundle b{font-size:14.5px}
+  .pay-steps{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:13px;line-height:2;text-align:right}
+  .pay-steps small{display:block;color:var(--muted);font-size:11.5px;line-height:1.8;margin-top:4px}
+  .pay-num{display:flex;align-items:center;gap:8px;margin:6px 0;justify-content:center}
+  .pay-num span{direction:rtl;font-weight:900;font-size:20px;letter-spacing:1px;color:var(--gold2)}
+  .pay-copy{border:1px solid var(--line);background:rgba(217,180,91,.12);color:var(--gold2);border-radius:9px;padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+  .pay-form{display:grid;gap:10px}
+  .pay-form label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+  .pay-form input{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.35);color:var(--ink);font-family:inherit;font-size:14px;outline:none}
+  .pay-form input:focus{border-color:rgba(217,180,91,.5);box-shadow:0 0 0 3px rgba(217,180,91,.1)}
+  .pay-unlock{margin-top:16px;border-top:1px solid var(--line2);padding-top:14px}
+  .pay-unlock h3{font-size:14px;margin:0 0 10px;color:var(--gold2)}
+  .pay-link{display:block;margin:12px auto 0;background:none;border:0;color:var(--gold);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:underline}
+  .pay-status{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.9}
+  .pay-done{text-align:center;padding:12px 4px}
+  .pay-done .big-num{display:inline-block;margin:8px 0;padding:8px 16px;border-radius:12px;background:rgba(217,180,91,.14);border:1px solid var(--line);color:var(--gold2);font-weight:900;font-size:18px}
+  .pay-done p{color:var(--muted);font-size:12.5px;line-height:1.9;margin:6px 0 14px}
 </style>
 </head>
 <body>
@@ -514,7 +538,44 @@ a{color:var(--gold2)}
       <p class="lead">التصفح والمواد والمواضيع مفتوحة للكل. البحث والعرض والـ PDF بيتولدوا بعد تأكيد الدفع، ويظهروا كامل بعد الموافقة.</p>
       <p class="lock-topic" id="lockTopic" hidden></p>
       <!-- MAH PAY: زر/خطوات الدفع تتحط جوه paySlot. الوكيل بتاع MAH PAY يستبدل محتواه، والفحص النهائي بيفضل على hasAccess() -->
-      <div class="pay-slot" id="paySlot" hidden></div>
+      <div class="pay-slot" id="paySlot">
+        <div class="pay-price">
+          <div><small>سعر المشروع</small><b id="payPriceSingle">٣٠ جنيه</b></div>
+          <div class="bundle"><small>عرض</small><b id="payBundleText">٤ بحوث بـ ١٠٠ جنيه</b></div>
+        </div>
+
+        <div class="pay-steps">
+          <b>١) حوّل المبلغ على <span style="color:#e8412f">فودافون كاش</span></b>
+          <div class="pay-num"><span>٠١٥٥٨٢٨٨١٤٣</span><button class="pay-copy" id="payCopyBtn" type="button">نسخ الرقم</button></div>
+          <small>الرقم باللاتيني للتحويل: <b dir="ltr" style="letter-spacing:.5px">01558288143</b></small>
+          <small>من محفظتك: تحويل → اكتب الرقم → اكتب المبلغ → تأكيد. هتوصلك رسالة فيها رقم العملية — اكتبه تحت.</small>
+          <b>٢) املأ البيانات واكتب رقم العملية</b>
+        </div>
+
+        <form id="orderForm" class="pay-form" novalidate>
+          <label>الاسم بالكامل<input id="ordName" type="text" autocomplete="name" placeholder="مثال: محمد أحمد علي"></label>
+          <label>رقم التليفون اللي هتفتح بيه<input id="ordPhone" type="tel" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+          <label>المدرسة<input id="ordSchool" type="text" placeholder="مثال: مدرسة أسيوط الثانوية"></label>
+          <label>رقم عملية التحويل<input id="ordTransfer" type="text" dir="ltr" autocomplete="off" placeholder="الرقم اللي في رسالة فودافون كاش"></label>
+          <label>المبلغ اللي حوّلته<input id="ordAmount" type="tel" dir="ltr" inputmode="numeric" placeholder="30"></label>
+          <label>ملاحظة (اختياري)<input id="ordNote" type="text" placeholder="أي حاجة تحب تقولها"></label>
+          <button class="btn primary big" id="orderBtn" type="submit">إرسال الطلب</button>
+        </form>
+        <p class="lock-err" id="orderErr" role="alert" hidden></p>
+        <div class="pay-done" id="orderDone" hidden></div>
+
+        <div class="pay-unlock">
+          <h3>دفعت خلاص؟ افتح المشروع</h3>
+          <form id="unlockForm" class="pay-form" novalidate>
+            <label>رقم التليفون<input id="unPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx"></label>
+            <label>رقم التحويل أو كود التفعيل<input id="unCode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="رقم العملية أو BAC-XXXX-XXXX"></label>
+            <button class="btn primary" type="submit">افتح المشروع</button>
+          </form>
+          <p class="lock-err" id="unlockErr" role="alert" hidden></p>
+          <button class="pay-link" id="checkStatusBtn" type="button">لسه مستني الموافقة؟ اعرف حالة طلبك</button>
+          <p class="pay-status" id="statusLine" hidden></p>
+        </div>
+      </div>
       <form class="lock-form" id="lockForm" novalidate>
         <input id="lockCode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BAC-XXXX-XXXX" aria-label="كود الدخول">
         <button class="btn primary big" type="submit">عندي كود دخول</button>
@@ -1505,6 +1566,183 @@ window.SUBJECTS.push(
       return !!(o && codeValid(o.h));
     }catch(e){ return false; }
   }
+  /* ---------- MAH PAY: طلبات الدفع + الفتح برقم التليفون ---------- */
+  const PAY_API = 'https://mahpay-api.mahmoud11ashraf2.workers.dev';
+  const PKEY = 'ms_pay_v1';
+  const PRICES = { single: 30, bundle: 100, count: 4 };
+
+  function payToken(){
+    try{ const o = JSON.parse(localStorage.getItem(PKEY) || 'null'); return o && o.t ? String(o.t) : ''; }catch(e){ return ''; }
+  }
+  function paySave(token, name){
+    try{ localStorage.setItem(PKEY, JSON.stringify({t: token, n: name || '', d: new Date().toISOString()})); }catch(e){}
+  }
+  function payClear(){ try{ localStorage.removeItem(PKEY); }catch(e){} }
+  function payApi(path, body, method){
+    return fetch(PAY_API + path, {
+      method: method || 'POST',
+      headers: {'content-type': 'application/json'},
+      body: method === 'GET' ? undefined : JSON.stringify(body || {})
+    }).then(r => r.json());
+  }
+  function normPhoneLocal(v){
+    let d = String(v || '').replace(/\D/g, '');
+    if(d.indexOf('0020') === 0) d = '0' + d.slice(4);
+    else if(d.indexOf('20') === 0 && d.length === 12) d = '0' + d.slice(2);
+    if(/^1[0125]\d{8}$/.test(d)) d = '0' + d;
+    return /^01[0125]\d{8}$/.test(d) ? d : '';
+  }
+  function arNum(n){
+    return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+  }
+  function payErr(el, msg){
+    if(!el) return;
+    if(!msg){ el.hidden = true; el.textContent = ''; return; }
+    el.textContent = msg; el.hidden = false;
+  }
+  function paintPrices(){
+    const a = $('#payPriceSingle'), b = $('#payBundleText'), amt = $('#ordAmount');
+    if(a) a.textContent = arNum(PRICES.single) + ' جنيه';
+    if(b) b.textContent = arNum(PRICES.count) + ' بحوث بـ ' + arNum(PRICES.bundle) + ' جنيه';
+    if(amt) amt.placeholder = String(PRICES.single);
+  }
+  function loadPrices(){
+    payApi('/api/prices', null, 'GET').then(r => {
+      if(r && r.ok){
+        if(+r.single) PRICES.single = +r.single;
+        if(+r.bundle) PRICES.bundle = +r.bundle;
+        if(+r.bundle_count) PRICES.count = +r.bundle_count;
+        paintPrices();
+      }
+    }).catch(() => {});
+  }
+  function afterPayUnlock(){
+    const amt = $('#ordAmount');
+    if(amt && !amt.value) amt.value = String(PRICES.single);
+    if(state.pending){
+      state.pending = false;
+      generate();
+    } else {
+      show('screen-home');
+    }
+  }
+
+  function bindPay(){
+    const copyBtn = $('#payCopyBtn');
+    if(copyBtn && !copyBtn.dataset.bound){
+      copyBtn.dataset.bound = '1';
+      copyBtn.addEventListener('click', () => {
+        const num = '01558288143';
+        if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(num).then(() => toast('اتنسخ الرقم'), () => toast(num));
+        else toast(num);
+      });
+    }
+
+    const orderForm = $('#orderForm');
+    if(orderForm && !orderForm.dataset.bound){
+      orderForm.dataset.bound = '1';
+      orderForm.addEventListener('submit', ev => {
+        ev.preventDefault();
+        payErr($('#orderErr'), '');
+        const name = ($('#ordName').value || '').trim();
+        const phone = normPhoneLocal($('#ordPhone').value);
+        const school = ($('#ordSchool').value || '').trim();
+        const transfer = ($('#ordTransfer').value || '').trim();
+        const picked = topic(state.topicId);
+        const subject = picked ? picked.subject.name : '';
+        if(name.length < 3) return payErr($('#orderErr'), 'اكتب اسمك بالكامل.');
+        if(!phone) return payErr($('#orderErr'), 'رقم التليفون مش صح. اكتبه كده: 01xxxxxxxxx');
+        if(school.length < 2) return payErr($('#orderErr'), 'اكتب اسم المدرسة.');
+        if(!subject) return payErr($('#orderErr'), 'اختار المشروع تاني من الأول.');
+        if(transfer.replace(/[^A-Za-z0-9]/g, '').length < 4) return payErr($('#orderErr'), 'اكتب رقم عملية التحويل من رسالة فودافون كاش.');
+
+        const btn = $('#orderBtn');
+        btn.disabled = true; btn.textContent = 'بيتبعت…';
+        payApi('/api/order', {
+          name: name, phone: phone, school: school, subject: subject,
+          topic: picked ? picked.topic.title : '',
+          transfer_no: transfer, amount: $('#ordAmount').value || null, note: ($('#ordNote').value || '').trim()
+        }).then(r => {
+          btn.disabled = false; btn.textContent = 'إرسال الطلب';
+          if(!r || !r.ok) return payErr($('#orderErr'), (r && r.message) || 'مش قادر أبعت الطلب. جرّب تاني.');
+          const id = r.order && r.order.id;
+          const done = $('#orderDone');
+          orderForm.hidden = true;
+          done.hidden = false;
+          done.innerHTML = '<b style="font-size:16px;color:var(--green)">طلبك وصل ✓</b>' +
+            '<div class="big-num">طلب #' + id + '</div>' +
+            '<p>طلبك وصل، هيتفعّل بعد المراجعة.<br>أول ما نتأكد من التحويل هيتفتح المشروع لرقم تليفونك على أي موبايل أو متصفح.<br>ارجع تحت واكتب رقمك + رقم عملية التحويل بعد شوية.</p>' +
+            '<button class="btn primary" type="button" id="goUnlockBtn">ادخل للتفعيل</button>';
+          const go = $('#goUnlockBtn');
+          if(go) go.addEventListener('click', () => {
+            $('#unPhone').value = phone;
+            $('#unCode').value = transfer;
+            const u = $('#unlockForm');
+            if(u) u.scrollIntoView({behavior:'smooth', block:'center'});
+          });
+        }).catch(() => {
+          btn.disabled = false; btn.textContent = 'إرسال الطلب';
+          payErr($('#orderErr'), 'مشكلة في الاتصال. جرّب تاني.');
+        });
+      });
+    }
+
+    const unlockForm = $('#unlockForm');
+    if(unlockForm && !unlockForm.dataset.bound){
+      unlockForm.dataset.bound = '1';
+      unlockForm.addEventListener('submit', ev => {
+        ev.preventDefault();
+        payErr($('#unlockErr'), '');
+        const phone = normPhoneLocal($('#unPhone').value);
+        const code = ($('#unCode').value || '').trim();
+        if(!phone) return payErr($('#unlockErr'), 'رقم التليفون مش صح.');
+        if(code.length < 4) return payErr($('#unlockErr'), 'اكتب رقم عملية التحويل أو كود التفعيل.');
+        const btn = unlockForm.querySelector('button[type=submit]');
+        btn.disabled = true; btn.textContent = 'بيفتح…';
+        payApi('/api/access', {phone: phone, code: code}).then(r => {
+          btn.disabled = false; btn.textContent = 'افتح المشروع';
+          if(r && r.ok && r.token){
+            paySave(r.token, r.name || '');
+            toast('أهلاً ' + (r.name || '') + ' — اتفتح ✓');
+            afterPayUnlock();
+            return;
+          }
+          payErr($('#unlockErr'), (r && r.message) || 'مش قادر أفتح. جرّب تاني.');
+        }).catch(() => {
+          btn.disabled = false; btn.textContent = 'افتح المشروع';
+          payErr($('#unlockErr'), 'مشكلة في الاتصال. جرّب تاني.');
+        });
+      });
+    }
+
+    const statusBtn = $('#checkStatusBtn');
+    if(statusBtn && !statusBtn.dataset.bound){
+      statusBtn.dataset.bound = '1';
+      statusBtn.addEventListener('click', () => {
+        const line = $('#statusLine');
+        const phone = normPhoneLocal($('#unPhone').value);
+        if(!phone){ line.hidden = false; line.textContent = 'اكتب رقم تليفونك الأول.'; return; }
+        line.hidden = false; line.textContent = 'بيسأل…';
+        payApi('/api/status?phone=' + encodeURIComponent(phone), null, 'GET').then(r => {
+          const st = r && r.state;
+          line.textContent = st === 'pending' ? 'طلبك لسه تحت المراجعة. هنفعّله أول ما نتأكد من التحويل.'
+            : st === 'approved' ? 'رقمك مفعّل ✓ اكتب رقم عملية التحويل أو كود التفعيل واضغط «افتح المشروع».'
+            : st === 'rejected' ? 'الطلب مرفوض. كلّمنا واتساب 01558288143.'
+            : st === 'revoked' ? 'التفعيل اتلغى. كلّمنا واتساب 01558288143.'
+            : 'مفيش طلب بالرقم ده. لو لسه هدفع، ابعت طلب من الفورم فوق.';
+        }).catch(() => { line.textContent = 'مش قادر أجيب الحالة. جرّب تاني.'; });
+      });
+    }
+  }
+
+  function payVerifySaved(){
+    const t = payToken();
+    if(!t) return;
+    payApi('/api/verify', {token: t}).then(r => {
+      if(!r || !r.ok) payClear();
+    }).catch(() => {});
+  }
+
   /* ================= نقطة فحص الوصول (hook) =================
      * hasAccess(): الدالة الوحيدة اللي بتقرر هل المستخدم مسموح له يدخل.
      * حاليًا بترجع isUnlocked() = فحص الكود على الجهاز.
@@ -1512,7 +1750,7 @@ window.SUBJECTS.push(
      * اللي يتحقق من الكود أو رقم الطالب، ويخزّن النتيجة في localStorage.
      */
   function hasAccess(){
-    return isUnlocked();
+    return !!payToken() || isUnlocked();
   }
 
   function unlock(hash){
@@ -1975,6 +2213,10 @@ window.SUBJECTS.push(
 
   function boot(){
     bindLock();
+    bindPay();
+    paintPrices();
+    loadPrices();
+    payVerifySaved();
     const k = (new URLSearchParams(location.search)).get('k');
     if(!hasAccess() && k && tryCode(k).ok){
       startApp();
