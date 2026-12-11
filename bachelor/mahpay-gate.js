@@ -75,8 +75,10 @@
     + '.mp-form label{display:grid;gap:5px;font-size:12px;font-weight:700;color:#a79f8f;text-align:right}'
     + '.mp-form input{width:100%;padding:12px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.35);color:#f4efe4;font-family:inherit;font-size:14px;outline:none}'
     + '.mp-form input:focus{border-color:rgba(217,180,91,.5);box-shadow:0 0 0 3px rgba(217,180,91,.1)}'
-    + '.mp-btn{width:100%;border:0;border-radius:14px;padding:13px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(145deg,#6b3fd4,#2a1653);border:1px solid rgba(155,116,240,.5)}'
-    + '.mp-btn.ghost{background:rgba(255,255,255,.05);color:#f4efe4;border:1px solid rgba(255,255,255,.09)}'
+    + '.mp-btn{width:100%;border:0;border-radius:14px;padding:13px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;color:#1b1304;background:linear-gradient(160deg,#f3dca0,#c99c3c);box-shadow:0 12px 28px rgba(217,180,91,.28)}'
+    + '.mp-btn:disabled{opacity:.5;box-shadow:none}'
+    + '.mp-btn:active{transform:translateY(1px)}'
+    + '.mp-btn.ghost{background:rgba(217,180,91,.08);color:#f3dca0;border:1px solid rgba(217,180,91,.22);box-shadow:none}'
     + '.mp-err{margin:10px 0 0;font-size:13px;color:#f0a08f;background:rgba(224,102,79,.1);border:1px solid rgba(224,102,79,.35);border-radius:12px;padding:10px 12px}'
     + '.mp-done{text-align:center;padding:12px 4px;color:#f4efe4}'
     + '.mp-done .mp-num-badge{display:inline-block;margin:8px 0;padding:8px 16px;border-radius:12px;background:rgba(217,180,91,.14);border:1px solid rgba(217,180,91,.2);color:#f3dca0;font-weight:900;font-size:18px}'
@@ -243,7 +245,7 @@
         order.hidden = true;
         var done = document.getElementById('mpOrderDone');
         done.hidden = false;
-        done.innerHTML = '<b style="font-size:16px;color:#3fb98a">طلبك وصل ✓</b>'
+        done.innerHTML = '<b style="font-size:16px;color:#f3dca0">طلبك وصل ✓</b>'
           + '<div class="mp-num-badge">طلب #' + id + '</div>'
           + '<p>طلبك وصل، هيتفعّل بعد المراجعة.<br>أول ما نتأكد من التحويل هيتفتح المشروع لرقم تليفونك أوتوماتيك — على أي موبايل أو متصفح.<br>مش محتاج تعمل حاجة، سيب الصفحة مفتوحة.</p>';
       }).catch(function () {
