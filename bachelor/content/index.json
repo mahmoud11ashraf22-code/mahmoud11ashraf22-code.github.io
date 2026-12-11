@@ -19,7 +19,8 @@
     "ar8",
     "ar9",
     "ar10"
-   ]
+   ],
+   "visible": true
   },
   {
    "id": "english",
@@ -40,7 +41,8 @@
     "en8",
     "en9",
     "en10"
-   ]
+   ],
+   "visible": true
   },
   {
    "id": "accounting",
@@ -61,7 +63,8 @@
     "ac8",
     "ac9",
     "ac10"
-   ]
+   ],
+   "visible": false
   },
   {
    "id": "business",
@@ -82,7 +85,8 @@
     "bu8",
     "bu9",
     "bu10"
-   ]
+   ],
+   "visible": false
   },
   {
    "id": "chemistry",
@@ -103,7 +107,8 @@
     "ch8",
     "ch9",
     "ch10"
-   ]
+   ],
+   "visible": false
   },
   {
    "id": "history",
@@ -124,7 +129,8 @@
     "hi8",
     "hi9",
     "hi10"
-   ]
+   ],
+   "visible": false
   },
   {
    "id": "lang2",
@@ -145,14 +151,15 @@
     "l28",
     "l29",
     "l30"
-   ]
+   ],
+   "visible": false
   },
   {
    "id": "math",
    "name": "الرياضيات",
    "icon": "ر",
    "desc": "دوال وتفاضل وحساب مثلثات بتحليل منطقي.",
-   "badge": "suggested",
+   "badge": "guide",
    "order": 8,
    "file": "math.json",
    "topics": [
@@ -166,7 +173,8 @@
     "ma8",
     "ma9",
     "ma10"
-   ]
+   ],
+   "visible": true
   },
   {
    "id": "physics",
@@ -187,7 +195,8 @@
     "ph8",
     "ph9",
     "ph10"
-   ]
+   ],
+   "visible": false
   },
   {
    "id": "programming",
@@ -208,7 +217,8 @@
     "pr8",
     "pr9",
     "pr10"
-   ]
+   ],
+   "visible": true
   },
   {
    "id": "psych",
@@ -229,7 +239,8 @@
     "ps8",
     "ps9",
     "ps10"
-   ]
+   ],
+   "visible": false
   }
  ]
 }
