@@ -589,6 +589,30 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
 
 .unit{display:block;font-size:11px;color:var(--gold2);opacity:.85;margin:2px 0 4px;line-height:1.6}
 
+/* ---------- clarity + mobile speed ---------- */
+.where{margin:0 0 14px;font-size:13px;font-weight:700;color:#f3dca0;background:rgba(217,180,91,.08);
+  border:1px solid rgba(217,180,91,.22);border-radius:12px;padding:9px 12px;text-align:right;line-height:1.8}
+.result-head .where{margin-bottom:10px}
+@media (max-width:560px){
+  .btn{padding:14px 20px;font-size:15px}
+  .btn.big{padding:16px 22px;font-size:16px;border-radius:16px}
+  .topic{padding:14px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+
+.retry-box{margin:10px 0;padding:18px;border-radius:16px;text-align:center;background:rgba(217,180,91,.06);
+  border:1px solid rgba(217,180,91,.22)}
+.retry-box b{display:block;font-size:15px;color:#f3dca0;margin-bottom:6px}
+.retry-box p{margin:0 0 12px;font-size:13px;color:#a79f8f}
+
+@media (max-width:560px){
+  .steps,.topbar.scrolled,.actionbar,.sticky-bar{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+  .steps{background:rgba(7,9,13,.94)}
+  .topbar.scrolled{background:rgba(7,9,13,.95)}
+}
+
 </style>
 </head>
 <body>
@@ -614,7 +638,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   <!-- ================= PAYWALL (screen-lock) ================= -->
   <section class="screen lock" id="screen-lock">
     <div class="lock-box">
-      <span class="eyebrow">الخطوة الأخيرة</span>
+      <span class="eyebrow">الخطوة ٣ من ٣</span>
       <h1>افتح <span class="gold">المشروع كامل</span></h1>
       <p class="lead">حوّل المبلغ فودافون كاش، ابعت رقم العملية، ويتفتح البحث كامل.</p>
       <p class="lock-topic" id="lockTopic" hidden></p>
@@ -705,6 +729,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       <button class="back" id="backHome" type="button" aria-label="رجوع للمواد">→</button>
       <div><small class="kicker" id="subjKicker">المادة</small><h2 id="subjTitle">المواد</h2></div>
     </div>
+    <p class="where">إنت في الخطوة ٢ من ٣ — دوس على فكرة البحث اللي عايزها.</p>
     <p class="tracknote" id="topicNote"></p>
     <div class="topic-grid" id="topicGrid"></div>
     <div class="sticky-bar">
@@ -721,6 +746,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     </div>
     <div class="picked" id="formPicked"></div>
     <form id="projectForm" autocomplete="off">
+      <p class="where">إنت في الخطوة ٣ من ٣ — كل الخانات اختيارية، واللي تسيبه فاضي يظهر نقط تتكتب بالقلم بعد الطباعة.</p>
       <div class="card">
         <div class="card-head"><b>الفريق</b><small>من ١ لـ ٥ طلاب</small></div>
         <label class="field">
@@ -778,6 +804,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   <section class="screen wide" id="screen-result">
     <div class="result-head">
       <div>
+        <p class="where">خلصت — بحثك جاهز. ابدأ من تبويب «البحث».</p>
         <small class="kicker" id="resSubject">—</small>
         <h2 id="resTitle">—</h2>
         <div class="meta" id="resMeta"></div>
@@ -1076,15 +1103,8 @@ window.SUBJECTS.push(
 </script>
 <script src="content/arabic.js?v=c6476bf6"></script>
 <script src="content/english.js?v=904b8736"></script>
-<script src="content/history.js?v=a55262c3"></script>
-<script src="content/physics.js?v=052aa75b"></script>
 <script src="content/math.js?v=fe369fa7"></script>
-<script src="content/chemistry.js?v=e6168202"></script>
 <script src="content/programming.js?v=eaaa4ae1"></script>
-<script src="content/accounting.js?v=b2b51428"></script>
-<script src="content/business.js?v=54773e88"></script>
-<script src="content/psych.js?v=4bd46b7b"></script>
-<script src="content/lang2.js?v=f135d02d"></script>
 <script>
 /* ================= ENGINE: بيبني البحث والعرض والأوراق من بيانات الموضوع ================= */
 (function(){
@@ -2147,10 +2167,27 @@ window.SUBJECTS.push(
       '<button type="button" class="chip' + (s.id === state.subjectId ? ' on' : '') + '" data-sub="' + s.id + '">' +
       '<span class="ic">' + esc(letterOf(s.name)) + '</span>' + esc(s.name) + '<small>' + an(s.topics.length) + '</small></button>').join('');
   }
+  function retryBox(msg){
+    return '<div class="retry-box"><b>مش قادر أحمّل بيانات المادة</b><p>' + esc(msg) + '</p>' +
+      '<button class="btn primary" type="button" id="retryBtn">جرّب تاني</button></div>';
+  }
+  function bindRetry(fn){
+    const b = $('#retryBtn');
+    if(b) b.addEventListener('click', () => {
+      b.disabled = true; b.textContent = 'بيحمّل…';
+      fn();
+    });
+  }
+
   function renderTopics(){
     const s = subject(state.subjectId);
     const grid = $('#topicGrid');
     if(!grid) return;
+    if(!s.topics || !s.topics.length){
+      grid.innerHTML = retryBox('اتأكد من النت وجرّب تاني.');
+      bindRetry(() => ensureSubject(s.id).then(renderTopics));
+      return;
+    }
     grid.innerHTML = (s.topics || []).map((t, i) =>
       '<button type="button" class="topic' + (t.id === state.topicId ? ' on' : '') + '" data-topic="' + t.id + '" style="--i:' + i + '">' +
         '<span class="tt">' + esc(t.title) + '</span>' +
@@ -2255,7 +2292,7 @@ window.SUBJECTS.push(
       };
       try{ localStorage.setItem(KEY, JSON.stringify({subjectId: state.subjectId, topicId: state.topicId, form: state.form})); }catch(e){}
       renderResult();
-    }, 2100);
+    }, 900);
   }
 
   function syncForm(){
@@ -2571,6 +2608,8 @@ window.SUBJECTS.push(
     paintPrices();
     paintPricePill();
     loadPrices();
+    window.addEventListener('offline', () => toast('النت فصل — أول ما يرجع كمّل عادي.'));
+    window.addEventListener('online', () => toast('النت رجع ✓'));
     document.addEventListener('mahpay:unlocked', function(){
       if(state.pending){ state.pending = false; generate(); }
     });
