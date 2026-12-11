@@ -709,9 +709,10 @@ a{color:var(--gold2)}
     <!-- ١) طلب جديد -->
     <div class="pay-panel active" id="pay-order">
       <div class="pay-steps">
-        <b>١) حوّل المبلغ على فودافون كاش</b>
-        <div class="pay-num"><span>01558288143</span><button class="pay-copy" id="payCopyBtn" type="button">نسخ</button></div>
-        <small>من محفظتك: تحويل → اكتب الرقم → اكتب المبلغ → تأكيد. هتوصلك رسالة فيها رقم العملية.</small>
+        <b>١) حوّل المبلغ على <span style="color:#e8412f">فودافون كاش</span></b>
+        <div class="pay-num"><span>٠١٥٥٨٢٨٨١٤٣</span><button class="pay-copy" id="payCopyBtn" type="button">نسخ الرقم</button></div>
+        <small>الرقم باللاتيني للتحويل: <b dir="ltr" style="letter-spacing:.5px">01558288143</b></small>
+        <small>من محفظتك: تحويل → اكتب الرقم → اكتب المبلغ → تأكيد. هتوصلك رسالة فيها رقم العملية — اكتبه تحت.</small>
         <b>٢) املأ البيانات واكتب رقم العملية</b>
         <small>أول ما نتأكد من التحويل بنفعّل رقمك، وتفتح المشروع على أي موبايل أو متصفح بنفس الرقم.</small>
       </div>
@@ -1752,9 +1753,9 @@ window.SUBJECTS.push(
           const done = $('#orderDone');
           orderForm.hidden = true;
           done.hidden = false;
-          done.innerHTML = '<b style="font-size:16px;color:var(--green)">وصلنا طلبك ✓</b>' +
+          done.innerHTML = '<b style="font-size:16px;color:var(--green)">طلبك وصل ✓</b>' +
             '<div class="big-num">طلب #' + id + '</div>' +
-            '<p>هنراجع التحويل ونفعّل رقمك في أقرب وقت.<br>بعد التفعيل: افتح تبويب «دفعت — افتح» واكتب رقم تليفونك + رقم عملية التحويل.</p>' +
+            '<p>طلبك وصل، هيتفعّل بعد المراجعة.<br>أول ما نتأكد من التحويل هيتفتح المشروع لرقم تليفونك على أي موبايل أو متصفح.<br>ارجع تبويب «دفعت — افتح» واكتب رقمك + رقم عملية التحويل بعد شوية.</p>' +
             '<button class="btn primary" type="button" id="goUnlockBtn">ادخل للتفعيل</button>';
           const go = $('#goUnlockBtn');
           if(go) go.addEventListener('click', () => {
