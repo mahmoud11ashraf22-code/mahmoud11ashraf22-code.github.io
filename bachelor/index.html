@@ -797,7 +797,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   <section class="screen" id="screen-loading">
     <div class="loader">
       <div class="ring"><span>م</span></div>
-      <h3>بنجهّز مشروعك…</h3>
+      <h3 id="loadTitle">بنجهّز مشروعك…</h3>
       <p id="loadMsg">بنرتب المقدمة والأهداف…</p>
       <div class="bar"><i id="loadBar"></i></div>
     </div>
@@ -807,7 +807,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   <section class="screen wide" id="screen-result">
     <div class="result-head">
       <div>
-        <p class="where">خلصت — بحثك جاهز. ابدأ من تبويب «البحث».</p>
+        <p class="where">خلصت — بحثك جاهز. ابدأ من تبويب «البحث»، وبعده أوراق الطلاب والعرض التقديمي.</p>
         <small class="kicker" id="resSubject">—</small>
         <h2 id="resTitle">—</h2>
         <div class="meta" id="resMeta"></div>
@@ -2275,6 +2275,8 @@ window.SUBJECTS.push(
     if(!hasAccess()){ state.pending = true; showPaywall(); return; }
     state.pending = false;
     const msgs = ['بنرتب المقدمة والأهداف…', 'بنكتب محاور البحث…', 'بنظّم النتائج والتوصيات…', 'بنجهّز أوراق الطلاب…', 'بنبني العرض التقديمي…', 'بنجهّز نسخة الطباعة…'];
+    const lt = $('#loadTitle');
+    if(lt) lt.textContent = 'بنجهّز: ' + picked.topic.title;
     show('screen-loading');
     $('#loadBar').style.width = '4%';
     let i = 0;
