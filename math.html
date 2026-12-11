@@ -140,7 +140,7 @@ h1 span{color:var(--gold)}
     if(!running||locked)return;
     locked=true;
     if(v===answer){
-      right++;score+=Math.max(5,Math.round(300/Math.max(2,60-secs)));
+      right++;score+=5+Math.ceil(secs/6);
       btn.classList.add('ok');
     }else{
       wrong++;secs=Math.max(0,secs-1);
