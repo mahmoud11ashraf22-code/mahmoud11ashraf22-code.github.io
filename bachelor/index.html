@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<title>مشروعي البحثي — MAHMOUD STUDY</title>
+<meta name="description" content="منصة توليد المشروعات البحثية للصف الثاني الثانوي — البكالوريا المصرية: بحث كامل بعدد صفحات تختاره، ورقتان لكل طالب، عرض تقديمي 15 شريحة، ونسخة PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090d;
+  --bg2:#0b0f15;
+  --card:rgba(255,255,255,.035);
+  --card2:rgba(255,255,255,.055);
+  --line:rgba(214,178,94,.20);
+  --line2:rgba(255,255,255,.08);
+  --gold:#d9b45b;
+  --gold2:#f3dca0;
+  --ink:#f4efe4;
+  --muted:#a79f8f;
+  --green:#3fb98a;
+  --danger:#e0664f;
+  --radius:20px;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(217,180,91,.14), transparent 60%),
+    radial-gradient(900px 700px at 10% 0%, rgba(90,120,255,.10), transparent 65%),
+    linear-gradient(180deg,#07090d 0%,#080b11 40%,#06080c 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:26px 26px;opacity:.5;
+  mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 75%);
+}
+img{max-width:100%}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:800;letter-spacing:-.2px}
+p{margin:0 0 10px}
+a{color:var(--gold2)}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;
+  background:linear-gradient(180deg,rgba(7,9,13,.96),rgba(7,9,13,.75));
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line2);
+}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:inherit}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#f3dca0,#c79b3d);
+  color:#1a1205;font-weight:900;font-size:20px;
+  box-shadow:0 6px 18px rgba(217,180,91,.35);
+}
+.brand-text{display:flex;flex-direction:column;text-align:right;line-height:1.15}
+.brand-text b{font-size:13px;letter-spacing:1.6px;color:var(--gold2)}
+.brand-text small{font-size:11px;color:var(--muted)}
+.pill{
+  font-size:11.5px;color:var(--gold2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 11px;
+  background:rgba(217,180,91,.07);white-space:nowrap;
+}
+@media(max-width:430px){.hide-sm{display:none}}
+
+/* ---------- layout ---------- */
+#main{max-width:760px;margin:0 auto;padding:18px 16px 120px}
+#main:has(.screen.wide.active){max-width:1000px}
+.screen{display:none;animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gold{color:var(--gold2)}
+.eyebrow,.kicker{
+  display:inline-block;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 12px;
+  background:rgba(217,180,91,.06);margin-bottom:14px;
+}
+.kicker{border:0;background:none;padding:0;letter-spacing:1px;font-size:11px;margin-bottom:2px}
+
+/* ---------- hero ---------- */
+.hero{padding:22px 0 10px}
+.hero h1{font-size:clamp(30px,7.6vw,50px);font-weight:900;line-height:1.22}
+.hero .lead{color:#cfc7b6;font-size:15.5px;margin-top:14px;max-width:60ch}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.resume{
+  margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px;
+  background:linear-gradient(180deg,rgba(217,180,91,.10),rgba(217,180,91,.03));
+}
+.resume-txt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.resume-txt small{font-size:11px;color:var(--gold)}
+.resume-txt b{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- buttons ---------- */
+.btn{
+  border-radius:14px;border:1px solid var(--line2);
+  background:var(--card2);color:var(--ink);
+  padding:11px 18px;font-weight:700;font-size:14px;
+  transition:transform .12s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{
+  background:linear-gradient(160deg,#f3dca0,#c99c3c);
+  color:#1b1304;border:0;box-shadow:0 12px 28px rgba(217,180,91,.28);
+}
+.btn.primary:disabled{opacity:.45;box-shadow:none}
+.btn.big{padding:15px 26px;font-size:15.5px;border-radius:16px}
+.btn.full{width:100%;margin-top:6px}
+.btn.mini{padding:7px 13px;font-size:12.5px;border-radius:11px}
+.btn.goldline{border-color:var(--line);color:var(--gold2);background:rgba(217,180,91,.08)}
+.btn.ghost{background:rgba(255,255,255,.02)}
+
+/* ---------- features / steps ---------- */
+.features{display:grid;gap:10px;margin-top:26px}
+@media(min-width:620px){.features{grid-template-columns:1fr 1fr}}
+.feature{
+  border:1px solid var(--line2);border-radius:18px;padding:14px 15px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+}
+.feature .fi{display:block;width:30px;height:30px;margin-bottom:8px;color:var(--gold)}.feature .fi svg{width:26px;height:26px}
+.feature b{display:block;font-size:14.5px;color:var(--gold2)}
+.feature small{display:block;color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:4px}
+.steps{margin-top:32px}
+.sec-title{font-size:19px;margin-bottom:14px}
+.step-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step-list li{
+  display:flex;gap:12px;align-items:flex-start;
+  border:1px solid var(--line2);border-radius:16px;padding:13px 15px;background:var(--card);
+}
+.step-list .n{
+  flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(217,180,91,.14);color:var(--gold2);font-weight:800;font-size:14px;
+}
+.step-list b{display:block;font-size:14px}
+.step-list small{color:var(--muted);font-size:12.5px}
+.fineprint{margin-top:26px;font-size:12px;color:#8b8477;line-height:1.8}
+
+/* ---------- screen head ---------- */
+.screen-head{display:flex;gap:12px;align-items:flex-start;margin:6px 0 18px}
+.screen-head h2{font-size:22px}
+.back{
+  flex:0 0 40px;height:40px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:17px;
+}
+.back:hover{background:var(--card2)}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips.tight{flex-wrap:wrap;overflow:visible}
+.chip{
+  white-space:nowrap;border:1px solid var(--line2);background:var(--card);
+  color:#d8d2c4;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;
+  transition:all .18s ease;
+}
+.chip.on{
+  background:linear-gradient(160deg,rgba(243,220,160,.95),rgba(201,156,60,.95));
+  color:#1b1304;border-color:transparent;box-shadow:0 8px 20px rgba(217,180,91,.25);
+}
+.chip small{opacity:.6;font-size:11px;margin-inline-start:5px}
+.chip .ic{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:rgba(217,180,91,.18);color:var(--gold2);font-size:11px;font-weight:800;margin-inline-end:6px;vertical-align:middle}
+.chip.on .ic{background:rgba(27,19,4,.16);color:#1b1304}
+
+/* ---------- topic grid ---------- */
+.topic-grid{display:grid;gap:11px}
+@media(min-width:660px){.topic-grid{grid-template-columns:1fr 1fr}}
+.topic{
+  text-align:right;border:1px solid var(--line2);border-radius:18px;padding:15px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  color:inherit;display:flex;flex-direction:column;gap:7px;
+  transition:border-color .2s ease,transform .15s ease,background .2s ease;
+}
+.topic:hover{border-color:var(--line);transform:translateY(-1px)}
+.topic.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(217,180,91,.14),rgba(217,180,91,.03))}
+.topic .tt{font-size:15px;font-weight:700;line-height:1.5}
+.topic .ts{font-size:12.5px;color:var(--muted);line-height:1.7}
+.topic .tfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.topic .tag{font-size:11px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.topic .pick{font-size:11.5px;color:var(--gold2);opacity:0;transition:opacity .2s}
+.topic.on .pick{opacity:1}
+
+/* ---------- sticky bar ---------- */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:35;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(7,9,13,.86),rgba(7,9,13,.99));
+  border-top:1px solid var(--line2);backdrop-filter:blur(14px);
+}
+.sticky-info{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.sticky-info small{font-size:10.5px;color:var(--gold);letter-spacing:.5px}
+.sticky-info b{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:56vw}
+
+/* ---------- form ---------- */
+.picked{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;
+  background:linear-gradient(180deg,rgba(217,180,91,.10),rgba(217,180,91,.02));
+}
+.picked small{font-size:11px;color:var(--gold);letter-spacing:.5px}
+.picked b{font-size:13.5px;font-weight:700}
+.card{
+  border:1px solid var(--line2);border-radius:var(--radius);padding:16px;margin-bottom:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.card-head b{font-size:15px;color:var(--gold2)}
+.card-head small{font-size:11.5px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field>span{font-size:12.5px;color:#c8c1b2;font-weight:600}
+.field>span i{color:var(--muted);font-style:normal;font-size:11px}
+.field input{
+  width:100%;padding:12px 14px;border-radius:13px;color:var(--ink);
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.10);
+  font-size:14.5px;outline:none;transition:border-color .18s ease,background .18s ease;
+}
+.field input::placeholder{color:#6d675c;font-size:13px}
+.field input:focus{border-color:var(--gold);background:rgba(0,0,0,.5)}
+.field input[type=date]{color-scheme:dark}
+.two{display:grid;gap:10px}
+@media(min-width:520px){.two{grid-template-columns:1fr 1fr}}
+.hint{font-size:11.5px;color:#8b8477;line-height:1.8;margin:4px 0 0}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--card2);color:var(--ink);font-size:19px;line-height:1;font-weight:700;
+}
+.stepper output{font-size:19px;font-weight:800;color:var(--gold2);min-width:26px;text-align:center}
+.names{display:grid;gap:9px;margin-top:6px}
+.names label{display:flex;flex-direction:column;gap:5px}
+.names span{font-size:11.5px;color:#b7b0a2}
+
+/* ---------- loading ---------- */
+.loader{padding:70px 10px;text-align:center}
+.ring{
+  width:84px;height:84px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;
+  border:2px solid rgba(217,180,91,.18);border-top-color:var(--gold);
+  animation:spin 1.1s linear infinite;
+}
+.ring span{font-size:26px;font-weight:900;color:var(--gold2);animation:spin 1.1s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader h3{font-size:19px}
+.loader p{color:var(--muted);font-size:13px;margin-top:6px}
+.bar{width:min(320px,80%);height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin:20px auto 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c99c3c,#f3dca0);transition:width .3s ease}
+
+/* ---------- result ---------- */
+.result-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
+.result-head h2{font-size:clamp(19px,4.6vw,25px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.meta span{font-size:11px;color:#cfc7b6;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;background:var(--card)}
+.tabs{
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid var(--line2);margin-bottom:16px;padding-bottom:8px;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  white-space:nowrap;border:1px solid transparent;background:none;color:var(--muted);
+  padding:8px 14px;border-radius:12px;font-size:13px;font-weight:700;
+}
+.tab.on{color:#1b1304;background:linear-gradient(160deg,#f3dca0,#c99c3c);box-shadow:0 8px 20px rgba(217,180,91,.2)}
+.panel{display:none}
+.panel.active{display:block}
+.actionbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:35;display:flex;gap:8px;
+  padding:11px 14px calc(11px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(7,9,13,.86),rgba(7,9,13,.99));
+  border-top:1px solid var(--line2);backdrop-filter:blur(14px);
+}
+.actionbar .btn{flex:1;padding:12px 8px;font-size:13px}
+
+/* ---------- sheets (research pages) ---------- */
+.sheets{display:grid;gap:14px}
+.sheet{
+  background:#fdfbf6;color:#16130d;border-radius:6px;
+  padding:34px 26px;font-size:13.2px;line-height:2;position:relative;
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+  min-height:520px;
+}
+.sheet h2{font-size:17px;color:#1c1608;margin:0 0 10px;font-weight:800}
+.sheet h3{font-size:14.5px;margin:14px 0 6px;font-weight:800;color:#2a2110}
+.sheet p{text-align:justify;margin:0 0 9px}
+.sheet ul,.sheet ol{margin:0 0 10px;padding-inline-start:20px}
+.sheet li{margin-bottom:5px}
+.sheet .page-no{
+  position:absolute;bottom:12px;left:0;right:0;text-align:center;
+  font-size:11px;color:#9a9282;
+}
+.sheet .head-line{
+  display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:#9a9282;
+  border-bottom:1px solid #e6dfd0;padding-bottom:8px;margin-bottom:16px;
+}
+.cover-sheet{display:flex;flex-direction:column;justify-content:center;gap:26px;min-height:640px;text-align:center}
+.cover-sheet .frame{border:1px solid #e6dfd0;border-radius:14px;padding:26px 18px;background:linear-gradient(180deg,#fffdf8,#faf5e9)}
+.cover-sheet .gov{font-size:12.5px;line-height:1.9;color:#3a3121}
+.cover-sheet .crest{
+  width:64px;height:64px;margin:0 auto;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#1d1608,#3a2c10);color:#f3dca0;font-size:26px;font-weight:900;
+}
+.cover-sheet .ttl{font-size:22px;font-weight:900;line-height:1.5;margin:10px 0 4px;color:#1b1508}
+.cover-sheet .sub{font-size:12.5px;color:#6b6355}
+.cover-sheet .who{font-size:13px;line-height:2.1;color:#241c0d;border:1px solid #e6dfd0;border-radius:12px;padding:14px 16px;background:#fbf7ee;text-align:right;max-width:92%;margin:0 auto}
+.cover-sheet .who div{padding:2px 0}
+.cover-sheet .who b{color:#6b5313}
+.cover-sheet .who b{font-weight:700}
+.cover-sheet .rule{width:70px;height:3px;background:#c99c3c;border-radius:9px;margin:14px auto}
+.cover-sheet .year{font-size:12px;color:#8b8375;letter-spacing:1px}
+.sheet table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 12px}
+.sheet th,.sheet td{border:1px solid #e2dac9;padding:7px 9px;text-align:right;vertical-align:top}
+.sheet th{background:#f4efe2;font-weight:700}
+.toc-list{list-style:none;padding:0;margin:0}
+.toc-list li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #ddd4c1;padding:7px 0;font-size:12.6px}
+.toc-list li b{font-weight:600}
+.quote-box{border-inline-start:3px solid #c99c3c;background:#f7f2e6;padding:10px 14px;margin:10px 0;font-size:12.6px}
+
+/* ---------- papers ---------- */
+.papers{display:grid;gap:16px}
+.paper{
+  background:#fdfbf6;color:#16130d;border-radius:6px;padding:28px 24px;
+  box-shadow:0 18px 44px rgba(0,0,0,.4);font-size:13px;line-height:2;
+}
+.paper h3{font-size:16px;margin:0 0 4px;color:#1b1508}
+.paper .p-sub{font-size:11.5px;color:#8b8375;margin-bottom:14px}
+.paper .p-name{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-bottom:1px solid #e6dfd0;padding-bottom:8px;margin-bottom:14px;color:#4a4234}
+.paper p{text-align:justify}
+.paper ol{padding-inline-start:20px}
+.paper .sign{margin-top:22px;font-size:11.5px;color:#6b6355;display:flex;justify-content:space-between}
+.paper-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.paper-head b{font-size:13px;color:var(--gold2)}
+
+/* ---------- slides ---------- */
+.slides-wrap{display:grid;gap:12px}
+.deck-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+.slide{
+  aspect-ratio:16/9;border-radius:16px;overflow:hidden;position:relative;
+  background:
+    radial-gradient(600px 300px at 90% -20%, rgba(217,180,91,.22), transparent 60%),
+    linear-gradient(160deg,#0d1017,#080a0e);
+  border:1px solid rgba(217,180,91,.22);
+  padding:clamp(16px,3.6vw,34px);display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+.slide .s-kick{font-size:clamp(9px,1.3vw,11px);letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.slide h3{font-size:clamp(16px,3.2vw,27px);margin:6px 0 12px;color:#fbf6ea;line-height:1.35}
+.slide ul{margin:0;padding-inline-start:clamp(14px,2.2vw,20px);display:grid;gap:clamp(5px,1vw,9px)}
+.slide li{font-size:clamp(11px,1.75vw,15.5px);line-height:1.75;color:#d8d2c4}
+.slide li::marker{color:var(--gold)}
+.slide .s-foot{position:absolute;bottom:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:10px;color:#7d766a}
+.slide.cover{justify-content:center;text-align:center;align-items:center}
+.slide.cover h3{font-size:clamp(19px,4vw,34px)}
+.slide.cover .s-sub{font-size:clamp(11px,1.7vw,14px);color:#b9b2a3;margin-top:6px}
+.slide.cover .s-who{font-size:clamp(10px,1.5vw,12.5px);color:#8f887a;margin-top:14px;line-height:1.9}
+.slide-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;flex:1}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.16);border:0;padding:0}
+.dot.on{background:var(--gold);box-shadow:0 0 0 3px rgba(217,180,91,.18)}
+.slide-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:6px}
+.thumb{
+  border:1px solid var(--line2);background:var(--card);border-radius:8px;color:#c9c2b4;
+  font-size:10.5px;padding:7px 4px;text-align:center;line-height:1.35;
+}
+.thumb.on{border-color:var(--gold);color:var(--gold2);background:rgba(217,180,91,.12)}
+
+/* ---------- site tab ---------- */
+.site-card{
+  border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:var(--card);
+}
+.site-nav{display:flex;gap:6px;overflow-x:auto;padding:10px;border-bottom:1px solid var(--line2);scrollbar-width:none}
+.site-nav::-webkit-scrollbar{display:none}
+.site-body{padding:18px 16px}
+.site-body h3{font-size:18px;margin-bottom:10px;color:var(--gold2)}
+.site-body p{color:#d5cfc2;font-size:13.5px;text-align:justify}
+.site-body ul{padding-inline-start:18px;color:#d5cfc2;font-size:13px}
+.site-hero{
+  border-radius:14px;padding:22px 16px;margin-bottom:14px;text-align:center;
+  background:radial-gradient(500px 240px at 80% -30%,rgba(217,180,91,.25),transparent 65%),linear-gradient(160deg,#10141b,#0a0d12);
+  border:1px solid var(--line);
+}
+.site-hero b{display:block;font-size:17px;color:#fbf6ea;margin-bottom:6px}
+.site-hero small{color:#a79f8f;font-size:11.5px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;bottom:78px;left:50%;transform:translate(-50%,20px);
+  background:#1c2128;color:#f2ece1;border:1px solid var(--line);
+  padding:11px 20px;border-radius:14px;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transition:all .25s ease;z-index:80;max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff!important;color:#000}
+  body::before,body::after{display:none}
+  .topbar,.tabs,.actionbar,.sticky-bar,.slide-nav,.slide-thumbs,.result-head,.deck-top,.toast,.site-nav{display:none!important}
+  #main{max-width:none;padding:0;margin:0}
+  .screen{display:none!important}
+  .screen.active{display:block!important}
+  .panel{display:none!important}
+  .panel.active{display:block!important}
+  .sheets,.papers,.slides-wrap{display:block;gap:0}
+  .sheet,.paper{
+    box-shadow:none;border-radius:0;margin:0;padding:16mm 15mm;
+    page-break-after:always;break-after:page;min-height:282mm;
+    font-size:11.6pt;line-height:1.95;
+  }
+  .sheet:last-child,.paper:last-child{page-break-after:auto}
+  .sheet h2{font-size:14pt}.sheet h3{font-size:12pt}
+  html,body{margin:0!important;padding:0!important;width:100%}
+  #main,#deck,.slides-wrap,#panel-slides{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .slide{
+    box-shadow:none;border:0;border-radius:0;page-break-after:always;break-after:page;
+    width:100%!important;height:208mm!important;max-height:208mm!important;aspect-ratio:auto!important;
+    padding:12mm 14mm!important;margin:0!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .slide:last-child{page-break-after:auto}
+  .site-card{border:0;background:#fff;color:#000}
+  .site-body h3,.site-body p,.site-body li{color:#000!important}
+  .site-hero{background:#f4efe2;color:#000}
+  .site-hero b{color:#000}
+}
+@media print and (orientation:landscape){}
+
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="brand" id="brandBtn" type="button">
+    <span class="brand-mark">م</span>
+    <span class="brand-text"><b>MAHMOUD STUDY</b><small>منصة المشروعات البحثية</small></span>
+  </button>
+  <span class="pill hide-sm">الصف الثاني الثانوي · بكالوريا ٢٠٢٧</span>
+</header>
+
+<main id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <span class="eyebrow">النشاط التعليمي · المشروع البحثي</span>
+      <h1>بحثك كامل،<br><span class="gold">جاهز للطباعة في دقايق.</span></h1>
+      <p class="lead">اختار المادة والفكرة، اكتب بيانات المدرسة، واستلم بحث منظم بعدد صفحات تختاره، ورقتين لكل طالب، وعرض تقديمي ١٥ شريحة. المحتوى حقيقي ومتماسك لكل موضوع — مش أسطر فاضية ولا علامة مائية.</p>
+      <div class="hero-cta">
+        <button class="btn primary big" id="startBtn" type="button">ابدأ مشروعك الآن</button>
+        <button class="btn ghost" id="howBtn" type="button">إزاي بيشتغل؟</button>
+      </div>
+      <div class="resume" id="resumeCard" hidden>
+        <div class="resume-txt"><small>آخر مشروع</small><b id="resumeTitle"></b></div>
+        <button class="btn mini goldline" id="resumeBtn" type="button">افتحه</button>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><b>بحث كامل</b><small>مقدمة وأهداف ومنهجية وأقسام ومصادر وخاتمة — بعدد صفحات تختاره.</small></div>
+      <div class="feature"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 3 8l9 5 9-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><b>أوراق الطلاب</b><small>لكل طالب ورقة شرح وورقة مصادر، بأسمائهم، جاهزة للتسليم.</small></div>
+      <div class="feature"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>عرض ١٥ شريحة</b><small>عرض داكن منظم خطوة بخطوة، يفتح على الموبايل واللاب.</small></div>
+      <div class="feature"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg></span><b>PDF بضغطة</b><small>نسخ البحث أو حفظه PDF من المتصفح مباشرة، بدون برامج.</small></div>
+    </div>
+
+    <div class="steps" id="howSteps">
+      <h2 class="sec-title">إزاي بيشتغل؟</h2>
+      <ol class="step-list">
+        <li><span class="n">١</span><div><b>المادة والفكرة</b><small>٨ مواد و١٦ فكرة بحثية جاهزة، كل فكرة محتواها مكتوب بالكامل.</small></div></li>
+        <li><span class="n">٢</span><div><b>بيانات المشروع</b><small>الطلاب، المدرسة، الإدارة، المعلم، المجموعة، تاريخ البدء والتسليم، رقم الفصل.</small></div></li>
+        <li><span class="n">٣</span><div><b>استلم شغلك</b><small>بحث + أوراق الطلاب + عرض تقديمي + نسخة PDF، وكل حاجة قابلة للتعديل بالطباعة.</small></div></li>
+      </ol>
+    </div>
+
+    <p class="fineprint">الأداة تساعدك في ترتيب البحث وكتابته. راجع المحتوى مع معلم المادة قبل التسليم، وأضف مصادر مدرستك إن وجدت.</p>
+  </section>
+
+  <!-- ================= TOPICS ================= -->
+  <section class="screen" id="screen-topics">
+    <div class="screen-head">
+      <button class="back" id="backHome" type="button" aria-label="رجوع">→</button>
+      <div><small class="kicker">الخطوة ١ من ٢</small><h2>اختر المادة والفكرة</h2></div>
+    </div>
+    <div class="chips" id="subjectChips" role="tablist"></div>
+    <div class="topic-grid" id="topicGrid"></div>
+    <div class="sticky-bar">
+      <div class="sticky-info"><small>الفكرة المختارة</small><b id="pickedTopic">لسه مختارتش</b></div>
+      <button class="btn primary" id="toFormBtn" type="button" disabled>كمّل البيانات</button>
+    </div>
+  </section>
+
+  <!-- ================= FORM ================= -->
+  <section class="screen" id="screen-form">
+    <div class="screen-head">
+      <button class="back" id="backTopics" type="button" aria-label="رجوع">→</button>
+      <div><small class="kicker">الخطوة ٢ من ٢</small><h2>بيانات المشروع والفريق</h2></div>
+    </div>
+    <div class="picked" id="formPicked"></div>
+    <form id="projectForm" autocomplete="off">
+      <div class="card">
+        <div class="card-head"><b>الفريق</b><small>من ١ لـ ٥ طلاب</small></div>
+        <label class="field">
+          <span>عدد الطلاب</span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="أقل">−</button>
+            <output id="studentCount">1</output>
+            <button type="button" data-step="1" aria-label="أكتر">+</button>
+          </div>
+        </label>
+        <div id="studentNames" class="names"></div>
+        <p class="hint">خانة الاسم اختيارية — لو سيبتها فاضية هتظهر نقط (..........) تتكتب بالقلم الجاف بعد الطباعة.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><b>المدرسة والإشراف</b><small>زي ما هي مكتوبة في الأوراق الرسمية</small></div>
+        <label class="field"><span>اسم المدرسة</span><input name="school" placeholder="مثال: مدرسة أسيوط الثانوية"></label>
+        <label class="field"><span>الإدارة التعليمية</span><input name="admin" placeholder="مثال: إدارة أسيوط التعليمية"></label>
+        <label class="field"><span>اسم المعلم / المشرف</span><input name="teacher" placeholder="مثال: أ. محمد عبد الله"></label>
+        <label class="field"><span>اسم المجموعة <i>(اختياري)</i></span><input name="group" placeholder="مثال: مجموعة النيل"></label>
+        <label class="field"><span>رقم الفصل</span><input name="classNo" placeholder="مثال: ٢/٣"></label>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><b>المواعيد</b><small>بتظهر على غلاف البحث</small></div>
+        <div class="two">
+          <label class="field"><span>تاريخ بدء المشروع</span><input type="date" name="start"></label>
+          <label class="field"><span>الموعد النهائي للتسليم</span><input type="date" name="due"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><b>حجم البحث</b><small>عدد الصفحات المطلوب من المدرسة</small></div>
+        <div class="chips tight" id="pageChips"></div>
+        <p class="hint">بنوزّع المحتوى والملاحق على عدد الصفحات اللي تختاره، والتوزيع النهائي بيظهر في صفحة المحتويات.</p>
+      </div>
+
+      <button class="btn primary big full" id="generateBtn" type="submit">توليد المشروع</button>
+    </form>
+  </section>
+
+  <!-- ================= LOADING ================= -->
+  <section class="screen" id="screen-loading">
+    <div class="loader">
+      <div class="ring"><span>م</span></div>
+      <h3>بنجهّز مشروعك…</h3>
+      <p id="loadMsg">بنرتب المقدمة والأهداف…</p>
+      <div class="bar"><i id="loadBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="screen wide" id="screen-result">
+    <div class="result-head">
+      <div>
+        <small class="kicker" id="resSubject">—</small>
+        <h2 id="resTitle">—</h2>
+        <div class="meta" id="resMeta"></div>
+      </div>
+      <button class="back" id="newProject" type="button" title="مشروع جديد">✕</button>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="research" type="button">البحث</button>
+      <button class="tab" data-view="papers" type="button">أوراق الطلاب</button>
+      <button class="tab" data-view="slides" type="button">العرض التقديمي</button>
+      <button class="tab" data-view="site" type="button">الموقع</button>
+    </nav>
+
+    <div class="panel active" id="panel-research"><div id="researchBody" class="sheets"></div></div>
+    <div class="panel" id="panel-papers"><div id="papersBody"></div></div>
+    <div class="panel" id="panel-slides"><div id="slidesBody"></div></div>
+    <div class="panel" id="panel-site"><div id="siteBody"></div></div>
+
+    <div class="actionbar">
+      <button class="btn primary" id="pdfBtn" type="button">حفظ PDF</button>
+      <button class="btn ghost" id="copyBtn" type="button">نسخ البحث</button>
+      <button class="btn ghost" id="newBtn" type="button">مشروع جديد</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* بيانات المواد والموضوعات — الجزء الأول */
+window.SUBJECTS = [
+{
+  id: 'history', name: 'التاريخ', icon: '🏺',
+  method: 'وفي مادة التاريخ اعتمدنا على الترتيب الزمني للأحداث، مع التمييز بين الوثيقة المكتوبة والرواية الشفهية، والانتباه إلى أن بعض المصادر تتأثر بوجهة نظر كاتبها، فلا نأخذها كما هي دون مقارنة.',
+  topics: [
+  {
+    id: 'suez-1956',
+    title: 'تأميم قناة السويس والعدوان الثلاثي ١٩٥٦',
+    kicker: 'تاريخ مصر الحديث · القرن العشرون',
+    summary: 'قرار ٢٦ يوليو ١٩٥٦ بتأميم الشركة العالمية للقناة، وردّ بريطانيا وفرنسا وإسرائيل بالعدوان، وكيف انتهى بانسحابهم واكتمال السيادة المصرية.',
+    keywords: ['التأميم', 'العدوان الثلاثي', 'السيادة الوطنية', 'الجلاء'],
+    questions: [
+      'لماذا قررت مصر تأميم قناة السويس في يوليو ١٩٥٦؟',
+      'كيف ردّت بريطانيا وفرنسا وإسرائيل على قرار التأميم؟',
+      'ما النتائج السياسية والاقتصادية للتأميم على مصر وعلى المنطقة؟'
+    ],
+    intro: [
+      'قناة السويس ليست مجرى مائيًا فقط، بل موقع جعل مصر نقطة عبور بين الشرق والغرب، ومن هنا صارت قضية سياسية قبل أن تكون مشروعًا اقتصاديًا. حُفرت القناة بين عامي ١٨٥٩ و١٨٦٩ بجهود مئات الآلاف من المصريين، ثم أُديرت لعقود من خلال شركة أجنبية لها امتياز التشغيل، وكانت بريطانيا تعتبرها شريانًا حيويًا لإمبراطوريتها.',
+      'وفي النصف الأول من القرن العشرين تغيّر ميزان القوى: ثورة ١٩١٩، ثم معاهدة ١٩٣٦، ثم اتفاق الجلاء سنة ١٩٥٤ الذي نصّ على انسحاب القوات البريطانية. وبعد اكتمال الجلاء سنة ١٩٥٦، صار السؤال المطروح: من يدير القناة التي تجري في أرض مصر؟ وهنا يبدأ موضوع هذا البحث.'
+    ],
+    sections: [
+      {
+        title: 'القناة قبل التأميم: الامتياز والشركة العالمية',
+        paragraphs: [
+          'أُسندت حفر القناة إلى شركة فرنسية برئاسة ديليسبس، وحصلت الشركة على امتياز طويل الأمد لإدارة القناة والاستفادة من رسوم المرور، وحصلت مصر على نسبة من الأرباح وعلى عدد محدود من المقاعد في مجلس الإدارة. وبعد أن باع الخديوي إسماعيل نصيب مصر في أسهم الشركة سنة ١٨٧٥ إلى بريطانيا، أصبحت لندن شريكًا مباشرًا في القناة، ثم احتلّت مصر سنة ١٨٨٢.',
+          'ظلّت القناة في نظر المصريين رمزًا لثروة خرجت من أرضهم لصالح شركة أجنبية، خصوصًا أن كثيرًا من العاملين المصريين كانوا في أدنى الدرجات الوظيفية داخل الشركة. ولم يغيّر اتفاق ١٩٥٤ هذا الوضع: فهو يتحدث عن جلاء القوات البريطانية، لا عن نقل ملكية الشركة أو إدارتها إلى مصر.'
+        ],
+        points: [
+          'الامتياز جعل إدارة القناة بيد شركة أجنبية رغم أنها تقع داخل الأرض المصرية.',
+          'نسبة مصر من الأرباح كانت محدودة، ومعظم العائد كان لمساهمي الشركة.',
+          'الجلاء العسكري سنة ١٩٥٦ لم يُنهِ النفوذ الاقتصادي المرتبط بالقناة.'
+        ]
+      },
+      {
+        title: 'قرار التأميم: الأسباب واللحظة',
+        paragraphs: [
+          'في يوليو ١٩٥٦ سحبت الولايات المتحدة والبنك الدولي عرضهما لتمويل السد العالي، بعد أن كان السد هو مشروع مصر الأول للتحكم في مياه النيل وتوليد الكهرباء. وكان الرد المصري أن تمويل السد لن يتوقف: فالقناة تدرّ عائدًا كبيرًا بالعملة الصعبة، ويمكن توجيه هذا العائد إلى المشروع الوطني.',
+          'وفي خطاب بالإسكندرية يوم ٢٦ يوليو ١٩٥٦ أعلن الرئيس جمال عبد الناصر التأميم، ونُفّذ القرار فورًا: انتقلت إدارة القناة إلى هيئة مصرية، واستمرت الملاحة دون توقف، وبدأت مصر تحصّل رسوم المرور لصالحها. وقدّم القرار نفسه على أنه استرداد لحق مصري لا اعتداء على أحد، مع التعهد بتعويض المساهمين.'
+        ],
+        points: [
+          'سحب تمويل السد العالي كان الشرارة المباشرة للقرار.',
+          'التأميم جاء بقانون، وليس بالاستيلاء على الممتلكات دون إجراء.',
+          'استمرار الملاحة بعد القرار كان رسالة طمأنة للعالم بأن مصر قادرة على الإدارة.'
+        ]
+      },
+      {
+        title: 'العدوان الثلاثي: الخطة والمقاومة',
+        paragraphs: [
+          'لم تقبل بريطانيا وفرنسا القرار، ورأت فيه ضربة لمصالحهما ونفوذهما، فاتفقتا مع إسرائيل على عمل عسكري مشترك. بدأ الهجوم في ٢٩ أكتوبر ١٩٥٦ بإنزال إسرائيلي في سيناء، ثم بدأت بريطانيا وفرنسا قصفًا جويًا على المطارات والمدن المصرية في ٣١ أكتوبر، ثم إنزالًا في بورسعيد في ٥ نوفمبر تحت ذريعة حماية الملاحة.',
+          'لكن الخطة لم تسر كما تصوّر أصحابها. فالمقاومة الشعبية في بورسعيد، وتجميد أصول مصر في لندن، وضغط الأمم المتحدة والاتحاد السوفيتي والولايات المتحدة، كل ذلك جعل استمرار الاحتلال العسكري مكلفًا. وانسحبت القوات في مراحل، حتى اكتمل الانسحاب في مارس ١٩٥٧، ثم تولّت قوات طوارئ دولية مراقبة المنطقة.'
+        ],
+        points: [
+          'العدوان لم يكن ردًا تلقائيًا، بل خطة منسقة بين ثلاث دول.',
+          'المقاومة الشعبية أثبتت أن احتلال مدن مصرية ليس نزهة.',
+          'الضغط الدولي أنهى العدوان دون أن تحقق أهدافه السياسية.'
+        ]
+      },
+      {
+        title: 'النتائج والدروس المستفادة',
+        paragraphs: [
+          'سياسيًا، خرجت مصر من الأزمة وقد ثبّتت سيادتها على القناة، وارتفعت مكانتها في العالم العربي وفي حركة عدم الانحياز، لكنها دفعت ثمنًا عسكريًا واقتصاديًا واضحًا. واقتصاديًا، صارت رسوم المرور موردًا مهمًا للدولة، وأصبحت القناة مشروعًا وطنيًا يُدار ويُطوَّر بجهود مصرية.',
+          'والدرس الأهم أن القرار الاقتصادي في دولة لا يُفهم بمعزل عن السياسة: فتمويل السد، والضغط على مصر، وإدارة مرفق حيوي، كلها وجوه لقضية واحدة هي السيادة. ودرس ثانٍ يخصّ الاعتماد على الآخرين: المشروعات الكبرى لا تُبنى على وعود خارجية، بل على موارد يُتحكم فيها داخليًا.'
+        ],
+        points: [
+          'اكتملت السيادة المصرية على القناة سياسيًا واقتصاديًا.',
+          'تأكد أن الضغط الاقتصادي أداة سياسية تستخدمها الدول الكبرى.',
+          'أصبح للقناة دور أكبر في الاقتصاد المصري بعد تطويرها.'
+        ]
+      }
+    ],
+    findings: [
+      'التأميم كان نتيجة تراكم أسباب اقتصادية وسياسية، وجاء ردًا على سحب تمويل السد العالي.',
+      'العدوان الثلاثي فشل في تحقيق أهدافه رغم التفوق العسكري، بسبب المقاومة والضغط الدولي.',
+      'انتقلت إدارة القناة ورسومها إلى الدولة المصرية، وتحوّل المرفق إلى مورد مهم للاقتصاد الوطني.',
+      'الأزمة كشفت أن القرار الاقتصادي المستقل يحتاج قدرة على إدارة الموارد لا شعارات فقط.'
+    ],
+    recommendations: [
+      'تدريس القضية من خلال الوثائق والخرائط لا من خلال سرد الأحداث فقط.',
+      'ربط موضوع القناة بمشروعات النقل والتجارة الحالية، لأن القناة ما زالت قضية حيّة.',
+      'تشجيع الطلاب على قراءة مذكرات معاصري الحدث ومقارنتها بالكتب المدرسية.',
+      'تنظيم ندوة مدرسية عن السيادة الاقتصادية وأمثلة من واقع مصر.'
+    ],
+    sources: [
+      { author: 'عبد الرحمن الرافعي', title: 'في أعقاب الثورة المصرية', publisher: 'دار المعارف', year: '١٩٥٩' },
+      { author: 'محمد حسنين هيكل', title: 'ملفات السويس', publisher: 'دار الشروق', year: '٢٠٠١' },
+      { author: 'وزارة التربية والتعليم', title: 'كتاب التاريخ — الصف الثالث الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'أرشيف صحيفة الأهرام', title: 'أعداد يوليو — نوفمبر ١٩٥٦', publisher: 'مؤسسة الأهرام', year: '١٩٥٦' }
+    ],
+    timeline: [
+      { when: '١٨٥٩ — ١٨٦٩', what: 'حفر قناة السويس وافتتاحها للملاحة.' },
+      { when: '١٨٧٥', what: 'بيع أسهم مصر في شركة القناة لبريطانيا.' },
+      { when: '١٩٥٤', what: 'اتفاق الجلاء بين مصر وبريطانيا.' },
+      { when: '٢٦ يوليو ١٩٥٦', what: 'إعلان تأميم الشركة العالمية لقناة السويس.' },
+      { when: '٢٩ أكتوبر — ٥ نوفمبر ١٩٥٦', what: 'العدوان الثلاثي على سيناء وبورسعيد.' },
+      { when: 'مارس ١٩٥٧', what: 'اكتمال انسحاب قوات العدوان.' }
+    ],
+    glossary: [
+      { term: 'التأميم', def: 'نقل ملكية أو إدارة مشروع من الأفراد أو الشركات إلى الدولة مقابل تعويض.' },
+      { term: 'الامتياز', def: 'حق تمنحه الدولة لشركة لإدارة مرفق أو استغلال مورد لفترة محددة.' },
+      { term: 'قوات الطوارئ الدولية', def: 'قوات دولية أُرسلت لمراقبة وقف القتال وانسحاب القوات.' }
+    ]
+  },
+  {
+    id: 'rev-1919',
+    title: 'ثورة ١٩١٩: أسبابها ونتائجها الاجتماعية',
+    kicker: 'تاريخ مصر الحديث · الحركة الوطنية',
+    summary: 'كيف تحوّلت مطالب وفدٍ سياسي إلى ثورة شعبية شارك فيها الطلاب والعمال والنساء، وما الذي تغيّر في مصر بعدها.',
+    keywords: ['الحركة الوطنية', 'الوفد', 'الاستقلال', 'المظاهرات'],
+    questions: [
+      'ما الظروف التي مهّدت لثورة ١٩١٩؟',
+      'كيف انتقلت الثورة من مطالب نخبة سياسية إلى حركة شعبية؟',
+      'ما أهم نتائج الثورة على الحياة السياسية والتعليمية في مصر؟'
+    ],
+    intro: [
+      'في سنة ١٩١٩ خرجت مصر عن صمتها. لم تكن البداية مظاهرة كبيرة، بل اعتقالًا لسعد زغلول ورفاقه وهم يحاولون السفر لعرض مطالب الاستقلال في مؤتمر الصلح بباريس. لكن الاعتقال فتح بابًا كان مغلقًا: الطلاب خرجوا، ثم العمال، ثم النساء، ثم القرى.',
+      'وما يجعل ١٩١٩ مهمة أنها لم تكن حادثًا واحدًا، بل موجة استمرت أشهرًا، وخلقت شكلًا جديدًا للسياسة المصرية: حزب، وصحافة، ونقابات، ومظاهرة، ومقاطعة. وهذا البحث يحاول فهم كيف حدث ذلك، وما الذي بقي منه في حياتنا.'
+    ],
+    sections: [
+      {
+        title: 'الخلفية: الحماية والحرب والضغط على الناس',
+        paragraphs: [
+          'في ديسمبر ١٩١٤ أُعلنت الحماية البريطانية على مصر، فأصبحت البلاد رسميًا تحت إدارة أجنبية، وتغيّر وضع الخديوي إلى سلطان تحت الحماية. وفي الحرب العالمية الأولى فُرضت على مصر تكاليف ثقيلة: تجنيد العمال في أعمال الحرب، ومصادرة الحيوانات والمحاصيل، وارتفاع الأسعار، وسياسة القمع ضد الصحافة والنشاط السياسي.',
+          'ومع نهاية الحرب ظهرت فرصة جديدة: مبدأ حق الشعوب في تقرير مصيرها الذي رفعه الرئيس الأمريكي ويلسون. فتشكّل وفد مصري ليطالب بالاستقلال ويمثل مصر في مؤتمر الصلح، ومن هنا جاء اسم «الوفد»، الذي صار بعد ذلك حزبًا.'
+        ],
+        points: [
+          'الحماية جعلت المطالبة بالاستقلال مطلبًا شعبيًا لا نخبويًا.',
+          'أعباء الحرب زادت الفقر والغضب في المدن والأرياف.',
+          'مبدأ تقرير المصير منح الحركة الوطنية لغة سياسية جديدة.'
+        ]
+      },
+      {
+        title: 'الشرارة: اعتقال القادة وخروج الشارع',
+        paragraphs: [
+          'في ٨ مارس ١٩١٩ اعتُقل سعد زغلول ورفاقه ونُفوا، فبدأت المظاهرات في القاهرة ثم في الأقاليم. وكان الطلاب في مقدمة الحركة، ثم انضم إليهم العمال بإضرابات ومواصلات متوقفة، وشاركت النساء في مظاهرات علنية كانت جديدة على الشارع المصري.',
+          'وظهرت أشكال جديدة للاحتجاج: مقاطعة البضائع البريطانية، وعدم استخدام وسائل النقل الأجنبية، وتوقيع حملات، وخطب في المساجد والكنائس. وكل ذلك جعل الثورة لا تُدار من مكان واحد، بل تنتشر وتتجدد من نفسها.'
+        ],
+        points: [
+          'الاعتقال حوّل مطالب الوفد إلى قضية شعبية.',
+          'الطلاب والعمال والنساء صنعوا أشكالًا متعددة للاحتجاج.',
+          'المقاطعة الاقتصادية كانت سلاحًا شعبيًا إلى جانب المظاهرات.'
+        ]
+      },
+      {
+        title: 'دور النساء والطلاب في الثورة',
+        paragraphs: [
+          'خرجت النساء في مظاهرات ١٦ مارس ١٩١٩، وكانت هذه المشاركة العلنية نقطة تحول في الحضور العام للمرأة المصرية، ثم أسست الحركة النسائية جمعيات ومجلات وطالبت بالتعليم. أما الطلاب فكانوا الذراع الحركية للثورة، وخرج من بينهم قادة الرأي في العقود التالية.',
+          'والمهم أن هذه المشاركة لم تكن شكلية: فالمظاهرة كانت خطرًا حقيقيًا، والاعتقال والسجن كانا احتمالًا واردًا. ولهذا يُنظر إلى ١٩١٩ كبداية لمشاركة أوسع في الحياة العامة، وليس كحادثة عابرة.'
+        ],
+        points: [
+          'مشاركة النساء العلنية كانت جديدة وتغييرًا في العرف الاجتماعي.',
+          'الطلاب لعبوا دور المحرّك التنظيمي للاحتجاج.',
+          'الخطر الشخصي كان جزءًا من المشاركة، وهو ما يمنحها معناها.'
+        ]
+      },
+      {
+        title: 'النتائج: تصريح ١٩٢٢ ودستور ١٩٢٣',
+        paragraphs: [
+          'لم تحقق الثورة الاستقلال الكامل، لكنها أنتجت تغييرًا مؤسسيًا: صدر تصريح ٢٨ فبراير ١٩٢٢ الذي ألغى الحماية وأعلن مصر دولة مستقلة مع تحفظات بريطانية، ثم صدر دستور ١٩٢٣ الذي أقام نظامًا برلمانيًا وحكومة مسؤولة أمام البرلمان، وأصبح التعليم والصحافة أكثر انفتاحًا.',
+          'لكن الثورة تركت أيضًا أسئلة لم تُحل: حدود سلطة الملك، والوجود البريطاني، وعلاقة الأحزاب بعضها ببعض. وتلك الأسئلة هي التي ستظهر في أحداث ١٩٣٦ ثم ١٩٥٢. وبهذا المعنى، فإن ١٩١٩ بداية سلسلة لا نهايتها.'
+        ],
+        points: [
+          'أُلغيت الحماية رسميًا، لكن الاستقلال ظل منقوصًا بسبب التحفظات.',
+          'الدستور أنشأ حياة حزبية وبرلمانية حقيقية ولو محدودة.',
+          'أسئلة السيادة الكاملة ظلت مفتوحة حتى منتصف القرن.'
+        ]
+      }
+    ],
+    findings: [
+      'ثورة ١٩١٩ انطلقت من اعتقال قادة الوفد، ثم تحولت إلى حركة شعبية واسعة.',
+      'شاركت فيها فئات جديدة: الطلاب والعمال والنساء، وبأشكال احتجاج متنوعة.',
+      'أهم نتائجها السياسية إلغاء الحماية وإصدار دستور ١٩٢٣ والحياة البرلمانية.',
+      'لم تحقق الاستقلال الكامل، لكنها أسست لتقاليد سياسية استمرت بعدها.'
+    ],
+    recommendations: [
+      'الاعتماد على الوثائق والصحف المعاصرة في تدريس الثورة بدل الحفظ المجرد.',
+      'تعريف الطلاب بدور النساء في ١٩١٩ من خلال نماذج موثقة.',
+      'ربط الثورة بمفهوم المواطنة والمشاركة العامة في حياة الطالب اليوم.',
+      'إعداد معرض مدرسي عن الثورة بصور ووثائق وخرائط للانتشار.'
+    ],
+    sources: [
+      { author: 'عبد الرحمن الرافعي', title: 'ثورة ١٩١٩', publisher: 'دار المعارف', year: '١٩٤٦' },
+      { author: 'سعد زغلول', title: 'مذكرات سعد زغلول', publisher: 'الهيئة المصرية العامة للكتاب', year: '٢٠١٠' },
+      { author: 'وزارة التربية والتعليم', title: 'كتاب التاريخ — الصف الثالث الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'أرشيف الصحافة المصرية', title: 'أعداد مارس — أبريل ١٩١٩', publisher: 'دار الكتب والوثائق القومية', year: '١٩١٩' }
+    ],
+    timeline: [
+      { when: 'ديسمبر ١٩١٤', what: 'إعلان الحماية البريطانية على مصر.' },
+      { when: '١٩١٨', what: 'تشكيل الوفد المصري للمطالبة بالاستقلال.' },
+      { when: '٨ مارس ١٩١٩', what: 'اعتقال سعد زغلول ورفاقه وبدء المظاهرات.' },
+      { when: '١٦ مارس ١٩١٩', what: 'مظاهرات النساء في القاهرة.' },
+      { when: '٢٨ فبراير ١٩٢٢', what: 'تصريح إلغاء الحماية وإعلان الاستقلال المنقوص.' },
+      { when: '١٩٢٣', what: 'صدور دستور ١٩٢٣ وإقامة النظام البرلماني.' }
+    ]
+  }
+  ]
+},
+{
+  id: 'geo', name: 'الجغرافيا', icon: '🌍',
+  method: 'وفي الجغرافيا اعتمدنا على الخرائط والأرقام والإحصاءات، مع الانتباه إلى سنة كل رقم لأن الأرقام تتغير بسرعة، والربط بين الموقع والموارد والسكان.',
+  topics: [
+  {
+    id: 'gerd',
+    title: 'سد النهضة ومستقبل مياه النيل',
+    kicker: 'جغرافيا الموارد · الأمن المائي',
+    summary: 'حوض النيل وحصص المياه، ومواصفات السد الإثيوبي، وما يعنيه ذلك لمصر والسودان، وسبيل التعاون الإقليمي.',
+    keywords: ['حصة مصر المائية', 'الملء والتشغيل', 'الأمن المائي', 'التعاون الإقليمي'],
+    questions: [
+      'كيف تتوزع مياه النيل بين دول الحوض؟',
+      'ما مواصفات سد النهضة وموقعها الجغرافي؟',
+      'ما الآثار المحتملة للسد على مصر والسودان، وما سبل التعامل معها؟'
+    ],
+    intro: [
+      'مصر دولة تعتمد على نهر واحد، يأتي معظم مياهه من خارج حدودها. وهذا وحده يجعل قضية المياه قضية أمن قومي لا موضوعًا فنيًا. وحين بدأت إثيوبيا في بناء سد كبير على النيل الأزرق، تحوّل النقاش من «كم نأخذ من الماء» إلى «من يقرر متى يُملأ السد وبأي سرعة».',
+      'هذا البحث يعرض الحوض وحصصه، ثم مواصفات السد، ثم الآثار المتوقعة، وينتهي إلى سؤال عملي: كيف يمكن لدول الحوض أن تتعاون بدل أن تتنافس، مع الحفاظ على حق كل دولة في التنمية وحق مصر في المياه؟'
+    ],
+    sections: [
+      {
+        title: 'حوض النيل: الطول والتوزيع والحصص',
+        paragraphs: [
+          'يبلغ طول نهر النيل نحو ٦٦٥٠ كيلومترًا، ويجري في عشر دول، ويصل إلى مصر بعد رحلة طويلة عبر السودان. وأهم روافده النيل الأزرق الذي ينبع من إثيوبيا ويوفّر النسبة الكبرى من المياه، والنيل الأبيض القادم من منطقة البحيرات.',
+          'وتستند حصص المياه إلى اتفاقية ١٩٥٩ بين مصر والسودان، التي حدّدت نحو ٥٥٫٥ مليار متر مكعب لمصر و١٨٫٥ مليار متر مكعب للسودان من إجمالي التصرف المقدر عند أسوان. لكن دول المنبع لم تكن طرفًا في هذه الاتفاقية، وتعتبر اتفاقيات الحقبة الاستعمارية غير ملزمة لها، ومن هنا جوهر الخلاف.'
+        ],
+        points: [
+          'مصر تعتمد على النيل في معظم احتياجاتها المائية.',
+          'معظم المياه تأتي من الهضبة الإثيوبية عبر النيل الأزرق.',
+          'الخلاف القانوني قائم بين اتفاقيات قديمة ودول لم تشارك فيها.'
+        ]
+      },
+      {
+        title: 'موقع السد ومواصفاته',
+        paragraphs: [
+          'يقع سد النهضة على النيل الأزرق في إقليم بني شنقول قمز قرب الحدود السودانية، على مسافة تقارب ٢٠ إلى ٤٠ كيلومترًا من الحدود. ويبلغ ارتفاعه نحو ١٤٥ مترًا، وسعة بحيرته التخزينية نحو ٧٤ مليار متر مكعب، وهو ما يقارب حجم التصرف السنوي للنهر بالكامل.',
+          'وهدف المشروع المعلن هو توليد الكهرباء، وهو هدف مشروع لأي دولة تسعى للتنمية. لكن حجم التخزين الكبير يعني أن ملء البحيرة سيحجب جزءًا من التصرف لعدة سنوات، وهنا يظهر القلق المصري والسوداني من سرعة الملء في سنوات الجفاف.'
+        ],
+        points: [
+          'السد يقع على النيل الأزرق قريبًا من السودان.',
+          'سعة التخزين تقارب حجم التصرف السنوي للنهر، وهذا هو مصدر القلق.',
+          'هدف توليد الكهرباء مشروع، والخلاف في التوقيت والسرعة لا في حق التنمية.'
+        ]
+      },
+      {
+        title: 'الآثار المحتملة على مصر والسودان',
+        paragraphs: [
+          'أي حجب لمياه النيل الأزرق يقلّل الوارد إلى السد العالي، ويؤثر على توليد الكهرباء وعلى المساحات المزروعة. وفي سنوات الجفاف قد يتضاعف الأثر، لأن بحيرة السد الإثيوبي تحتاج مياهًا إضافية في نفس الوقت الذي تقل فيه الأمطار.',
+          'وفي السودان، قد يستفيد البلد من انتظام التصرف وتقليل الفيضان، لكنه أيضًا يحتاج ضمانات لتشغيل سدوده. ولهذا فإن الاتفاق الشامل هو مصلحة للجميع، لأن أي طرف لا يمكنه إدارة النهر منفردًا.'
+        ],
+        points: [
+          'انخفاض الوارد يقلل الكهرباء والمساحات المزروعة في مصر.',
+          'سنوات الجفاف هي أخطر سيناريو على دول المصب.',
+          'السودان بين فائدة انتظام التصرف وخطر نقص المياه.'
+        ]
+      },
+      {
+        title: 'سبل التعاون والتسوية',
+        paragraphs: [
+          'الطريق العملي يقوم على ثلاثة عناصر: اتفاق على قواعد الملء والتشغيل في السنوات العادية والجافة، ودراسات أثر بيئي واجتماعي مشتركة، وآلية تنسيق دائمة بين الدول. وقد جرى التفاوض على هذه العناصر في جولات متعددة برعاية الاتحاد الأفريقي، مع وساطة دولية.',
+          'والتجربة العالمية تشير إلى أن أحواض الأنهار المشتركة تُدار باتفاق لا بفرض الأمر الواقع. وحين تتعاون الدول يمكن تبادل المنافع: كهرباء للسودان، وتنمية لإثيوبيا، وأمان مائي لمصر. أما التنافس المفتوح فيجعل الجميع خاسرًا على المدى الطويل.'
+        ],
+        points: [
+          'قواعد ملء وتشغيل مكتوبة هي جوهر أي اتفاق.',
+          'دراسات الأثر المشتركة تقلل الثقة المفقودة بين الأطراف.',
+          'التنسيق الدائم أهم من أي اتفاق لحظي.'
+        ]
+      }
+    ],
+    findings: [
+      'مصر تعتمد على النيل في معظم احتياجاتها، وأي نقص في الوارد يؤثر على الزراعة والكهرباء.',
+      'سعة تخزين سد النهضة الكبيرة تجعل قواعد الملء هي نقطة الخلاف الأساسية.',
+      'هدف التنمية الإثيوبي مشروع، لكن يحتاج ضمانات لدول المصب.',
+      'التعاون الإقليمي باتفاق شامل هو المسار الواقعي لحماية الجميع.'
+    ],
+    recommendations: [
+      'دعم التفاوض على قواعد ملء وتشغيل واضحة، تشمل سنوات الجفاف.',
+      'التوسع في ترشيد المياه وإعادة استخدامها وتحلية المياه الساحلية.',
+      'تحديث نظم الري لتقليل الفاقد في الزراعة.',
+      'تعريف الطلاب بقضية المياه من خلال الخرائط والأرقام لا الشعارات.'
+    ],
+    sources: [
+      { author: 'وزارة الموارد المائية والري', title: 'حالة الموارد المائية في مصر', publisher: 'وزارة الموارد المائية والري', year: '٢٠٢٣' },
+      { author: 'وزارة التربية والتعليم', title: 'كتاب الجغرافيا — الصف الثالث الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'منظمة الأغذية والزراعة', title: 'بيانات الموارد المائية في حوض النيل', publisher: 'FAO', year: '٢٠٢٢' },
+      { author: 'الاتحاد الأفريقي', title: 'تقارير جولات التفاوض حول سد النهضة', publisher: 'الاتحاد الأفريقي', year: '٢٠٢١' }
+    ],
+    timeline: [
+      { when: '٢٠١١', what: 'بدء الأعمال في مشروع سد النهضة.' },
+      { when: '٢٠١٥', what: 'توقيع اتفاق المبادئ بين مصر والسودان وإثيوبيا.' },
+      { when: '٢٠٢٠', what: 'بدء الملء الأول لبحيرة السد.' },
+      { when: '٢٠٢١ — ٢٠٢٣', what: 'جولات تفاوض متعددة برعاية الاتحاد الأفريقي.' }
+    ],
+    glossary: [
+      { term: 'دول المصب', def: 'الدول التي يصلها النهر في نهايته مثل مصر والسودان.' },
+      { term: 'دول المنبع', def: 'الدول التي تنبع منها الروافد وتقع في أعالي الحوض.' },
+      { term: 'التصرف', def: 'كمية المياه المارة في النهر خلال وحدة زمنية.' }
+    ]
+  },
+  {
+    id: 'climate-coast',
+    title: 'التغيرات المناخية وأثرها على السواحل المصرية',
+    kicker: 'جغرافيا البيئة · المناخ',
+    summary: 'ارتفاع درجة الحرارة ومستوى البحر، وما يعنيه ذلك لدلتا النيل والمدن الساحلية، وكيف تتعامل مصر مع الخطر.',
+    keywords: ['الاحتباس الحراري', 'ارتفاع مستوى البحر', 'دلتا النيل', 'التكيّف'],
+    questions: [
+      'ما أسباب التغير المناخي وأدلته؟',
+      'لماذا تعتبر دلتا النيل من أكثر المناطق تعرضًا للخطر؟',
+      'ما إجراءات التكيّف التي تتخذها مصر؟'
+    ],
+    intro: [
+      'التغير المناخي ليس تنبؤًا لمستقبل بعيد، بل ظاهرة تُقاس: متوسط حرارة الأرض يرتفع، والجليد يذوب، ومستوى البحر يزيد ببطء لكنه يزيد. والمشكلة أن الزيادة الصغيرة في المستوى تكفي لتغيير خريطة سواحل منخفضة مثل دلتا النيل.',
+      'وهذا البحث ينظر إلى الموضوع من زاوية جغرافية: أين الخطر بالضبط، ومن يتأثر أكثر، وما الإجراءات التي يمكن أن تقلل الضرر. فالتعامل مع المناخ ليس قضية دول فقط، بل قرارات محلية في الصرف والبناء والزراعة.'
+    ],
+    sections: [
+      {
+        title: 'أسباب التغير المناخي وأدلته',
+        paragraphs: [
+          'السبب الأساسي هو زيادة تركيز غازات الدفيئة في الغلاف الجوي، وأهمها ثاني أكسيد الكربون الناتج عن حرق الوقود الأحفوري، والميثان من الزراعة والمخلفات. هذه الغازات تحبس جزءًا من حرارة الأرض بدل أن ينفذ إلى الفضاء، فتزيد الحرارة تدريجيًا.',
+          'والأدلة ليست رأيًا: قياسات مباشرة لدرجة الحرارة، وتراجع مساحات الجليد، وارتفاع مستوى البحر، وتغيّر مواعيد الفصول وكميات الأمطار. وتؤكد تقارير الهيئة الحكومية الدولية المعنية بتغير المناخ أن معظم الاحترار الحالي ناتج عن نشاط الإنسان.'
+        ],
+        points: [
+          'حرق الوقود الأحفوري هو المصدر الأكبر لثاني أكسيد الكربون.',
+          'الأدلة علمية قابلة للقياس وليست تقديرات.',
+          'الغازات تبقى في الجو سنوات، فلا يزول الأثر سريعًا.'
+        ]
+      },
+      {
+        title: 'دلتا النيل: لماذا هي الأكثر خطرًا؟',
+        paragraphs: [
+          'دلتا النيل أرض منخفضة قريبة من مستوى سطح البحر، وكثيفة السكان، وفيها مساحات زراعية كبيرة. وأي ارتفاع في مستوى البحر يعني تقدم مياهه المالحة إلى الأراضي والمياه الجوفية، فيقل الإنتاج الزراعي وتتأثر مياه الشرب.',
+          'وتزداد المشكلة بسبب الهبوط التدريجي للأرض نتيجة استخراج المياه والغاز وسحب المياه الجوفية، وبسبب قلة الإمداد بالطمي بعد إنشاء السد العالي. فالعوامل الطبيعية والبشرية تتجمع في منطقة واحدة، ولذلك تُصنّف الدلتا من أكثر المناطق تعرضًا للخطر في العالم.'
+        ],
+        points: [
+          'انخفاض الأرض وكثافة السكان يضاعفان حجم الخطر.',
+          'تسرب مياه البحر يملّح الأرض والمياه الجوفية.',
+          'غياب الطمي بعد السد العالي أضعف قدرة الدلتا على التعويض.'
+        ]
+      },
+      {
+        title: 'الأثر على الزراعة والمياه والمدن',
+        paragraphs: [
+          'في الزراعة، تؤدي الحرارة المرتفعة إلى زيادة احتياج المحاصيل للمياه، وتغيير مواعيد الزراعة، وانخفاض إنتاجية بعض المحاصيل. وفي المدن الساحلية مثل الإسكندرية وبورسعيد ودمياط، تتعرض المناطق المنخفضة للغرق أحيانًا أثناء العواصف.',
+          'وفي المياه، يزيد ارتفاع الحرارة من البخر، ويؤثر على جودة المياه، ويضغط على محطات المعالجة. وكل ذلك يعني أن التغير المناخي ليس ملفًا بيئيًا منفصلًا، بل يدخل في الزراعة والاقتصاد والصحة.'
+        ],
+        points: [
+          'الحرارة ترفع احتياج المحاصيل من المياه.',
+          'المدن الساحلية المنخفضة أكثر عرضة للعواصف والغرق.',
+          'جودة المياه تتأثر بالملوحة والحرارة.'
+        ]
+      },
+      {
+        title: 'إجراءات التكيّف والتخفيف',
+        paragraphs: [
+          'التكيّف يعني التعامل مع الأثر الذي حدث بالفعل: حماية الشواطئ، وتطوير الصرف، وترشيد المياه، واستخدام أصناف محاصيل تتحمل الملوحة والحرارة. والتخفيف يعني تقليل الانبعاثات: طاقة شمسية ورياح، ونقل عام أفضل، وكفاءة في استخدام الطاقة.',
+          'وقد استضافت مصر مؤتمر المناخ COP27 في شرم الشيخ سنة ٢٠٢٢، وهو ما وضعها في موقع الحديث عن تمويل الخسائر والأضرار للدول النامية. لكن الأهم من المؤتمرات هو التنفيذ المحلي: بناء بعيد عن المناطق المنخفضة، وصرف جيد، ومحطات تحلية تعمل بالطاقة المتجددة.'
+        ],
+        points: [
+          'التكيّف والتخفيف وجهان لا بديلان: الأول للأثر الحالي والثاني للمستقبل.',
+          'الطاقة المتجددة تقلل الانبعاثات وتخفض التكلفة على المدى الطويل.',
+          'التخطيط العمراني بعيدًا عن المناطق المنخفضة إجراء وقائي رخيص نسبيًا.'
+        ]
+      }
+    ],
+    findings: [
+      'التغير المناخي ظاهرة مقاسة، وسببها الأساسي انبعاثات بشرية من الوقود الأحفوري.',
+      'دلتا النيل من أكثر المناطق تعرضًا للخطر بسبب انخفاضها وكثافة سكانها.',
+      'الأثر يظهر في الزراعة والمياه والمدن الساحلية، لا في البيئة وحدها.',
+      'مصر بدأت إجراءات تكيّف وتخفيف، لكن التنفيذ المحلي هو الأهم.'
+    ],
+    recommendations: [
+      'تحديث نظم الصرف والري في المناطق المنخفضة بالدلتا.',
+      'التوسع في الطاقة الشمسية وطاقة الرياح في المشروعات الجديدة.',
+      'منع البناء في المناطق المعرضة للغرق أو تنظيمها بشروط واضحة.',
+      'توعية الطلاب بإجراءات بسيطة في المدرسة والمنزل لتقليل الهدر.'
+    ],
+    sources: [
+      { author: 'الهيئة الحكومية الدولية المعنية بتغير المناخ', title: 'التقرير السادس لتقييم المناخ', publisher: 'IPCC', year: '٢٠٢١' },
+      { author: 'وزارة البيئة المصرية', title: 'تقارير حالة البيئة', publisher: 'وزارة البيئة', year: '٢٠٢٣' },
+      { author: 'وزارة التربية والتعليم', title: 'كتاب الجغرافيا — الصف الثالث الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'البنك الدولي', title: 'دراسات أثر ارتفاع مستوى البحر على الدلتا', publisher: 'World Bank', year: '٢٠٢٠' }
+    ],
+    glossary: [
+      { term: 'غازات الدفيئة', def: 'غازات تحبس حرارة الأرض مثل ثاني أكسيد الكربون والميثان.' },
+      { term: 'التكيّف', def: 'إجراءات للتعامل مع آثار التغير المناخي التي حدثت بالفعل.' },
+      { term: 'التخفيف', def: 'إجراءات لتقليل الانبعاثات التي تسبب التغير المناخي.' }
+    ]
+  }
+  ]
+}
+];
+
+/* بيانات المواد والموضوعات — الجزء الثاني */
+window.SUBJECTS.push(
+{
+  id: 'philosophy', name: 'الفلسفة', icon: '🕯️',
+  method: 'وفي الفلسفة اعتمدنا على تحليل المفاهيم ومقارنة الحجج، لا على سرد أسماء الفلاسفة، لأن قيمة البحث في قوة الحجة ووضوحها أكثر من عدد الأسماء التي يذكرها.',
+  topics: [
+  {
+    id: 'free-will',
+    title: 'حرية الإرادة بين الجبر والاختيار',
+    kicker: 'فلسفة الأخلاق · الإنسان والحرية',
+    summary: 'هل نحن أحرار فعلًا في قراراتنا أم أن الظروف والوراثة تتحكم بنا؟ عرض للموقفين ومحاولة توفيق بينهما.',
+    keywords: ['الحرية', 'الحتمية', 'المسؤولية', 'الاختيار'],
+    questions: [
+      'ماذا نعني عندما نقول إن الإنسان حر؟',
+      'هل يمكن أن تكون الحرية وهمًا إذا كانت كل أفعالنا محددة بأسباب؟',
+      'ما علاقة الحرية بالمسؤولية الأخلاقية والقانونية؟'
+    ],
+    intro: [
+      'كل يوم نتخذ قرارات ونشعر أننا أصحابها: نختار أن نذاكر أو نؤجل، أن نقول الحق أو نسكت. لكن هذا الشعور نفسه هو ما يضعه الفلاسفة تحت السؤال: هل نشعر بالحرية لأننا فعلًا أحرار، أم لأننا لا نرى الأسباب التي تحدد اختياراتنا؟',
+      'السؤال قديم، لكنه عملي: إذا لم نكن أحرارًا، فلماذا نلوم أحدًا على فعل؟ ولماذا نكافئ المجتهد؟ وإذا كنا أحرارًا تمامًا، فلماذا يتصرف الناس كما تتوقع منهم ظروفهم؟ هذا البحث يعرض الموقفين ثم يحاول الوصول إلى صيغة معقولة.'
+    ],
+    sections: [
+      {
+        title: 'معنى الحرية وأنواعها',
+        paragraphs: [
+          'الحرية في أبسط معانيها هي القدرة على الفعل دون إكراه خارجي. لكن الفلاسفة يميزون بين حرية الفعل وحرية الإرادة: الأولى أن تستطيع أن تفعل ما تريد دون أن يمنعك أحد، والثانية أن يكون «ما تريد» نفسه ناتجًا عنك لا عن سبب خارج عنك.',
+          'ويضاف إلى ذلك تمييز مهم: الحرية ليست غياب كل قيد، لأن كل فعل يجري داخل ظروف. فالطالب حرّ في أن يختار طريقة مذاكرته، لكنه ليس حرًا في اختيار ظروف أسرته أو مدرسته. السؤال إذن: أي جزء من قراره يعود إليه فعلًا؟'
+        ],
+        points: [
+          'حرية الفعل تختلف عن حرية الإرادة.',
+          'الحرية لا تعني غياب كل قيد، بل القدرة على الاختيار داخل القيود.',
+          'السؤال الفلسفي يخص مصدر القرار لا نتائجه.'
+        ]
+      },
+      {
+        title: 'الموقف الجبري: كل شيء له سبب',
+        paragraphs: [
+          'يذهب أصحاب الحتمية إلى أن كل حدث في الطبيعة له سبب، والإنسان جزء من الطبيعة، فسلوكه أيضًا له أسباب: الوراثة، والتربية، والظروف الاقتصادية، والتجارب السابقة. فلو عرفنا كل هذه العوامل بدقة، لأمكن توقع القرار قبل حدوثه.',
+          'وفي صورته الأشد، يرى سبينوزا أن الحرية التي يتوهمها الإنسان هي جهل بالأسباب التي تحركه: نحن نريد شيئًا ونظن أننا اخترناه، والحقيقة أن رغبتنا نفسها نتجت عن عوامل لم ندركها. وهذا الموقف يزعزع فكرة اللوم والثواب، ولهذا كان محل نقد دائم.'
+        ],
+        points: [
+          'الحتمية ترى أن لكل سلوك سببًا يمكن دراسته.',
+          'الموقف الجبري يقلل من قيمة اللوم والمسؤولية الشخصية.',
+          'قوة الموقف في انسجامه مع العلم، وضعفه في إنكاره لتجربة الاختيار.'
+        ]
+      },
+      {
+        title: 'الموقف الوجودي: الإنسان محكوم بالحرية',
+        paragraphs: [
+          'في المقابل، يرى سارتر أن الإنسان «محكوم عليه أن يكون حرًا»: لا طبيعة سابقة تحدد ما هو، بل يصنع نفسه بأفعاله. والحرية هنا ليست هبة مريحة، بل عبء، لأن من يختار يتحمل نتيجة اختياره، ومن يهرب من الاختيار يتحمل مسؤولية الهروب أيضًا.',
+          'والوجودية لا تنكر تأثير الظروف، لكنها تقول إن الظروف تُفسّر الوضع ولا تُلغي القرار. فطالبان في نفس الظروف قد يختلفان اختلافًا كاملًا، وهذا الاختلاف نفسه دليل على وجود هامش للاختيار.'
+        ],
+        points: [
+          'الحرية عند سارتر شرط للوجود الإنساني لا ميزة إضافية.',
+          'الحرية مرتبطة بالمسؤولية بشكل لا ينفصل.',
+          'الظروف تفسر الموقف، لكنها لا تلغي القرار.'
+        ]
+      },
+      {
+        title: 'محاولة توفيق: حرية داخل حدود',
+        paragraphs: [
+          'الموقف الأقرب إلى الاعتدال هو أن نقول: الإنسان ليس حرًا مطلقًا ولا مجبرًا تمامًا. فهو يتحرك داخل نطاق تحدده الوراثة والبيئة والقدرات، لكن داخله توجد مساحة للاختيار والتقييم والتغيير. وهذه المساحة تتسع بالوعي والتعليم والتدريب.',
+          'وإذا قبلنا هذا الرأي، صارت المسؤولية متدرجة لا مطلقة: نحاسب الإنسان على ما يستطيع التحكم فيه، ونراعي في الوقت نفسه ما لا يستطيع. وهذا يفسر لماذا نعذر الطفل، ونطالب الراشد، ونخفف العقوبة عند وجود إكراه، وكلها أحكام عملية نعيشها كل يوم.'
+        ],
+        points: [
+          'الحرية متدرجة، وليست صفرًا أو مئة بالمئة.',
+          'الوعي والتعليم يوسّعان مساحة الاختيار.',
+          'المسؤولية تتناسب مع القدرة على التحكم.'
+        ]
+      }
+    ],
+    findings: [
+      'الحرية في الفلسفة ليست مفهومًا واحدًا، بل أنواعًا: حرية فعل وحرية إرادة.',
+      'الموقف الجبري يفسر السلوك بالأسباب لكنه يضعف فكرة المسؤولية.',
+      'الموقف الوجودي يحفظ المسؤولية لكنه قد يبالغ في قدرة الإنسان على صناعة نفسه.',
+      'الرأي الأرجح أن الحرية متدرجة داخل حدود، والمسؤولية تتناسب معها.'
+    ],
+    recommendations: [
+      'مناقشة معنى الحرية مع الطلاب من خلال مواقف واقعية لا تعريفات مجردة.',
+      'ربط موضوع المسؤولية بقواعد المدرسة والبيت حتى يرى الطالب الفكرة عمليًا.',
+      'الرجوع إلى نصوص فلسفية قصيرة ومبسطة بدل تلخيص جاهز.',
+      'التمييز دائمًا بين ما يستطيع الإنسان تغييره وما لا يستطيع.'
+    ],
+    sources: [
+      { author: 'جان بول سارتر', title: 'الوجودية مذهب إنساني', publisher: 'دار الآداب', year: '١٩٤٦' },
+      { author: 'باروخ سبينوزا', title: 'الأخلاق', publisher: 'دار المعارف', year: '١٦٧٧' },
+      { author: 'وزارة التربية والتعليم', title: 'كتاب الفلسفة — الصف الثاني الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'زكريا إبراهيم', title: 'مشكلة الحرية', publisher: 'مكتبة مصر', year: '١٩٧٠' }
+    ],
+    glossary: [
+      { term: 'الحتمية', def: 'مذهب يرى أن كل حدث له سبب، وأن السلوك الإنساني محدد بأسباب.' },
+      { term: 'الوجودية', def: 'مذهب فلسفي يقدّم الوجود على الماهية ويجعل الإنسان مسؤولًا عن صناعة نفسه.' }
+    ]
+  },
+  {
+    id: 'ethics',
+    title: 'الأخلاق بين اللذة والواجب',
+    kicker: 'فلسفة الأخلاق · قيم السلوك',
+    summary: 'لماذا نفعل الخير؟ هل لأنه يحقق سعادة أكبر، أم لأن الواجب نفسه يفرضه؟ مقارنة بين مذهب اللذة ومذهب الواجب.',
+    keywords: ['اللذة', 'الواجب', 'النفعية', 'الأخلاق'],
+    questions: [
+      'ما معيار الحكم الأخلاقي عند مذهب اللذة؟',
+      'كيف يبرر كانط فكرة الواجب الأخلاقي؟',
+      'أي الموقفين أقرب إلى حياتنا اليومية؟'
+    ],
+    intro: [
+      'لو ساعدت زميلًا في المدرسة، فلماذا فعلت ذلك؟ لأنك شعرت بالرضا؟ لأن هذا ما يجب فعله؟ لأنك تحب أن يعاملك الناس بالمثل؟ السؤال يبدو بسيطًا، لكنه يفتح بابًا كبيرًا: هل الخير يُقاس بنتائجه أم بنية الفاعل نفسه؟',
+      'المذهبان الأساسيان في هذا الموضوع هما مذهب اللذة والسعادة (الذي تطور إلى النفعية) ومذهب الواجب عند كانط. وكلاهما يحاول الإجابة عن سؤال واحد: ما الذي يجعل فعلًا ما خيرًا؟'
+    ],
+    sections: [
+      {
+        title: 'مذهب اللذة: الخير ما يحقق السعادة',
+        paragraphs: [
+          'بدأت الفكرة عند إبيقور الذي ربط الخير باللذة الهادئة لا باللذة الصاخبة، فاعتبر الاعتدال والسكينة أفضل من الانغماس. ثم طوّر النفعيون الفكرة: بنتام قال إن الخير هو ما يزيد السعادة لأكبر عدد من الناس، ويمكن حساب اللذة والألم بمعايير كالمدة والشدّة.',
+          'وقدّم ميل تعديلًا مهمًا حين ميز بين لذات نوعية: لذة القراءة أعلى من لذة الجسد، و«أن تكون إنسانًا غير راضٍ أفضل من أن تكون خنزيرًا راضيًا». وبذلك حاول إنقاذ المذهب من الانحدار إلى الحساب الكمي فقط.'
+        ],
+        points: [
+          'المعيار هو النتيجة: أكبر قدر من الخير لأكبر عدد.',
+          'إبيقور دعا إلى اللذة الهادئة القائمة على الاعتدال.',
+          'النفعية حوّلت المبدأ إلى أداة حسابية للتشريع والسياسة.'
+        ]
+      },
+      {
+        title: 'مذهب الواجب عند كانط',
+        paragraphs: [
+          'رفض كانط أن يُبنى الخير على النتائج، لأن النتائج لا يعرفها الإنسان على وجه اليقين. فالقيمة الأخلاقية في نيته وواجبه، لا في النتيجة. والقاعدة التي يقدمها هي «الأمر المطلق»: اعمل بحيث يصبح مبدأ فعلك قانونًا عامًا.',
+          'أي أن تسأل نفسك: لو فعل الجميع ما أفعله، هل يصبح العالم ممكنًا؟ الكذب لا يمكن أن يصبح قاعدة عامة، لأن الكذب العام يهدم الثقة التي يقوم عليها الكلام نفسه. ولهذا يكون الكذب خطأً في ذاته لا بسبب نتيجته.'
+        ],
+        points: [
+          'القيمة الأخلاقية في النية والواجب لا في النتيجة.',
+          'الأمر المطلق: عامل بحيث يصبح مبدأ فعلك قانونًا عامًا.',
+          'كانط يقدّم الإنسان كغاية، لا كوسيلة لتحقيق منفعة.'
+        ]
+      },
+      {
+        title: 'مقارنة ونقد',
+        paragraphs: [
+          'لمذهب اللذة قوة عملية: فهو يساعد في اتخاذ القرار في السياسة والقانون، لأنه يوازن بين مصالح كثيرة. لكنه يواجه اعتراضًا: قد يبرر التضحية بفرد أو أقلية لتحقيق منفعة الأكثرية، وهو ما يرفضه حس أخلاقي شائع.',
+          'ولمذهب الواجب قوة في حماية الكرامة والحقوق، لكنه يواجه اعتراضًا آخر: قد يتحول إلى جامد لا يراعي الظروف، كأن يقول شخص إنه لا يكذب أبدًا ولو كان الكذب سينقذ حياة. ولهذا يحاول بعض الفلاسفة الجمع بين المبدأ والنتيجة بدل الاختيار بينهما.'
+        ],
+        points: [
+          'قوة النفعية في الموازنة العملية، وخطرها في تهميش الأفراد.',
+          'قوة مذهب الواجب في حماية الحقوق، وخطره في الجمود.',
+          'الجمع بين المبدأ والنظر في النتائج هو الأقرب للواقع.'
+        ]
+      },
+      {
+        title: 'الأخلاق في حياتنا اليومية',
+        paragraphs: [
+          'في المدرسة، لو رأيت زميلًا يُغشّ: هل تسكت لأن الإبلاغ سيضرّه (حساب للنتائج)، أم تبلغ لأن الغش خطأ في ذاته (واجب)؟ الموقف يحتاج أكثر من مبدأ واحد: الصدق مع النفس، والرحمة بالآخر، والنظر في أثر الفعل على الجماعة.',
+          'والخلاصة أن الأخلاق ليست معادلة تُحسب مرة واحدة، بل ممارسة تحتاج وعيًا ومراجعة. ومن يعرف لماذا يفعل الخير يكون أكثر ثباتًا ممن يفعله لأن أحدًا يراقبه.'
+        ],
+        points: [
+          'المواقف الحقيقية تحتاج أكثر من مبدأ واحد.',
+          'الوعي بالمبدأ يجعل السلوك أكثر ثباتًا.',
+          'الأخلاق ممارسة يومية لا مادة تُحفظ للامتحان.'
+        ]
+      }
+    ],
+    findings: [
+      'مذهب اللذة/النفعية يقيس الخير بالنتيجة والسعادة العامة.',
+      'مذهب كانط يقيس الخير بالنية والواجب وبقابلية المبدأ للتعميم.',
+      'لكل مذهب قوة في جانب وضعف في جانب، ولا يكفي أحدهما وحده.',
+      'الموقف الأقرب للواقع يجمع بين المبدأ والنظر في النتائج.'
+    ],
+    recommendations: [
+      'مناقشة مواقف أخلاقية من حياة الطلاب بدل الاكتفاء بالتعريفات.',
+      'تدريب الطلاب على سؤال «لو فعل الجميع ذلك، ماذا سيحدث؟».',
+      'ربط الأخلاق بقواعد المدرسة والسلوك الرقمي على المنصات.',
+      'قراءة نصوص قصيرة لكانط وميل في صورة مبسطة.'
+    ],
+    sources: [
+      { author: 'إيمانويل كانط', title: 'أسس ميتافيزيقا الأخلاق', publisher: 'دار المعارف', year: '١٧٨٥' },
+      { author: 'جون ستيوارت ميل', title: 'النفعية', publisher: 'الهيئة المصرية العامة للكتاب', year: '١٨٦٣' },
+      { author: 'وزارة التربية والتعليم', title: 'كتاب الفلسفة — الصف الثاني الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'أحمد فؤاد الأهواني', title: 'فلسفة الأخلاق', publisher: 'مكتبة النهضة المصرية', year: '١٩٦٥' }
+    ]
+  }
+  ]
+},
+{
+  id: 'psych', name: 'علم النفس', icon: '🧠',
+  method: 'وفي علم النفس اعتمدنا على وصف الظاهرة كما تُلاحظ، والرجوع إلى تفسيرات علمية، مع تجنّب التعميم من حالة فردية واحدة إلى كل الناس.',
+  topics: [
+  {
+    id: 'memory',
+    title: 'الذاكرة: كيف نتذكر ولماذا ننسى',
+    kicker: 'علم النفس المعرفي · التعلم',
+    summary: 'مراحل الذاكرة وأنواعها، وأسباب النسيان وأخطائه، وطرق علمية بسيطة لتحسين الاسترجاع قبل الامتحان.',
+    keywords: ['التخزين', 'الاسترجاع', 'النسيان', 'التكرار المتباعد'],
+    questions: [
+      'ما مراحل عمل الذاكرة عند الإنسان؟',
+      'لماذا ننسى ما درسناه رغم فهمه؟',
+      'أي الطرق تساعد على تثبيت المعلومات لمدة أطول؟'
+    ],
+    intro: [
+      'طالب يذاكر ساعات ثم ينسى في الامتحان، وآخر يذاكر قليلًا ويتذكر. الفرق ليس في القدرة فقط، بل في طريقة التعامل مع الذاكرة. والذاكرة ليست خزانًا يُملأ، بل نظام يعمل بمراحل: يُسجّل، ويُخزّن، ثم يسترجع.',
+      'وفهم هذه المراحل يغيّر طريقة المذاكرة: فبدل تكرار القراءة، نجرّب الاسترجاع، ونوزّع المراجعة على أيام، وننام جيدًا، لأن كل هذه العوامل تؤثر في التثبيت.'
+    ],
+    sections: [
+      {
+        title: 'مراحل الذاكرة الثلاث',
+        paragraphs: [
+          'تبدأ العملية بالتسجيل: وصول المعلومة عبر الحواس، ولا تُسجل إلا ما انتبهنا إليه. ثم التخزين: تحويل المعلومة إلى صيغة يحتفظ بها الدماغ، وهذا يحتاج معنى وربطًا. ثم الاسترجاع: إخراج المعلومة عند الحاجة، وهو الجزء الذي نفشل فيه غالبًا في الامتحان.',
+          'والمهم أن الخلل قد يكون في أي مرحلة: طالب لم ينتبه أصلًا (تسجيل)، أو حفظ بلا فهم (تخزين ضعيف)، أو فهم لكنه لم يتدرب على السؤال (استرجاع). ولذلك تختلف طرق العلاج باختلاف المرحلة.'
+        ],
+        points: [
+          'الانتباه شرط أول للتسجيل، والتشتت يهدر الوقت.',
+          'الفهم يبني تخزينًا أطول عمرًا من الحفظ الحرفي.',
+          'الاسترجاع مهارة تُدرَّب ولا تأتي وحدها.'
+        ]
+      },
+      {
+        title: 'أنواع الذاكرة',
+        paragraphs: [
+          'نفرّق بين الذاكرة قصيرة المدى التي تحتفظ بكمية محدودة لثوانٍ، والذاكرة طويلة المدى التي تحتفظ لفترات أطول وبسعة كبيرة. كما نفرّق بين الذاكرة الدلالية (المعاني والحقائق) والذاكرة الإجرائية (المهارات كالقيادة والكتابة).',
+          'وفي المذاكرة نحتاج النوعين: معاني المادة (دلالية) وتدريب حل المسائل (إجرائية). ولهذا لا يكفي أن «أفهم» الدرس، بل لا بد من حل أسئلة، لأن المهارة تُبنى بالتكرار الهادف.'
+        ],
+        points: [
+          'الذاكرة قصيرة المدى محدودة السعة والزمن.',
+          'الذاكرة طويلة المدى تحتاج تنظيمًا وربطًا بالمعاني.',
+          'المهارات تحتاج تدريبًا، لا فهمًا فقط.'
+        ]
+      },
+      {
+        title: 'لماذا ننسى؟',
+        paragraphs: [
+          'من أسباب النسيان: الاضمحلال (ضعف الأثر مع عدم الاستخدام)، والتداخل (معلومات جديدة تزاحم القديمة)، وفشل الاسترجاع (المعلومة موجودة لكن مفتاح الوصول غائب)، والكبت (إبعاد ما يسبب ضيقًا نفسيًا).',
+          'وهناك أيضًا أخطاء في الذاكرة نفسها: فنحن نعيد بناء الحدث عند تذكره، وقد نضيف تفاصيل لم تحدث. وهذا يعني أن شهادة الشاهد البشري قد تخطئ دون أن يكون كاذبًا، وهي نقطة مهمة في القانون والتحقيق.'
+        ],
+        points: [
+          'النسيان ليس دائمًا فقدانًا للمعلومة، بل قد يكون فشلًا في الوصول إليها.',
+          'التداخل يفسر صعوبة تذكر مواد متشابهة في يوم واحد.',
+          'الذاكرة تعيد بناء الحدث، فلا تكون دقيقة كالكاميرا.'
+        ]
+      },
+      {
+        title: 'طرق تحسين الذاكرة',
+        paragraphs: [
+          'أثبتت الدراسات أن التكرار المتباعد أفضل من التكرار المكثف: مراجعة قصيرة موزعة على أيام تتفوق على قراءة طويلة في ليلة واحدة. والاسترجاع النشط (أن تغلق الكتاب وتسأل نفسك) أقوى من إعادة القراءة، لأنه يدرّب مسار الاسترجاع نفسه.',
+          'ويضاف إلى ذلك النوم الكافي، لأن التثبيت يحدث أثناء النوم، وتنظيم المعلومات في خرائط ومقارنات، وتقليل التشتت بإبعاد الهاتف أثناء المذاكرة. وكلها إجراءات بسيطة لا تحتاج مالًا، بل انتظامًا.'
+        ],
+        points: [
+          'التكرار المتباعد أقوى من المراجعة المكثفة.',
+          'الاسترجاع النشط يثبّت المعلومة أكثر من إعادة القراءة.',
+          'النوم والتنظيم وتقليل التشتت عوامل مؤثرة.'
+        ]
+      }
+    ],
+    findings: [
+      'الذاكرة تعمل بثلاث مراحل: تسجيل وتخزين واسترجاع، والخلل قد يحدث في أي منها.',
+      'الفهم والتنظيم يدعمان التخزين طويل المدى، والحفظ الحرفي أضعف.',
+      'النسيان له أسباب متعددة، منها التداخل وفشل الاسترجاع.',
+      'التكرار المتباعد والاسترجاع النشط أفضل الطرق لتحسين الأداء في الامتحان.'
+    ],
+    recommendations: [
+      'تقسيم المراجعة على أيام بدل حصرها في ليلة الامتحان.',
+      'استخدام أسئلة ذاتية بعد كل جزء بدل إعادة القراءة.',
+      'تنظيم المادة في خرائط ذهنية وجداول مقارنة.',
+      'توعية الطلاب بأهمية النوم وتقليل استخدام الهاتف أثناء المذاكرة.'
+    ],
+    sources: [
+      { author: 'روبرت ستيرنبرغ', title: 'علم النفس المعرفي', publisher: 'دار الفكر', year: '٢٠١٢' },
+      { author: 'وزارة التربية والتعليم', title: 'كتاب علم النفس — الصف الثاني الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'دانييل شاكتر', title: 'أخطاء الذاكرة السبعة', publisher: 'دار الشروق', year: '٢٠٠١' },
+      { author: 'منظمة الصحة العالمية', title: 'الصحة النفسية للمراهقين', publisher: 'WHO', year: '٢٠٢١' }
+    ],
+    glossary: [
+      { term: 'التكرار المتباعد', def: 'توزيع المراجعة على فترات متباعدة بدل تكديسها في وقت واحد.' },
+      { term: 'الاسترجاع النشط', def: 'محاولة استدعاء المعلومة من الذاكرة بدل إعادة قراءتها.' }
+    ]
+  },
+  {
+    id: 'stress',
+    title: 'الضغط النفسي وتأثيره على التحصيل الدراسي',
+    kicker: 'علم النفس · الصحة النفسية',
+    summary: 'ما الضغط النفسي، وما مصادره عند الطالب، وكيف يؤثر في التركيز والدرجات، وأساليب التعامل معه.',
+    keywords: ['الضغط النفسي', 'التحصيل الدراسي', 'التنظيم', 'الدعم الاجتماعي'],
+    questions: [
+      'ما الضغط النفسي وما أنواعه؟',
+      'ما مصادر الضغط عند طالب الثانوية؟',
+      'كيف يؤثر الضغط في التحصيل، وما أفضل طرق التعامل معه؟'
+    ],
+    intro: [
+      'الضغط النفسي ليس ضعفًا ولا مرضًا، بل استجابة طبيعية للجسم أمام مطلب أو تهديد. والمشكلة ليست في وجوده، بل في مقداره ومدته. فقليل من الضغط يحفّز، وكثير منه يعطّل.',
+      'وطالب البكالوريا يعيش داخل ضغط مركّب: امتحانات، ومقارنة مستمرة، وتوقعات أسرية، وحضور رقمي دائم. وهذا البحث يوضح كيف يعمل الضغط، ثم يقترح أساليب عملية مجرّبة للتعامل معه.'
+    ],
+    sections: [
+      {
+        title: 'ما الضغط النفسي؟',
+        paragraphs: [
+          'الضغط النفسي هو ما يشعر به الإنسان عندما يرى أن متطلبات الموقف أكبر من موارده. وهو يظهر على ثلاثة مستويات: جسدي (تسارع النبض، شدّ في العضلات، اضطراب النوم)، وانفعالي (قلق، عصبية، إحساس بالعجز)، ومعرفي (تشتت، نسيان، صعوبة التركيز).',
+          'ويميز العلماء بين الضغط الحاد القصير، والضغط المزمن المستمر. الأول قد ينتهي بمجرد انتهاء الموقف، أما الثاني فيستمر ويستنزف الجسم والتركيز، وهو الأخطر على الطالب.'
+        ],
+        points: [
+          'الضغط استجابة طبيعية لا ضعف شخصي.',
+          'يظهر على مستوى الجسم والانفعال والتفكير.',
+          'الضغط المزمن أخطر من الضغط القصير.'
+        ]
+      },
+      {
+        title: 'مصادر الضغط عند طالب الثانوية',
+        paragraphs: [
+          'أهم المصادر: الامتحانات وكثرة المواد، والخوف من الفشل أو من إحباط الأهل، والمقارنة بالآخرين على المنصات، وضيق الوقت بسبب عدم التنظيم، وقلة النوم. وهناك مصادر داخلية مثل الكمالية المفرطة: أن يرى الطالب أن أي درجة أقل من الكمال فشل.',
+          'ويلاحظ أن بعض الضغط اجتماعي المنشأ: نظرة الآخرين، وكلام الأقارب، والتوقعات المرسومة مسبقًا. وهذا النوع يحتاج حوارًا وتوضيحًا، لا مجرد نصائح بالهدوء.'
+        ],
+        points: [
+          'الامتحانات والمقارنة الاجتماعية من أكبر المصادر.',
+          'الكمالية المفرطة تصنع ضغطًا لا يراه الآخرون.',
+          'التوقعات الاجتماعية تحتاج حوارًا لا كتمانًا.'
+        ]
+      },
+      {
+        title: 'أثره على التحصيل: منحنى متوازن',
+        paragraphs: [
+          'تشير العلاقة بين الضغط والأداء إلى منحنى: عند مستوى منخفض جدًا من الضغط يكون الأداء ضعيفًا بسبب قلة الدافع، وعند مستوى متوسط يصل الأداء إلى أقصاه، وعند مستوى مرتفع ينخفض الأداء بسبب التشتت وضعف التركيز واضطراب النوم.',
+          'أي أن الهدف ليس إزالة الضغط تمامًا، بل إبقاؤه في النطاق المتوسط. ومن هنا تصبح المهارات التنظيمية مهمة: خطة يومية واقعية، وأهداف صغيرة قابلة للتحقيق، وأخذ راحة مقصودة، كلها تقلل الضغط المزمن دون إلغاء الدافع.'
+        ],
+        points: [
+          'علاقة الضغط بالأداء ليست خطًا مستقيمًا بل منحنى.',
+          'الضغط المتوسط يحسّن الدافع والتركيز.',
+          'الضغط المرتفع يعطّل النوم والتركيز والذاكرة.'
+        ]
+      },
+      {
+        title: 'أساليب التعامل مع الضغط',
+        paragraphs: [
+          'أولًا: التنظيم. تقسيم المادة إلى وحدات صغيرة، ووضع خطة يومية مكتوبة، لأن الشعور بأن المطلوب أكبر من الوقت هو مصدر ضغط رئيسي. ثانيًا: النوم المنتظم، فقلة النوم ترفع القلق وتضعف الذاكرة. ثالثًا: النشاط البدني القصير، ولو مشيًا عشرين دقيقة.',
+          'رابعًا: الدعم الاجتماعي، بالحديث مع شخص موثوق لا بالكتمان. خامسًا: مهارات التهدئة مثل التنفس البطيء، وهي لا تحل المشكلة لكنها تخفض حدة الاستجابة. وأخيرًا: طلب المساعدة من المرشد أو المعلم حين يستمر الضغط أسابيع ويؤثر في النوم والأكل والدراسة.'
+        ],
+        points: [
+          'التنظيم والنوم والحركة ثلاثة إجراءات أساسية.',
+          'الكلام مع شخص موثوق يخفف الحمل النفسي.',
+          'استمرار الأعراض أسابيع يستدعي طلب مساعدة متخصصة.'
+        ]
+      }
+    ],
+    findings: [
+      'الضغط النفسي استجابة طبيعية تظهر على الجسم والانفعال والتفكير.',
+      'أهم مصادره للطالب: الامتحانات والمقارنة والتوقعات وقلة التنظيم.',
+      'العلاقة بين الضغط والأداء منحنى، فأفضل أداء عند مستوى متوسط.',
+      'التنظيم والنوم والدعم الاجتماعي أكثر الأساليب فاعلية.'
+    ],
+    recommendations: [
+      'تدريب الطلاب على خطة يومية واقعية بدل الدراسة العشوائية.',
+      'تقليل المقارنة العلنية بالدرجات داخل الفصل.',
+      'توفير مساحة للحديث مع مرشد نفسي في المدرسة.',
+      'توعية الأهل بأن الضغط المفرط يقلل النتيجة لا يزيدها.'
+    ],
+    sources: [
+      { author: 'وزارة التربية والتعليم', title: 'كتاب علم النفس — الصف الثاني الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'منظمة الصحة العالمية', title: 'الصحة النفسية للمراهقين', publisher: 'WHO', year: '٢٠٢١' },
+      { author: 'أحمد عكاشة', title: 'الضغط النفسي والمرض', publisher: 'دار الشروق', year: '٢٠٠٨' },
+      { author: 'يونس يركيس ودودسون', title: 'العلاقة بين التحفيز والأداء (دراسة)', publisher: 'دورية علمية', year: '١٩٠٨' }
+    ]
+  }
+  ]
+}
+);
+
+/* بيانات المواد والموضوعات — الجزء الثالث */
+window.SUBJECTS.push(
+{
+  id: 'biology', name: 'الأحياء', icon: '🧬',
+  method: 'وفي الأحياء اعتمدنا على الحقائق العلمية الموثقة، وعلى وصف الوظائف الحيوية كما وردت في الكتاب المدرسي، مع الاستعانة بأمثلة واقعية لتقريب الفكرة.',
+  topics: [
+  {
+    id: 'immunity',
+    title: 'جهاز المناعة: كيف يدافع الجسم عن نفسه',
+    kicker: 'أحياء · المناعة والصحة',
+    summary: 'خطوط الدفاع في الجسم، والفرق بين المناعة الفطرية والمكتسبة، وكيف يعمل التطعيم على حماية الإنسان.',
+    keywords: ['المناعة الفطرية', 'الأجسام المضادة', 'التطعيم', 'الذاكرة المناعية'],
+    questions: [
+      'ما خطوط الدفاع التي يستخدمها الجسم ضد الميكروبات؟',
+      'ما الفرق بين المناعة الفطرية والمناعة المكتسبة؟',
+      'كيف يمنح التطعيم حماية من مرض لم يصب به الإنسان؟'
+    ],
+    intro: [
+      'الجسم محاط بملايين الميكروبات، ومع ذلك يبقى سليمًا في معظم الأيام. وراء هذه الحماية جهاز معقد يعمل على خطوط متتالية: حاجز يمنع الدخول، ثم استجابة سريعة غير متخصصة، ثم استجابة دقيقة تتعلّم وتتذكر.',
+      'وفهم هذا الجهاز يفسر لماذا نمرض مرة واحدة ببعض الأمراض ثم لا نمرض بها مرة أخرى، ولماذا يعمل التطعيم، ولماذا تظهر أمراض المناعة الذاتية حين يخطئ الجهاز في التمييز بين «الذات» و«الغير».'
+    ],
+    sections: [
+      {
+        title: 'خطوط الدفاع الأولى',
+        paragraphs: [
+          'الجلد والأغشية المخاطية هما الحاجز الأول: الجلد السليم يمنع دخول معظم الميكروبات، والمخاط في الأنف والشعب يلتقطها ويطردها، وحمض المعدة يقتل كثيرًا مما يُبتلع. هذه الحواجز ليست مناعة بالمعنى الدقيق، لكنها خط الدفاع الأهم.',
+          'وحين يخترق الميكروب هذا الحاجز، تبدأ الاستجابة الالتهابية: اتساع الأوعية الدموية، ووصول خلايا البلعمة التي تلتهم الميكروب، وارتفاع الحرارة الموضعية. والالتهاب هنا علامة على أن الدفاع يعمل، لا على أن الجسم تعطّل.'
+        ],
+        points: [
+          'الجلد والأغشية المخاطية تمنع معظم الميكروبات قبل دخولها.',
+          'الالتهاب استجابة دفاعية لا خللًا في الجهاز.',
+          'البلعمة هي التقاط الميكروب وهضمه داخل الخلية.'
+        ]
+      },
+      {
+        title: 'المناعة الفطرية والمكتسبة',
+        paragraphs: [
+          'المناعة الفطرية سريعة لكنها غير متخصصة: تتعامل مع أي ميكروب بالطريقة نفسها، ولا تتذكر. أما المناعة المكتسبة فهي أبطأ في البداية لكنها دقيقة: تتعرف على مولد الضد تحديدًا، وتنتج أجسامًا مضادة تناسبه، وتحتفظ بخلايا ذاكرة.',
+          'في المناعة المكتسبة تعمل خلايا T على تنظيم الاستجابة وقتل الخلايا المصابة، وخلايا B على إنتاج الأجسام المضادة. وبعد الشفاء يبقى عدد من خلايا الذاكرة، فإذا دخل الميكروب نفسه مرة أخرى كانت الاستجابة أسرع وأقوى، وقد لا تظهر أعراض المرض أصلًا.'
+        ],
+        points: [
+          'الفطرية سريعة وغير متخصصة، والمكتسبة دقيقة وتتذكر.',
+          'الأجسام المضادة ترتبط بمولد الضد ارتباطًا نوعيًا.',
+          'خلايا الذاكرة هي أساس الحماية الطويلة.'
+        ]
+      },
+      {
+        title: 'التطعيم: تدريب الجهاز قبل المعركة',
+        paragraphs: [
+          'التطعيم يعرّض الجسم لمولد ضد غير ممرض (ميكروب مقتول أو موهن أو جزء من بروتينه)، فيبدأ الجهاز استجابة وينتج أجسامًا مضادة وخلايا ذاكرة دون أن يمرض الشخص. فإذا تعرض للميكروب الحقيقي لاحقًا، كان جاهزًا.',
+          'ولهذا تحتاج بعض التطعيمات جرعات منشطة، لأن مستوى الأجسام المضادة يقل مع الوقت. ووجود نسبة كبيرة من المطعمين في المجتمع يقلل انتشار المرض ويحمي من لا يستطيع التطعيم لأسباب طبية، وهو ما يسمى المناعة المجتمعية.'
+        ],
+        points: [
+          'التطعيم يستخدم مولد ضد غير ممرض لبناء ذاكرة مناعية.',
+          'الجرعات المنشطة تعيد رفع مستوى الأجسام المضادة.',
+          'التطعيم الواسع يحمي المجتمع لا الفرد وحده.'
+        ]
+      },
+      {
+        title: 'حين يخطئ الجهاز: الحساسية والمناعة الذاتية',
+        paragraphs: [
+          'الحساسية استجابة مبالغ فيها لمادة غير ضارة عادة مثل حبوب اللقاح أو بعض الأطعمة، فيتعامل معها الجهاز كأنها خطر. أما المناعة الذاتية فهي أن يهاجم الجهاز أنسجة الجسم نفسه، نتيجة خلل في التمييز بين الذات والغير.',
+          'وفي الحالتين يظهر أن المناعة ليست «قوة» فقط، بل توازن: قوة زائدة تسبب ضررًا، وقوة ناقصة تسبب عدوى متكررة. ولهذا فإن علاج كثير من أمراض المناعة يعتمد على تعديل الاستجابة لا زيادتها.'
+        ],
+        points: [
+          'الحساسية استجابة مبالغ فيها لمادة غير ضارة.',
+          'المناعة الذاتية خلل في التمييز بين الذات والغير.',
+          'المناعة السليمة توازن لا مبالغة.'
+        ]
+      }
+    ],
+    findings: [
+      'يدافع الجسم عبر خطوط متتالية تبدأ بالجلد والأغشية وتنتهي بالمناعة المكتسبة.',
+      'المناعة الفطرية سريعة وغير متخصصة، والمكتسبة دقيقة وتتميز بالذاكرة.',
+      'التطعيم يبني ذاكرة مناعية دون الإصابة بالمرض.',
+      'خلل التوازن المناعي يظهر في الحساسية وأمراض المناعة الذاتية.'
+    ],
+    recommendations: [
+      'الالتزام بجدول التطعيمات المقرر ومراجعة وزارة الصحة عند السفر.',
+      'الاهتمام بالنوم والتغذية لأنها تدعم كفاءة المناعة.',
+      'عدم الإفراط في استخدام المضادات الحيوية دون وصفة طبية.',
+      'تعريف الطلاب بكيفية عمل التطعيم لتقليل الشائعات حوله.'
+    ],
+    sources: [
+      { author: 'وزارة التربية والتعليم', title: 'كتاب الأحياء — الصف الثالث الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'منظمة الصحة العالمية', title: 'التطعيم والوقاية من الأمراض', publisher: 'WHO', year: '٢٠٢٢' },
+      { author: 'نيل كامبل', title: 'أساسيات علم الأحياء', publisher: 'دار المريخ', year: '٢٠١٨' },
+      { author: 'وزارة الصحة والسكان', title: 'دليل التطعيمات الإجبارية في مصر', publisher: 'وزارة الصحة', year: '٢٠٢٤' }
+    ],
+    glossary: [
+      { term: 'مولد الضد', def: 'أي مادة غريبة تحفّز الجهاز المناعي على الاستجابة.' },
+      { term: 'الجسم المضاد', def: 'بروتين ينتجه الجهاز المناعي ويرتبط بمولد ضد محدد.' },
+      { term: 'المناعة المجتمعية', def: 'حماية غير المطعمين بسبب انتشار المناعة بين أغلبية المجتمع.' }
+    ]
+  },
+  {
+    id: 'biodiversity',
+    title: 'التنوع البيولوجي وأهميته للنظام البيئي',
+    kicker: 'أحياء · البيئة',
+    summary: 'معنى التنوع البيولوجي ومستوياته، ولماذا يمثل ثروة اقتصادية وبيئية، وما يهدده، وكيف تحميه مصر.',
+    keywords: ['التنوع البيولوجي', 'النظام البيئي', 'المحميات', 'الانقراض'],
+    questions: [
+      'ما معنى التنوع البيولوجي وما مستوياته؟',
+      'لماذا يعتبر التنوع البيولوجي ضرورة لا رفاهية؟',
+      'ما أهم التهديدات التي يتعرض لها في مصر وكيف تُواجه؟'
+    ],
+    intro: [
+      'التنوع البيولوجي ليس عددًا كبيرًا من الحيوانات الجميلة، بل شبكة علاقات: كل نوع يؤدي وظيفة، وحين يختفي نوع تختل وظيفة وتتأثر أنواع أخرى. ولهذا يصف العلماء التنوع بأنه «تأمين» للنظام البيئي.',
+      'ومصر دولة غنية بالتنوع رغم صحراويتها: سواحل وشعاب مرجانية، ودلتا رطبة، وواحات، وجبال. وهذا البحث يعرض قيمة هذا التنوع وما يهدده، وأمثلة لما تفعله الدولة لحمايته.'
+    ],
+    sections: [
+      {
+        title: 'مستويات التنوع البيولوجي',
+        paragraphs: [
+          'نميز ثلاثة مستويات: تنوع الأنواع (عدد الأنواع المختلفة في مكان ما)، والتنوع الوراثي (الاختلافات داخل النوع الواحد)، وتنوع الأنظمة البيئية (اختلاف البيئات نفسها كالصحراء والواحة والشعاب).',
+          'والتنوع الوراثي هو الأقل شهرة والأهم في الواقع: فاختلاف الجينات داخل النوع هو ما يسمح له بمقاومة أمراض جديدة أو تغيرات مناخية. ولذلك تحرص بنوك البذور على حفظ أصناف متعددة من المحصول نفسه.'
+        ],
+        points: [
+          'ثلاثة مستويات: أنواع، وجينات، وأنظمة بيئية.',
+          'التنوع الوراثي يحمي النوع من الأمراض والتغيرات.',
+          'حفظ الأصناف المحلية جزء من حفظ التنوع.'
+        ]
+      },
+      {
+        title: 'لماذا يمثل التنوع ثروة؟',
+        paragraphs: [
+          'التنوع البيولوجي يقدّم خدمات لا تُحسب في الأسواق: تلقيح المحاصيل بواسطة الحشرات، وتنقية المياه في الأراضي الرطبة، وتثبيت التربة، وتنظيم المناخ المحلي، ومصادر أدوية. كثير من الأدوية أصلها نباتات ومركبات من كائنات حية.',
+          'وفي مصر يرتبط التنوع بالاقتصاد مباشرة: السياحة البيئية في البحر الأحمر، والصيد، والزراعة، والعسل، والنباتات الطبية في سيناء. فحماية الطبيعة هنا ليست ترفًا بل حماية لدخل كثير من الأسر.'
+        ],
+        points: [
+          'خدمات النظام البيئي مجانية لكن قيمتها الاقتصادية ضخمة.',
+          'السياحة البيئية والزراعة يعتمدان على التنوع.',
+          'فقدان نوع واحد قد يؤثر في سلسلة كاملة.'
+        ]
+      },
+      {
+        title: 'التهديدات',
+        paragraphs: [
+          'أهم التهديدات: تدمير المواطن الطبيعية بالبناء والتوسع العمراني، والتلوث (بما فيه البلاستيك في البحر)، والصيد الجائر، وغزو الأنواع الدخيلة التي تنافس الأنواع المحلية، وتغير المناخ الذي يرفع حرارة المياه ويسبب ابيضاض الشعاب المرجانية.',
+          'ويلاحظ أن التهديدات تترابط: تلوث البحر يضعف الشعاب، وضعف الشعاب يقلل الأسماك، وتراجع الأسماك يدفع إلى صيد أكثر جهدًا. وهذه الحلقة لا تُكسر بإجراء واحد بل بمجموعة إجراءات متزامنة.'
+        ],
+        points: [
+          'التوسع العمراني والتلوث من أهم الأسباب.',
+          'الأنواع الدخيلة تنافس المحلية وقد تقضي عليها.',
+          'ارتفاع حرارة البحر يسبب ابيضاض الشعاب المرجانية.'
+        ]
+      },
+      {
+        title: 'الحماية في مصر: المحميات والوعي',
+        paragraphs: [
+          'تمتلك مصر شبكة من المحميات الطبيعية تغطي نسبة من مساحتها، منها محميات في جنوب سيناء والبحر الأحمر والفيوم والواحات. وتعمل المحميات على حماية المواطن والأنواع، مع تنظيم أنشطة السياحة البيئية فيها.',
+          'لكن الحماية لا تكتمل بالقانون وحده: تحتاج وعيًا مجتمعيًا، وتعاونًا مع السكان المحليين الذين يعيشون في هذه المناطق، لأن من يجد مصلحة في الحفاظ على المكان يحافظ عليه. وهذا هو الفرق بين محمية على الورق ومحمية تعمل فعلًا.'
+        ],
+        points: [
+          'المحميات تحمي المواطن والأنواع وتنظم السياحة.',
+          'مشاركة السكان المحليين شرط لنجاح الحماية.',
+          'الوعي والتوعية المدرسية يكمّلان القانون.'
+        ]
+      }
+    ],
+    findings: [
+      'التنوع البيولوجي ثلاثة مستويات: أنواع وجينات وأنظمة بيئية.',
+      'قيمته اقتصادية وبيئية وطبية، وليس قيمة جمالية فقط.',
+      'التهديدات الرئيسية: تدمير المواطن، والتلوث، والصيد الجائر، والأنواع الدخيلة، وتغير المناخ.',
+      'مصر لديها شبكة محميات، ونجاحها يحتاج وعيًا ومشاركة محلية.'
+    ],
+    recommendations: [
+      'تنظيم زيارات مدرسية لمحمية قريبة مع مرشد بيئي.',
+      'تقليل استخدام البلاستيك أحادي الاستخدام داخل المدرسة.',
+      'تشجيع مشروعات صغيرة مرتبطة بالسياحة البيئية في المحافظات.',
+      'إعداد لوحات تعريفية بالأنواع المحلية في فناء المدرسة.'
+    ],
+    sources: [
+      { author: 'وزارة التربية والتعليم', title: 'كتاب الأحياء — الصف الثالث الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'جهاز شئون البيئة', title: 'تقرير حالة التنوع البيولوجي في مصر', publisher: 'وزارة البيئة', year: '٢٠٢٣' },
+      { author: 'الاتحاد الدولي لحفظ الطبيعة', title: 'القائمة الحمراء للأنواع المهددة', publisher: 'IUCN', year: '٢٠٢٤' },
+      { author: 'اتفاقية التنوع البيولوجي', title: 'التقرير العالمي لتقييم التنوع البيولوجي', publisher: 'CBD', year: '٢٠٢٠' }
+    ]
+  }
+  ]
+},
+{
+  id: 'chemistry', name: 'الكيمياء', icon: '⚗️',
+  method: 'وفي الكيمياء ركّزنا على الخصائص والتفاعلات وعلى ربط كل معلومة بمثال من الحياة اليومية، مع الانتباه إلى وحدات القياس ودلالة كل رقم.',
+  topics: [
+  {
+    id: 'plastics',
+    title: 'البلاستيك: كيمياءه وأثره على البيئة',
+    kicker: 'كيمياء · البيئة والمواد',
+    summary: 'ما البوليمرات وأنواع البلاستيك ورموز إعادة التدوير، ولماذا تبقى المخلفات قرونًا، وكيف نقلل الضرر.',
+    keywords: ['البوليمر', 'البلمرة', 'الميكروبلاستيك', 'إعادة التدوير'],
+    questions: [
+      'ما البوليمرات وكيف تتكون؟',
+      'لماذا يبقى البلاستيك في البيئة مدة طويلة؟',
+      'ما أفضل الطرق لتقليل أثر المخلفات البلاستيكية؟'
+    ],
+    intro: [
+      'البلاستيك مادة صنعها الإنسان من سلاسل طويلة من الجزيئات، فمنحها خفة ومتانة ورخصًا، ولهذا دخلت كل بيت. لكن الصفات نفسها التي جعلتها مفيدة جعلتها مشكلة: فهي لا تتحلل بسهولة، وتبقى في التربة والبحر سنوات طويلة.',
+      'هذا البحث يعرض كيمياء البلاستيك ببساطة، ثم يشرح أنواعه ورموز تدويره، ثم الأثر البيئي، وينتهي بما يمكن أن يفعله الطالب فعلًا في مدرسته وبيته.'
+    ],
+    sections: [
+      {
+        title: 'ما البوليمر؟',
+        paragraphs: [
+          'البوليمر جزيء ضخم يتكون من تكرار وحدة صغيرة تسمى المونومر مرات كثيرة. فمثلًا البولي إيثيلين يتكون من تكرار وحدة الإيثيلين، والبوليسترين من تكرار الستيرين. وتسمى عملية الربط «البلمرة»، وقد تكون بالإضافة أو بالتكاثف.',
+          'وخصائص البلاستيك تعتمد على نوع المونومر وطول السلسلة وطريقة الترتيب: سلاسل مستقيمة تعطي مادة أكثر مرونة، وروابط متشابكة (كالبلاستيك المقوى) تعطي صلابة أكبر. ومن هنا تنوع البلاستيك رغم تشابه أصوله.'
+        ],
+        points: [
+          'البوليمر سلسلة طويلة من وحدات متكررة.',
+          'البلمرة قد تكون بالإضافة أو بالتكاثف.',
+          'طول السلسلة والترتيب يحددان الخصائص.'
+        ]
+      },
+      {
+        title: 'أنواع البلاستيك ورموز إعادة التدوير',
+        paragraphs: [
+          'من الأنواع الشائعة: PET في زجاجات المياه، وHDPE في عبوات المنظفات، وPVC في المواسير، وLDPE في الأكياس، وPP في العلب التي تتحمل الحرارة، وPS في أكواب وأطباق مرة واحدة. وتوضع هذه الرموز داخل مثلث على العبوة لتدل على نوع البلاستيك.',
+          'معرفة الرمز مهمة عمليًا: فبعض الأنواع قابلة لإعادة التدوير بسهولة، وبعضها يحتاج معالجة خاصة، وبعضها لا يُنصح باستخدامه مع الطعام الساخن. ولهذا فإن قراءة العبوة سلوك كيميائي بسيط وله أثر صحي.'
+        ],
+        points: [
+          'لكل نوع بلاستيك رمز داخل مثلث على العبوة.',
+          'قابلية التدوير تختلف باختلاف النوع.',
+          'بعض الأنواع غير مناسبة للطعام الساخن.'
+        ]
+      },
+      {
+        title: 'لماذا لا يتحلل؟ والميكروبلاستيك',
+        paragraphs: [
+          'الروابط في سلاسل البلاستيك قوية، والكائنات الحية لا تمتلك إنزيمات تكسر معظمها بسرعة، ولهذا تحتاج العبوات عقودًا أو قرونًا لتتفكك. وعندما تتفكك لا تختفي، بل تتحول إلى جزيئات صغيرة تسمى الميكروبلاستيك.',
+          'وقد وُجد الميكروبلاستيك في مياه البحر والأنهار وفي أمعاء الأسماك، ووصل إلى الإنسان عبر الغذاء والماء. وأثره الصحي ما زال تحت البحث، لكن وجوده نفسه يدل على أن التعامل مع المخلفات لا يمكن أن يعتمد على «الرمي بعيدًا».'
+        ],
+        points: [
+          'قوة الروابط تجعل التحلل بطيئًا جدًا.',
+          'التفكك ينتج جزيئات دقيقة لا تختفي.',
+          'الميكروبلاستيك وصل إلى الغذاء والماء.'
+        ]
+      },
+      {
+        title: 'إعادة التدوير والبدائل',
+        paragraphs: [
+          'إعادة التدوير الميكانيكية تعني فرم المخلفات وإعادة تشكيلها، وهي الأكثر شيوعًا لكنها تحتاج فرزًا جيدًا. أما إعادة التدوير الكيميائية فتفكك السلاسل إلى مونومرات تعاد لتصنيع بلاستيك جديد، وهي أقل انتشارًا لأنها تحتاج تقنية وطاقة.',
+          'والحل لا يقوم على التدوير وحده، بل على ترتيب: تقليل الاستخدام أولًا، ثم إعادة الاستخدام (زجاجة تُملأ مرارًا)، ثم التدوير، وأخيرًا التخلص الآمن. وهذا الترتيب هو الأكثر أثرًا وأقل كلفة.'
+        ],
+        points: [
+          'الفرز من المنزل هو الشرط الأول لنجاح التدوير.',
+          'التدوير الكيميائي يحتاج تقنية وطاقة أعلى.',
+          'تقليل الاستخدام يسبق التدوير في الأثر.'
+        ]
+      }
+    ],
+    findings: [
+      'البلاستيك بوليمرات تتكون من وحدات متكررة، وخصائصه تتبع تركيبه.',
+      'رموز إعادة التدوير تساعد على فرز المخلفات ومعرفة الاستخدام الآمن.',
+      'بطء التحلل يؤدي إلى تراكم المخلفات وإلى الميكروبلاستيك في الماء والغذاء.',
+      'الترتيب الأكثر فاعلية: تقليل ثم إعادة استخدام ثم تدوير ثم تخلص آمن.'
+    ],
+    recommendations: [
+      'توزيع حاويات فرز في المدرسة وتعليم الطلاب رموز البلاستيك.',
+      'استخدام زجاجة مياه قابلة لإعادة الاستخدام بدل العبوات الفردية.',
+      'تشجيع المحلات المحلية على الأكياس الورقية أو القابلة للتحلل.',
+      'حملة مدرسية لتنظيف منطقة قريبة وجمع البيانات عن أنواع المخلفات.'
+    ],
+    sources: [
+      { author: 'وزارة التربية والتعليم', title: 'كتاب الكيمياء — الصف الثالث الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'برنامج الأمم المتحدة للبيئة', title: 'تقرير التلوث البلاستيكي', publisher: 'UNEP', year: '٢٠٢٣' },
+      { author: 'جهاز شئون البيئة', title: 'إدارة المخلفات الصلبة في مصر', publisher: 'وزارة البيئة', year: '٢٠٢٢' },
+      { author: 'منظمة الصحة العالمية', title: 'الميكروبلاستيك في مياه الشرب', publisher: 'WHO', year: '٢٠١٩' }
+    ],
+    glossary: [
+      { term: 'المونومر', def: 'الوحدة الصغيرة التي تتكرر لتكوين البوليمر.' },
+      { term: 'البلمرة', def: 'تفاعل ربط المونومرات لتكوين سلاسل طويلة.' },
+      { term: 'الميكروبلاستيك', def: 'جزيئات بلاستيكية دقيقة أقل من ٥ ملليمترات تنتج من تفكك المخلفات.' }
+    ]
+  },
+  {
+    id: 'water-chem',
+    title: 'كيمياء الماء: من التلوث إلى المعالجة',
+    kicker: 'كيمياء · الموارد المائية',
+    summary: 'خصائص الماء الكيميائية، وأنواع التلوث، ومراحل معالجة مياه الشرب، ومعايير الجودة التي نسمع عنها.',
+    keywords: ['الذوبان', 'التلوث', 'التعقيم', 'معايير الجودة'],
+    questions: [
+      'ما الخصائص الكيميائية التي تجعل الماء مذيبًا قويًا؟',
+      'ما أهم أنواع تلوث المياه؟',
+      'كيف تُعالج مياه الشرب قبل وصولها إلينا؟'
+    ],
+    intro: [
+      'الماء سائل بسيط التركيب، لكنه مذيب قوي بسبب قطبيته، ولهذا يذيب كثيرًا من المواد في الطبيعة وفي البيوت. والصفة نفسها تجعله سهل التلوث: أي شيء يُلقى فيه يذوب أو ينتقل معه.',
+      'وفي مصر، حيث يتركز السكان حول نهر واحد، تصبح كيمياء الماء قضية يومية: من جودة مياه الشرب إلى معالجة الصرف الصناعي والزراعي. وهذا البحث يشرح الأساس الكيميائي ثم مراحل المعالجة.'
+    ],
+    sections: [
+      {
+        title: 'خصائص الماء الكيميائية',
+        paragraphs: [
+          'جزيء الماء قطبي: طرفه قريب من الأكسجين سالب الشحنة نسبيًا، وطرفه الآخر قريب من الهيدروجين موجب الشحنة نسبيًا. ولهذا يستطيع أن يحيط بالأيونات والجزيئات القطبية ويفصلها، فيكون مذيبًا ممتازًا لكثير من الأملاح والسكريات.',
+          'وللماء خصائص أخرى مهمة: حرارة تبخره المرتفعة تجعله ينظّم حرارة الجسم والبيئة، والتوتر السطحي يسمح بالخاصية الشعرية التي ترفع الماء في النبات. وهذه الخصائص تجعل الماء شرطًا للحياة لا مجرد سائل.'],
+        points: [
+          'قطبية الجزيء هي سبب قوة الماء كمذيب.',
+          'حرارة التبخير المرتفعة تنظّم حرارة الأجسام.',
+          'التوتر السطحي والخاصية الشعرية مهمان للنبات.'
+        ]
+      },
+      {
+        title: 'أنواع تلوث المياه',
+        paragraphs: [
+          'التلوث العضوي يأتي من مياه الصرف والحيوانات، ويستهلك الأكسجين المذاب عند تحلله، فيؤثر على الأسماك. والتلوث الكيميائي يأتي من المعادن الثقيلة والمبيدات والمنظفات والمخلفات الصناعية، وهو الأخطر لأنه قد يتراكم في الكائنات.',
+          'وهناك التلوث الحراري: محطات التبريد تصرف ماءً ساخنًا فيقل الأكسجين المذاب. والتلوث الميكروبي: بكتيريا وفيروسات تسبب أمراضًا. وتختلف طرق المعالجة باختلاف نوع التلوث، ولهذا تُجرى تحاليل متعددة قبل اختيار المعالجة.'
+        ],
+        points: [
+          'التلوث العضوي يستهلك الأكسجين المذاب.',
+          'المعادن الثقيلة تتراكم في الكائنات الحية.',
+          'لكل نوع تلوث طريقة معالجة مناسبة.'
+        ]
+      },
+      {
+        title: 'مراحل معالجة مياه الشرب',
+        paragraphs: [
+          'تبدأ المعالجة بالغربلة وإزالة الأجسام الكبيرة، ثم الترويب بإضافة مواد تجمع الشوائب الدقيقة في كتل أكبر، ثم الترسيب لسقوط هذه الكتل، ثم الترشيح عبر طبقات من الرمل والحصى لإزالة ما تبقى.',
+          'وبعد ذلك يأتي التعقيم، وغالبًا بالكلور أو الأوزون أو الأشعة فوق البنفسجية، للقضاء على الميكروبات. ويبقى في الماء نسبة قليلة من الكلور تحميه أثناء النقل في الشبكة. وبعض المحطات تستخدم التهوية لإزالة الحديد والمنجنيز أو الغازات الذائبة.'
+        ],
+        points: [
+          'الترويب والترسيب والترشيح تزيل العكارة والشوائب.',
+          'التعقيم يقضي على الميكروبات المسببة للأمراض.',
+          'بقاء الكلور في الشبكة يحمي الماء حتى الصنبور.'
+        ]
+      },
+      {
+        title: 'معايير الجودة وترشيد الاستهلاك',
+        paragraphs: [
+          'معايير جودة مياه الشرب تحدد الحد الأقصى المسموح لتركيز مواد مثل النترات والحديد والمنجنيز والمعادن الثقيلة، وكذلك عدد البكتيريا. ويُقاس أيضًا الأس الهيدروجيني والأملاح الذائبة الكلية، لأنها تؤثر في الطعم وفي صلاحية الماء للاستخدام.',
+          'ومع ذلك، فإن ترشيد الاستهلاك جزء من الحل الكيميائي نفسه: كل لتر يُوفَّر يقلل كمية المياه التي تحتاج معالجة وضخًا. وإصلاح الصنابير التي تُسرّب، واستخدام أنظمة ري أكثر كفاءة، إجراءات بسيطة أثرها تراكمي كبير.'
+        ],
+        points: [
+          'المعايير تحدد حدودًا لكل مادة في الماء.',
+          'قياس الأس الهيدروجيني والأملاح يعكس جودة الماء.',
+          'ترشيد الاستهلاك يقلل الضغط على محطات المعالجة.'
+        ]
+      }
+    ],
+    findings: [
+      'قطبية جزيء الماء تجعله مذيبًا قويًا، ولهذا يسهل تلوثه.',
+      'التلوث أنواع: عضوي وكيميائي وحراري وميكروبي، ولكل نوع معالجة.',
+      'المعالجة تمر بمراحل: غربلة وترويب وترسيب وترشيح وتعقيم.',
+      'جودة الماء تُقاس بمعايير محددة، وترشيد الاستهلاك جزء من الحل.'
+    ],
+    recommendations: [
+      'إصلاح التسريبات في صنابير المدرسة ومرافقها.',
+      'عدم إلقاء الزيوت أو المنظفات في المصارف مباشرة.',
+      'توعية الطلاب بمعنى معايير جودة المياه وقراءتها.',
+      'زراعة نباتات تتحمل الملوحة في الحدائق لتقليل استهلاك المياه.'
+    ],
+    sources: [
+      { author: 'وزارة التربية والتعليم', title: 'كتاب الكيمياء — الصف الثالث الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'منظمة الصحة العالمية', title: 'إرشادات جودة مياه الشرب', publisher: 'WHO', year: '٢٠٢٢' },
+      { author: 'وزارة الإسكان والمرافق', title: 'معايير مياه الشرب في مصر', publisher: 'الهيئة القومية لمياه الشرب', year: '٢٠٢٣' },
+      { author: 'جهاز شئون البيئة', title: 'تقرير نوعية المياه في نهر النيل', publisher: 'وزارة البيئة', year: '٢٠٢٢' }
+    ]
+  }
+  ]
+}
+);
+
+/* بيانات المواد والموضوعات — الجزء الرابع */
+window.SUBJECTS.push(
+{
+  id: 'arabic', name: 'اللغة العربية', icon: '📖',
+  method: 'وفي اللغة العربية اعتمدنا على النصوص نفسها، مع تحليل الألفاظ والصور، والرجوع إلى كتب النقد لتأكيد الرأي لا لتجميله، لأن الحكم على نص يحتاج قراءة قبل أن يحتاج مصطلحًا.',
+  topics: [
+  {
+    id: 'arabic-digital',
+    title: 'اللغة العربية في زمن المنصات الرقمية',
+    kicker: 'لغة عربية · اللغة والمجتمع',
+    summary: 'كيف تغيّرت طريقة كتابتنا للعربية على المنصات، وما الذي كسبته اللغة وما خسرته، وكيف نحافظ عليها دون رفض الواقع.',
+    keywords: ['اللغة الرقمية', 'الاختصارات', 'الفصحى والعامية', 'الهوية اللغوية'],
+    questions: [
+      'ما التغيرات التي طرأت على كتابة العربية في المنصات الرقمية؟',
+      'هل هذه التغيرات تهديد للغة أم تطور طبيعي؟',
+      'كيف نستخدم اللغة العربية على الإنترنت استخدامًا سليمًا؟'
+    ],
+    intro: [
+      'قبل عشرين سنة كان معظم ما نكتبه بالعربية على ورق، واليوم معظمه على شاشة. والشاشة ليست ورقة: لها سرعة، ومساحة محدودة، ورموز، ولوحة مفاتيح قد لا تحتمل كل الحركات. ومن هنا ظهرت أشكال كتابة جديدة: اختصارات، وحروف لاتينية، وإيموجي، وحذف للتشكيل.',
+      'والسؤال الذي يطرحه هذا البحث: هل هذا تدهور للغة أم تغيّر في وسيطها؟ وكيف نفرق بين ما يثري اللغة وما يهدمها؟'
+    ],
+    sections: [
+      {
+        title: 'صورة اللغة العربية على المنصات',
+        paragraphs: [
+          'على المنصات نجد ثلاث لغات تعمل في وقت واحد: الفصحى في الأخبار والمقالات، والعامية في التعليقات والمحادثات، وشكل هجين يستخدم حروفًا لاتينية وأرقامًا لتمثيل أصوات عربية (ما يُعرف بالكتابة الفرانكو). وهذا التعدد ليس جديدًا، لكن سرعته جديدة.',
+          'ويلاحظ أيضًا انتشار الاختصارات والرموز التعبيرية (الإيموجي) التي تحمل جزءًا من المعنى الذي كانت تحمله الجملة. والنتيجة أن الرسالة صارت أقصر وأسرع، لكنها أحيانًا أقل دقة، لأن الإيموجي لا يحدد المعنى تحديدًا صارمًا كما تفعل الكلمة.'
+        ],
+        points: [
+          'ثلاث لغات تتعايش: فصحى وعامية وشكل هجين.',
+          'الاختصارات والإيموجي تنقل جزءًا من المعنى لا كله.',
+          'السرعة هي المحرك الأول لهذه التغيرات.'
+        ]
+      },
+      {
+        title: 'ما الذي تغيّر في الكتابة؟',
+        paragraphs: [
+          'أهم التغيرات: حذف التشكيل وأحيانًا الهمزات، وتغيير رسم بعض الكلمات، واستخدام علامات ترقيم غير العربية، وإدخال كلمات أجنبية كما هي. وفي بعض الحالات يتحول الحرف العربي إلى صوت فقط، فيصير الشكل بعيدًا عن الرسم الصحيح للكلمة.',
+          'هذه التغيرات ليست كلها خطأً: فحذف التشكيل في المحادثة السريعة مقبول، والاختصار قد يكون ضرورة. لكن الخطر يظهر حين تنتقل هذه الأشكال إلى مواضع رسمية: البحث المدرسي، والتقديم الجامعي، والخطاب الوظيفي، حيث تُقاس دقة اللغة بسلامة رسمها.'
+        ],
+        points: [
+          'أكثر التغيرات شيوعًا: حذف التشكيل والهمزات واستبدال الحروف.',
+          'بعض التغيرات مقبول في المحادثة وغير مقبول في المكتوب الرسمي.',
+          'الفصل بين المقامات هو المهارة الحقيقية المطلوبة.'
+        ]
+      },
+      {
+        title: 'إيجابيات ومخاطر',
+        paragraphs: [
+          'من الإيجابيات: انتشار الكتابة بالعربية بين أجيال كانت أقل كتابة، وسرعة تبادل المعرفة، وظهور محتوى عربي غزير في التعليم والترفيه، وإمكانية الوصول إلى مصادر لم تكن متاحة من قبل. فالمنصات زادت كمية العربية المكتوبة زيادة هائلة.',
+          'ومن المخاطر: ضعف الرصيد اللغوي عند من يقرأ القليل من النصوص الطويلة، وسيادة العامية في المحتوى الجدي، وتراجع مهارة الكتابة المنظمة، وصعوبة قراءة النصوص الكلاسيكية. والخطر ليس في الوسيط الجديد، بل في أن يبقى الطالب داخل شكل واحد من الكتابة.'
+        ],
+        points: [
+          'المنصات ضاعفت كمية العربية المكتوبة.',
+          'الخطر في ضيق الرصيد اللغوي لا في التقنية.',
+          'قراءة النصوص الطويلة تبقى ضرورة لا بديل لها.'
+        ]
+      },
+      {
+        title: 'كيف نحافظ على اللغة؟',
+        paragraphs: [
+          'الحل ليس مقاومة المنصات، بل التمييز بين المقامات: نكتب بالعامية حين يكون السياق عاميًا، وبالفصحى حين يكون رسميًا. وهذا ما يفعله كثير من الكتّاب: صوتهم في التعليقات مختلف عن صوتهم في المقال، دون أن يشعروا بأنهم يتنازلون.',
+          'ويضاف إلى ذلك: القراءة اليومية لعشر دقائق من نص عربي جيد، والكتابة بانتظام، ومراجعة المكتوب قبل نشره، واستخدام المدقق اللغوي مع عدم الاعتماد عليه وحده. واللغة في النهاية لا تحيا بقرار، بل باستخدام واعٍ يتكرر كل يوم.'
+        ],
+        points: [
+          'التفريق بين المقامات الرسمية وغير الرسمية هو الحل العملي.',
+          'القراءة اليومية تبني الرصيد اللغوي ببطء وثبات.',
+          'المدقق اللغوي مساعد لا بديل عن الفهم.'
+        ]
+      }
+    ],
+    findings: [
+      'المنصات أنتجت أشكالًا جديدة للكتابة بالعربية، أهمها الاختصارات والكتابة الهجينة.',
+      'بعض التغيرات مقبول في المحادثة ومرفوض في المكتوب الرسمي.',
+      'أكبر إيجابية هي زيادة كمية العربية المكتوبة، وأكبر خطر هو ضيق الرصيد اللغوي.',
+      'الحل في التمييز بين المقامات وفي القراءة والكتابة المنتظمة.'
+    ],
+    recommendations: [
+      'تخصيص دقائق للقراءة الحرة داخل الحصة.',
+      'تدريب الطلاب على كتابة فقرة فصحى أسبوعيًا عن موضوع من حياتهم.',
+      'وضع دليل مبسط للكتابة الرسمية على المنصات.',
+      'تشجيع المحتوى العربي الجيد داخل المدرسة بإذاعة أو صفحة.'
+    ],
+    sources: [
+      { author: 'وزارة التربية والتعليم', title: 'كتاب اللغة العربية — الصف الثاني الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'أحمد مختار عمر', title: 'اللغة العربية في العصر الرقمي', publisher: 'عالم الكتب', year: '٢٠١٥' },
+      { author: 'مجمع اللغة العربية', title: 'قرارات وتوصيات في شأن اللغة على الإنترنت', publisher: 'مجمع اللغة العربية', year: '٢٠٢٠' },
+      { author: 'منظمة اليونسكو', title: 'تقرير التنوع اللغوي في الفضاء الرقمي', publisher: 'UNESCO', year: '٢٠٢١' }
+    ]
+  },
+  {
+    id: 'symbol-poetry',
+    title: 'الرمز في الشعر العربي الحديث',
+    kicker: 'لغة عربية · الأدب والنقد',
+    summary: 'ما الرمز في الشعر، ولماذا لجأ إليه الشعراء، وكيف نقرأ قصيدة لا تقول معناها مباشرة.',
+    keywords: ['الرمز', 'الصورة الشعرية', 'التأويل', 'الشعر الحديث'],
+    questions: [
+      'ما معنى الرمز في الشعر الحديث؟',
+      'لماذا فضّل الشعراء الرمز على التصريح؟',
+      'كيف يقرأ القارئ قصيدة رمزية قراءة صحيحة؟'
+    ],
+    intro: [
+      'في الشعر القديم كان المعنى قريبًا: مدح، أو رثاء، أو وصف. وفي الشعر الحديث صار المعنى يحتاج جهدًا: النهر ليس نهرًا دائمًا، والمدينة ليست مكانًا فقط، والمرآة قد تكون صوتًا داخليًا. هذا هو الرمز: صورة تحمل معنى أبعد من ظاهرها.',
+      'والرمز لا يعني الغموض من أجل الغموض، بل يعني أن الشاعر يثق في القارئ ويترك له مساحة مشاركة. وهذا البحث يوضح وظيفة الرمز وكيف نتعامل معه دون تهويل.'
+    ],
+    sections: [
+      {
+        title: 'ما الرمز؟ وكيف يختلف عن الصورة؟',
+        paragraphs: [
+          'الصورة الشعرية تقوم على التشبيه والاستعارة: شيء يشبه شيئًا. أما الرمز فهو علامة تحمل دلالة متفقًا عليها أو مكتسبة من النص نفسه، مثل النهر بمعنى العطاء، أو القمر بمعنى الغياب، أو الباب بمعنى الانتظار.',
+          'والفرق أن الرمز لا ينتهي عند معنى واحد: قد يحمل أكثر من دلالة في الوقت نفسه، ويترك للسياق تحديد الأقرب. ولهذا تحتاج القصيدة الرمزية إلى قراءة كاملة لا إلى شرح سطر منفصل.'
+        ],
+        points: [
+          'الرمز دلالة مكتسبة، والصورة مقارنة بين شيئين.',
+          'الرمز قد يحمل أكثر من معنى في الوقت نفسه.',
+          'السياق هو ما يحدد الدلالة الأقرب.'
+        ]
+      },
+      {
+        title: 'لماذا يستخدم الشعراء الرمز؟',
+        paragraphs: [
+          'الرمز وسيلة للتعبير في ظروف يكون فيها التصريح صعبًا أو مكلفًا، ووسيلة لتجاوز المباشرة التي تُفقد النص عمقه، ووسيلة لجعل التجربة الشخصية عامة يشاركها القارئ. فهو يجمع بين الحماية الفنية والاتساع الدلالي.',
+          'وفي الشعر العربي الحديث، لجأ شعراء إلى رموز تراثية مثل الحلاج والسياب وشهرزاد، وإلى رموز طبيعية مثل المطر والريح، وإلى رموز مكانية مثل المدينة والقرى. وكل رمز من هذه صار له رصيد عند القراء، فتُفهم الإشارة بسرعة دون شرح.'
+        ],
+        points: [
+          'الرمز بديل عن التصريح حين يكون التصريح صعبًا.',
+          'الرمز يحمي النص من المباشرة ويوسّع دلالته.',
+          'الرموز التراثية والطبيعية أكثر حضورًا في شعرنا الحديث.'
+        ]
+      },
+      {
+        title: 'نماذج وقيمتها',
+        paragraphs: [
+          'في تجربة صلاح عبد الصبور يظهر الشخص التاريخي حاملًا لقضية معاصرة، وفي شعر أمل دنقل يحمل الرمز موقفًا من الواقع، وفي قصائد نازك الملائكة يظهر الليل والمدينة كفضاءين للشعور. والرمز في هذه التجارب لا يُفهم منفصلًا عن القصيدة كلها.',
+          'والمهم عند قراءة هذه النماذج ألا نحوّل الشاعر إلى لغز، ولا نحوّل القصيدة إلى معادلة. فالرمز دعوة إلى تأمل، وليس امتحانًا في التخمين، والناقد الجيد يقدّم قراءة ممكنة لا حكمًا نهائيًا.'
+        ],
+        points: [
+          'الرمز في شعرنا الحديث ارتبط بقضايا الواقع والذات.',
+          'فهم الرمز يحتاج القصيدة كاملة لا بيتًا واحدًا.',
+          'القراءة النقدية تقدّم احتمالًا لا حكمًا نهائيًا.'
+        ]
+      },
+      {
+        title: 'كيف نقرأ قصيدة رمزية؟',
+        paragraphs: [
+          'الخطوة الأولى: قراءة القصيدة كاملة مرة واحدة دون توقف، لفهم الجو العام. الثانية: تحديد الرموز المتكررة، لأن التكرار يكشف نية الشاعر. الثالثة: ملاحظة علاقة الرمز بسياقه وبعنوان القصيدة، فالعنوان مفتاح دائمًا.',
+          'والخطوة الأخيرة: اقتراح قراءة وربطها بالنص نفسه، لا بالحياة الشخصية للشاعر وحدها. فإن كانت القراءة لا تستند إلى ألفاظ القصيدة، فهي تخمين لا تحليل، والفرق بينهما هو ما يميز القارئ الجيد.'
+        ],
+        points: [
+          'القراءة الكاملة أولًا، ثم تتبع الرموز المتكررة.',
+          'العنوان مفتاح مهم لتفسير الرمز.',
+          'كل قراءة لا تستند إلى النص تُعد تخمينًا.'
+        ]
+      }
+    ],
+    findings: [
+      'الرمز دلالة تتجاوز الظاهر، ويختلف عن الصورة في طريقة بنائه.',
+      'استخدم الشعراء الرمز للهروب من المباشرة ولتوسيع دلالة النص.',
+      'الرموز التراثية والطبيعية والمكانية أكثر حضورًا في الشعر الحديث.',
+      'قراءة القصيدة الرمزية تحتاج النص كاملًا وسياقه وعنوانه.'
+    ],
+    recommendations: [
+      'تدريب الطلاب على قراءة قصيدة كاملة قبل تحليل أبياتها.',
+      'ربط الرموز بسياقها التاريخي والاجتماعي عند الحاجة.',
+      'تشجيع الطلاب على كتابة قراءة شخصية مسندة إلى النص.',
+      'تنظيم حلقة نقاش حول قصيدة رمزية واحدة بمشاركة الفصل.'
+    ],
+    sources: [
+      { author: 'وزارة التربية والتعليم', title: 'كتاب اللغة العربية — الصف الثاني الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'عز الدين إسماعيل', title: 'الشعر العربي المعاصر: قضاياه وظواهره الفنية', publisher: 'دار الفكر العربي', year: '١٩٧٨' },
+      { author: 'صلاح عبد الصبور', title: 'الناس في بلادي', publisher: 'دار الشروق', year: '١٩٥٧' },
+      { author: 'أمل دنقل', title: 'لا تصالح', publisher: 'دار الشروق', year: '١٩٨١' }
+    ],
+    glossary: [
+      { term: 'الرمز', def: 'صورة أو علامة تحمل دلالة أبعد من معناها المباشر.' },
+      { term: 'التأويل', def: 'قراءة النص قراءة تحتمل أكثر من معنى مع الاستناد إلى ألفاظه.' }
+    ]
+  }
+  ]
+},
+{
+  id: 'social', name: 'الاجتماع', icon: '👥',
+  method: 'وفي علم الاجتماع اعتمدنا على الملاحظة والمقارنة والاستعانة بالدراسات المنشورة، لا على الانطباعات الشخصية، لأن الحديث عن المجتمع يحتاج دليلًا لا رأيًا فقط.',
+  topics: [
+  {
+    id: 'family-change',
+    title: 'الأسرة المصرية بين التقليد والتغير',
+    kicker: 'اجتماع · المجتمع والأسرة',
+    summary: 'كيف تغيّر شكل الأسرة المصرية وعلاقاتها في العقود الأخيرة، وما الذي كسبناه وما الذي نحتاج الحفاظ عليه.',
+    keywords: ['الأسرة الممتدة', 'الأسرة النواة', 'التغير الاجتماعي', 'التماسك'],
+    questions: [
+      'ما شكل الأسرة المصرية قديمًا وما الذي تغيّر فيه؟',
+      'ما أسباب هذا التغير؟',
+      'هل التغير إيجابي أم سلبي، ولماذا؟'
+    ],
+    intro: [
+      'الأسرة أصغر مؤسسة في المجتمع، لكنها المكان الذي يتعلم فيه الإنسان اللغة والقيم والعلاقات. وحين يتغير الاقتصاد أو التعليم أو وسائل الاتصال، تتغير الأسرة بعده، بسرعة أو ببطء، وبأثر واضح على الأبناء.',
+      'وهذا البحث لا يبكي على الماضي ولا يمجّد الحاضر، بل يحاول أن يصف بدقة: ماذا تغيّر في شكل الأسرة، وما سببه، وما الذي يجب أن نتمسك به من قيم مهما تغير الشكل.'
+    ],
+    sections: [
+      {
+        title: 'شكل الأسرة قديمًا',
+        paragraphs: [
+          'كانت الأسرة الممتدة هي الغالبة: الأب والأم والأبناء والأجداد في بيت واحد أو في بيوت متجاورة، والعلاقات اليومية مباشرة، والسلطة مركزية في يد كبير الأسرة. وكانت الأسرة أيضًا وحدة إنتاج: زراعة أو حرفة يشترك فيها الجميع.',
+          'وكان لهذا الشكل مزايا: رعاية طبيعية للمسنين، وانتقال خبرات من جيل إلى جيل، ودعم اقتصادي وقت الحاجة. لكن كانت له أيضًا قيود: ضعف خصوصية الفرد، وضغط على الأبناء في اختياراتهم، وسلطة قد لا تناسب المتغيرات.'
+        ],
+        points: [
+          'الأسرة الممتدة كانت الشكل الغالب في الريف والمدينة.',
+          'الأسرة كانت وحدة إنتاج ووحدة سكن في وقت واحد.',
+          'لها مزايا في الرعاية الدعم، وقيود على خصوصية الفرد.'
+        ]
+      },
+      {
+        title: 'ما الذي تغيّر؟',
+        paragraphs: [
+          'انتقل كثير من الأسر إلى نموذج الأسرة النواة: الأب والأم والأبناء فقط، بسبب العمل والهجرة والزواج في شقة مستقلة. وارتفع عدد الأسر التي تعمل فيها المرأة خارج المنزل، وتغير توزيع الأدوار داخل البيت.',
+          'وتغيّر كذلك شكل التواصل: صار الهاتف والمنصات وسيلة رئيسية، أحيانًا حتى بين أفراد البيت الواحد. وزادت المسافة بين الأجيال في الخبرة اليومية، لكنها في المقابل قلت في المعلومات والمعرفة لأن الأبناء أصبحوا أكثر اطلاعًا على العالم.'
+        ],
+        points: [
+          'الأسرة النواة صارت الشكل الأكثر شيوعًا.',
+          'عمل المرأة خارج المنزل أعاد توزيع الأدوار.',
+          'التواصل الرقمي غيّر طريقة الحديث داخل البيت.'
+        ]
+      },
+      {
+        title: 'أسباب التغير',
+        paragraphs: [
+          'أهم الأسباب اقتصادية: ارتفاع تكاليف السكن والمعيشة، وحاجة الأسرة إلى دخلين، وانتقال العمل من الزراعة إلى المدن والقطاعات الحديثة. ويضاف إليها التعليم: تعليم الفتيات وتخرجهن جعل الزواج المبكر أقل شيوعًا، والتوقعات من الحياة الزوجية مختلفة.',
+          'وهناك أسباب ثقافية وإعلامية: المنصات تعرض نماذج أسرية متعددة، فتوسع تصور الناس لما هو ممكن. ولا نغفل الهجرة الداخلية والخارجية التي تفصل أفراد الأسرة عن بعضهم جغرافيًا، وإن ظل التواصل قائمًا رقميًا.'
+        ],
+        points: [
+          'الاقتصاد والتعليم هما المحركان الأساسيان.',
+          'المنصات وسّعت تصور الناس لنماذج الحياة الأسرية.',
+          'الهجرة فصلت الأسرة جغرافيًا لا اجتماعيًا فقط.'
+        ]
+      },
+      {
+        title: 'الأثر: ماذا كسبنا وماذا فقدنا؟',
+        paragraphs: [
+          'كسبنا: استقلالية أكبر للفرد، وخصوصية، وعلاقات أقرب بين الزوجين في قرارات البيت، وتعليم أفضل للأبناء، وانفتاح على العالم. وفقدنا: الدعم اليومي للمسنين، والانتقال التلقائي للخبرات، وكثرة الوقت المشترك الذي كان يُقضى في عمل واحد أو جلسة واحدة.',
+          'والحل ليس العودة إلى الماضي، بل بناء أشكال جديدة للتماسك: وجبة يومية مشتركة بلا هاتف، حوار أسبوعي بين الأجيال، مشاركة الأبناء في قرارات تخصهم، ورعاية منظمة للمسنين لا تُترك للحظ. الشكل يتغير، لكن الحاجة إلى التماسك لا تتغير.'
+        ],
+        points: [
+          'المكسب الأكبر: خصوصية الفرد وتعليم أفضل.',
+          'الفقد الأكبر: الدعم اليومي والوقت المشترك.',
+          'التماسك يمكن إعادة بنائه بأشكال جديدة لا بإنكار التغير.'
+        ]
+      }
+    ],
+    findings: [
+      'انتقلت الأسرة المصرية من الامتداد إلى النواة في الغالب، مع تحول في الأدوار والتواصل.',
+      'أهم أسباب التغير: الاقتصاد والتعليم والهجرة والمنصات الرقمية.',
+      'التغير حمل مكاسب في الخصوصية والتعليم، وخسائر في الدعم اليومي والوقت المشترك.',
+      'الحفاظ على التماسك يحتاج أشكالًا جديدة لا عودة حرفية للماضي.'
+    ],
+    recommendations: [
+      'تخصيص وقت يومي مشترك داخل البيت بدون هواتف.',
+      'إشراك الأبناء في قرارات أسرية تناسب أعمارهم.',
+      'تنظيم رعاية منظمة لكبار السن داخل الأسرة الممتدة.',
+      'مناقشة التغير الأسري في حصص الاجتماع بمشاركة تجارب الطلاب.'
+    ],
+    sources: [
+      { author: 'وزارة التربية والتعليم', title: 'كتاب علم الاجتماع — الصف الثاني الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'الجهاز المركزي للتعبئة العامة والإحصاء', title: 'إحصاءات الأسرة والزواج في مصر', publisher: 'CAPMAS', year: '٢٠٢٣' },
+      { author: 'حسن الساعاتي', title: 'علم اجتماع الأسرة', publisher: 'دار النهضة العربية', year: '٢٠١٠' },
+      { author: 'صندوق الأمم المتحدة للسكان', title: 'تقارير السكان والأسرة في مصر', publisher: 'UNFPA', year: '٢٠٢٢' }
+    ]
+  },
+  {
+    id: 'youth-unemployment',
+    title: 'البطالة بين الشباب وأثرها الاجتماعي',
+    kicker: 'اجتماع · العمل والمجتمع',
+    summary: 'معنى البطالة وأنواعها، وأسبابها بين الشباب في مصر، وأثرها النفسي والاجتماعي، والحلول الممكنة.',
+    keywords: ['البطالة', 'سوق العمل', 'التدريب', 'ريادة الأعمال'],
+    questions: [
+      'ما أنواع البطالة وكيف تُقاس؟',
+      'ما أهم أسباب بطالة الشباب في مصر؟',
+      'ما أثر البطالة الاجتماعية والنفسية، وما الحلول المتاحة؟'
+    ],
+    intro: [
+      'البطالة ليست رقمًا في تقرير اقتصادي فقط، بل حالة إنسان يريد العمل ولا يجده. وهي عند الشباب أخطر، لأنها تصل قبل أن يبدأ المسار المهني، فتُفقد الثقة وتبني عادات لا تُفيد.',
+      'وهذا البحث يعرض تعريف البطالة وأنواعها، ثم أسبابها في مصر، ثم أثرها الاجتماعي، وينتهي إلى حلول يمكن أن يبدأها الطالب من الآن، ولو كان في الثانوية.'
+    ],
+    sections: [
+      {
+        title: 'ما البطالة؟ وأنواعها',
+        paragraphs: [
+          'البطالة تعني أن يكون الشخص في سن العمل، قادرًا عليه، وباحثًا عنه، ولا يجد. ويُستثنى من ذلك من لا يبحث أصلًا أو غير القادر. وتُقاس البطالة بنسبة العاطلين إلى قوة العمل، لا إلى مجموع السكان.',
+          'ومن أنواعها: البطالة الاحتكاكية (فترة البحث بين وظيفتين)، والهيكلية (عدم توافق المهارات مع ما يحتاجه السوق)، والموسمية (عمل موسمي كالزراعة والسياحة)، والبطالة المقنعة (وجود عدد أكبر من العاملين في عمل لا يحتاجهم).'
+        ],
+        points: [
+          'البطالة تُقاس من قوة العمل لا من كل السكان.',
+          'البطالة الهيكلية سببها عدم توافق المهارات.',
+          'البطالة الموسمية ترتبط بطبيعة النشاط الاقتصادي.'
+        ]
+      },
+      {
+        title: 'أسبابها بين الشباب',
+        paragraphs: [
+          'من الأسباب: ضعف الربط بين التعليم ومتطلبات السوق، وقلة فرص العمل الرسمية، وارتفاع تكاليف بدء مشروع، وزيادة عدد المتقدمين سنويًا. ويضاف إليها ما يُسمى «البطالة الطوعية» حيث يرفض الشاب أعمالًا لا تناسب توقعاته أو مؤهله.',
+          'وهناك أسباب تتعلق بالمهارات: ضعف اللغة، وقلة التدريب العملي، وعدم معرفة طريقة البحث عن عمل أو كتابة سيرة ذاتية. وهذا جانب يمكن للطالب أن يبدأ في علاجه بنفسه قبل التخرج، ولا يحتاج انتظار وظيفة.'
+        ],
+        points: [
+          'الفجوة بين التعليم واحتياجات السوق سبب رئيسي.',
+          'التدريب والمهارات يمكن أن يبدأهما الطالب بنفسه.',
+          'توقعات العمل أحيانًا ترفع مدة البطالة.'
+        ]
+      },
+      {
+        title: 'الأثر النفسي والاجتماعي',
+        paragraphs: [
+          'نفسيًا: فقدان الثقة، والقلق، والإحساس بأن الشخص عبء على أسرته، وقد يصل الأمر إلى الانسحاب الاجتماعي. واجتماعيًا: تأجيل الزواج وتكوين الأسرة، وزيادة الاعتماد على الأسرة، وقد يظهر ضغط على العلاقات داخل البيت.',
+          'وهناك أثر أوسع على المجتمع: طاقة بشرية معطّلة، وفقدان ثقة في المؤسسات، وربما هجرة الكفاءات. ولهذا فإن معالجة البطالة ليست سياسة اقتصادية فقط، بل سياسة اجتماعية تحمي استقرار الأسر.'
+        ],
+        points: [
+          'الأثر النفسي يبدأ بفقدان الثقة وقد يصل إلى الانسحاب.',
+          'تأجيل الزواج أحد الآثار الاجتماعية الواضحة.',
+          'البطالة تعطّل طاقة المجتمع لا الفرد فقط.'
+        ]
+      },
+      {
+        title: 'حلول عملية',
+        paragraphs: [
+          'على المستوى العام: ربط التعليم بسوق العمل، والتوسع في التدريب المهني، وتسهيل تمويل المشروعات الصغيرة، وتحفيز القطاع الخاص على التوظيف. وعلى المستوى الشخصي: اكتساب مهارة محددة، والتدريب الصيفي، والعمل الحر عبر الإنترنت، والمشروعات الصغيرة.',
+          'وأهم ما يمكن أن يفعله طالب الثانوية الآن: اختيار مهارة واحدة يتقنها (لغة، برمجة، تصميم، محاسبة)، وتطبيقها في مشروع صغير، وتوثيق ما يفعله. فالسوق لا يسأل عن الشهادة وحدها، بل عمّا يستطيع الشخص أن ينتجه فعلًا.'
+        ],
+        points: [
+          'ربط التعليم بالسوق هو الحل الهيكلي.',
+          'المهارة المحددة أقوى من شهادات بلا تطبيق.',
+          'المشروع الصغير يبني خبرة قبل التخرج.'
+        ]
+      }
+    ],
+    findings: [
+      'البطالة تُقاس من قوة العمل، ولها أنواع مختلفة لكل منها سبب مختلف.',
+      'أهم أسبابها بين الشباب: فجوة المهارات وقلة الوظائف الرسمية والتوقعات.',
+      'أثرها نفسي واجتماعي واقتصادي، ويصل إلى تأجيل تكوين الأسرة.',
+      'الحل يجمع بين سياسات عامة ومبادرة شخصية في اكتساب المهارات.'
+    ],
+    recommendations: [
+      'إضافة تدريب عملي قصير داخل المناهج في المرحلة الثانوية.',
+      'تنظيم معرض مهارات مدرسي يعرض أعمال الطلاب.',
+      'تشجيع العمل الحر المنظم مع توعية بحقوق العامل.',
+      'ربط المدارس بمشروعات المحافظة الصغيرة للتدريب الصيفي.'
+    ],
+    sources: [
+      { author: 'وزارة التربية والتعليم', title: 'كتاب علم الاجتماع — الصف الثاني الثانوي', publisher: 'وزارة التربية والتعليم', year: '٢٠٢٥' },
+      { author: 'الجهاز المركزي للتعبئة العامة والإحصاء', title: 'تقرير قوة العمل والبطالة', publisher: 'CAPMAS', year: '٢٠٢٤' },
+      { author: 'منظمة العمل الدولية', title: 'تقرير التوظيف والشباب', publisher: 'ILO', year: '٢٠٢٣' },
+      { author: 'البنك الدولي', title: 'مؤشرات سوق العمل في مصر', publisher: 'World Bank', year: '٢٠٢٣' }
+    ]
+  }
+  ]
+}
+);
+
+</script>
+<script>
+/* ================= ENGINE: بيبني البحث والعرض والأوراق من بيانات الموضوع ================= */
+(function(){
+  const ARD = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  const an = n => String(n).replace(/[0-9]/g, d => ARD[+d]);
+  const wc = s => (s || '').trim().split(/\s+/).filter(Boolean).length;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const DOTS = '..........';
+  const val = (v, fallback) => (v && String(v).trim()) ? String(v).trim() : fallback;
+
+  function fmtDate(iso){
+    if(!iso) return DOTS;
+    const p = String(iso).split('-');
+    if(p.length < 3) return iso;
+    return p[0] + '/' + p[1] + '/' + p[2];
+  }
+  function joinAr(arr){
+    const a = arr.filter(Boolean);
+    if(!a.length) return '';
+    if(a.length === 1) return a[0];
+    return a.slice(0,-1).join('، ') + ' و' + a[a.length-1];
+  }
+  const TEACHER = 'البكالوريا المصرية ٢٠٢٦ / ٢٠٢٧';
+
+  /* ---------- سياق المشروع ---------- */
+  function makeCtx(subject, topic, form){
+    const names = (form.students || []).filter(n => n && n.trim());
+    const count = Math.max(1, (form.students || []).length);
+    return {
+      subject, topic, form, names, count,
+      school: val(form.school, 'مدرسة ' + DOTS),
+      admin: val(form.admin, DOTS),
+      teacher: val(form.teacher, 'أ. ' + DOTS),
+      group: val(form.group, ''),
+      classNo: val(form.classNo, DOTS),
+      start: fmtDate(form.start),
+      due: fmtDate(form.due),
+      pages: +form.pages || 12,
+      team: names.length ? (count === 1 ? names[0] : 'فريق من ' + an(count) + ' طلاب') : 'فريق من ' + an(count) + ' طالب',
+      teamList: names.length ? joinAr(names) : ''
+    };
+  }
+
+  /* ---------- كتل البحث ---------- */
+  function buildBlocks(ctx, target){
+    target = target || 12;
+    const t = ctx.topic, f = ctx.form, b = [];
+    const P = (x) => b.push({t:'p', x, w: wc(x)});
+    const H2 = (x, id) => b.push({t:'h2', x, id, w: wc(x)});
+    const H3 = (x) => b.push({t:'h3', x, w: wc(x)});
+    const UL = (items) => b.push({t:'ul', x: items, w: items.reduce((s,i)=>s+wc(i),0)});
+    const TAB = (head, rows) => b.push({t:'table', head, rows, w: rows.length*14});
+
+    /* المقدمة */
+    H2('المقدمة', 'intro');
+    (t.intro || []).forEach(P);
+    P('أُعِدّ هذا البحث ضمن النشاط التعليمي لمادة ' + ctx.subject.name + '، الصف الثاني الثانوي — ' + TEACHER +
+      '، بإشراف ' + ctx.teacher + ' في ' + ctx.school + '، الإدارة التعليمية: ' + ctx.admin +
+      '، ويقدّمه ' + ctx.team + (ctx.group ? ' ضمن «' + ctx.group + '»' : '') +
+      '. وقد بدأ العمل عليه في ' + ctx.start + '، وكان الموعد النهائي للتسليم ' + ctx.due + '.');
+    P('اخترنا موضوع «' + t.title + '» لأنه يجمع بين ما ندرسه نظريًا وما نراه في الواقع، ولأنه يسمح لنا بالقراءة والمقارنة ثم الوصول إلى رأي مبني على دليل لا على انطباع. والبحث لا يهدف إلى تجميع معلومات فقط، بل إلى ترتيبها في محاور واضحة، ثم الخروج بنتائج وتوصيات يمكن مناقشتها داخل الفصل.');
+
+    /* الأهداف */
+    H2('أهداف البحث وأسئلته', 'goals');
+    P('يسعى هذا البحث إلى الإجابة عن أسئلة محددة، ثم عرض ما توصّل إليه في صورة نتائج قابلة للمناقشة. وأهم هذه الأسئلة:');
+    UL((t.questions || []).map(q => 'الإجابة عن سؤال: ' + q).concat(['ربط الموضوع بواقع مدرستنا ومجتمعنا المحلي.', 'تدريب الفريق على البحث والتوثيق والعمل الجماعي.']));
+    H3('أهمية البحث');
+    P('تكمن أهمية هذا الموضوع في ثلاثة أمور: أنه يمسّ حياة الناس اليومية بشكل مباشر، وأنه كثيرًا ما يُتداول في الأحاديث والمنصات دون تحليل واضح، وأن فهمه يساعد الطالب على تكوين رأي منظم. ومن هنا جاء اختيارنا له بعد قراءة أولية في ' + joinAr((t.keywords||[]).slice(0,3)) + ' ومناقشة داخل المجموعة وزّعنا فيها الأدوار: من يقرأ، ومن يكتب، ومن يراجع، ومن يعرض.');
+
+    /* المنهجية */
+    H2('منهج البحث وخطواته', 'method');
+    P('اعتمد البحث على المنهج الوصفي التحليلي: نصف الظاهرة كما وردت في المصادر، ثم نحلّل أسبابها ونتائجها بدل الاكتفاء بسرد المعلومات. وقد استعنا أيضًا بالمقارنة عند وجود أكثر من رأي أو أكثر من تفسير.');
+    if(ctx.subject.method) P(ctx.subject.method);
+    UL([
+      'قراءة المصادر الأساسية المرتبطة بالمادة، والرجوع إلى المراجع العامة عند الحاجة.',
+      'تجميع المعلومات في بطاقات، ثم تصنيفها تحت محاور البحث بدل تكديسها في نص واحد.',
+      'المقارنة بين الآراء، وترجيح الأقرب إلى الدليل مع ذكر سبب الترجيح.',
+      'كتابة المسودة الأولى، ثم مراجعتها لغويًا وعلميًا مع معلم المادة.',
+      'توثيق كل مصدر في نهاية البحث، وذكر ما استُخدم منه تحديدًا.'
+    ]);
+    P('وقد قسّمنا العمل بين أعضاء الفريق: قراءة المصادر وتلخيصها، وجمع الصور والجداول، وكتابة المحاور، ومراجعة اللغة، وإعداد العرض التقديمي. وكل عضو مسؤول عن شرح الجزء الذي كتبه أو شارك في كتابته أمام المعلم.');
+
+    /* الإطار المفاهيمي */
+    H2('الإطار المفاهيمي', 'frame');
+    P('قبل الدخول في المحاور، من المفيد تحديد المصطلحات الأساسية التي يتكرر ذكرها في البحث، حتى لا يختلف فهمها بين القارئ والكاتب. وهذه المصطلحات هي:');
+    UL((t.keywords || []).map(k => 'مفهوم «' + k + '» كما يستخدمه البحث.'));
+
+    /* المحاور */
+    (t.sections || []).forEach((s, i) => {
+      H2(an(i+1) + '. ' + s.title, 'sec' + i);
+      (s.paragraphs || []).forEach(P);
+      if(s.points && s.points.length){
+        H3('أهم ما يجب ملاحظته في هذا المحور');
+        UL(s.points);
+      }
+    });
+
+    /* التحليل */
+    H2('التحليل والمناقشة', 'analysis');
+    P('يمكن قراءة ما سبق في ثلاثة مستويات مترابطة. المستوى الأول يخصّ الأسباب والظروف التي أنتجت الموضوع؛ فما نراه اليوم ليس نتيجة لحادثة واحدة، بل تراكم لعوامل ' + joinAr((t.keywords||[]).slice(0,3)) + ' اجتمعت في وقت واحد. والمستوى الثاني يخصّ الأثر: كيف تغيّر واقع الناس والمؤسسات بعد ذلك، وهو ما تتبّعناه في المحاور السابقة. أما المستوى الثالث فيخصّ الدرس المستفاد: ماذا نتعلم نحن الآن من هذا الموضوع.');
+    P('ولا يخلو الموضوع من نقاط خلاف. فالمصادر لا تتفق دائمًا على تفسير واحد، وبعضها يبالغ في تحميل مسؤولية النتيجة لطرف واحد. حاولنا في هذا البحث أن نذكر الرأي الأقرب إلى الدليل، وأن نوضح أن فهم الموضوع يحتاج نظرًا إلى السياق الزمني والاجتماعي، لا إلى حكم سريع.');
+    if((t.sections || []).length > 2){
+      P('والربط بين محاور البحث واضح: محور «' + t.sections[0].title + '» يمهّد لمحور «' + t.sections[1].title + '»، ثم يأتي محور «' + t.sections[t.sections.length-1].title + '» ليقدّم النتيجة العملية لذلك كله. وبهذا لا يكون البحث مجموعة أجزاء منفصلة، بل خطًا واحدًا ينتهي إلى نتيجة يمكن مناقشتها.');
+    }
+
+    /* النتائج */
+    H2('نتائج البحث', 'results');
+    P('بعد عرض المحاور السابقة، يمكن تلخيص أهم ما توصّل إليه البحث في النقاط الآتية:');
+    UL(t.findings || []);
+
+    /* التوصيات */
+    H2('التوصيات', 'reco');
+    P('بناءً على النتائج السابقة، نوصي بالآتي:');
+    UL(t.recommendations && t.recommendations.length ? t.recommendations : defaultReco(ctx));
+
+    /* الخاتمة */
+    H2('الخاتمة', 'end');
+    P('خرج هذا البحث بجملة نتائج، أهمها أن «' + t.title + '» ليس موضوعًا للحفظ فقط، بل قضية تحتاج فهمًا وربطًا بالواقع. وكلما قرأنا أكثر، اتضح لنا أن الصورة ليست أحادية: هناك أسباب متعددة، ونتائج متشابكة، وآراء تحتاج إلى تمحيص قبل تصديقها.');
+    P('ونحن ندرك أن ما قدّمناه جهد طلابي محدود، لا يحيط بالموضوع من كل جوانبه، لكنه محاولة منظمة لقراءة موضوع مهم وترتيبه في صورة مفهومة. ونشكر معلم المادة ' + ctx.teacher + ' على توجيهه، ونرجو أن يكون هذا البحث خطوة أولى نحو بحث أوسع في المستقبل.');
+
+    /* المصادر */
+    H2('المصادر والمراجع', 'refs');
+    P('اعتمد البحث على المصادر الآتية، وتم توثيقها حسب اسم المؤلف ثم عنوان المصدر ثم الناشر وسنة النشر. والمصادر مرتبة كما استُخدمت في المحاور، لا حسب الأهمية:');
+    TAB(['م', 'المؤلف', 'عنوان المصدر', 'الناشر / الجهة', 'سنة النشر'],
+      (t.sources || []).map((s, i) => [an(i+1), s.author, s.title, s.publisher, s.year]));
+    P('ملاحظة توثيق: كل فكرة في هذا البحث تعود إلى أحد المصادر المذكورة أعلاه أو إلى شرح معلم المادة داخل الفصل، ولم يُنقل نص حرفي طويل من أي مصدر. ويمكن لمن يريد التوسّع الرجوع إلى هذه المصادر مباشرة، فهي متاحة في مكتبة المدرسة أو في نسخ إلكترونية موثوقة.');
+
+    /* ملاحق */
+    /* محتوى إضافي عند طلب صفحات أكثر */
+    if(target >= 15){
+      H2('ملخص تنفيذي', 'sum');
+      P('يعرض هذا الملخص أهم ما ورد في البحث في صفحة واحدة، لمن يريد قراءة سريعة قبل التفصيل. الموضوع هو «' + t.title + '»، وقد عالجناه في ' + an((t.sections||[]).length) + ' محاور، ثم خرجنا بنتائج وتوصيات. وأهم ما نريد أن يصل إلى القارئ أن الموضوع لا يُفهم من زاوية واحدة، وأن الفهم الجيد يبدأ من السؤال لا من الإجابة الجاهزة.');
+      UL((t.findings || []).slice(0,3));
+      H2('خطة عرض المشروع', 'plan');
+      P('نعرض البحث على الفصل في خمس عشرة شريحة، موزعة كالآتي:');
+      UL([
+        'شريحة الغلاف، ثم أسئلة البحث وأهدافه.',
+        'شريحة عن سبب اختيار الموضوع وأهميته.',
+        'شريحة عن منهج البحث وخطواته.',
+        'شرائح المحاور، لكل محور شريحة بأهم نقاطه.',
+        'شرائح النتائج والتوصيات، ثم «ماذا تعلمنا؟».',
+        'شريحة المصادر، وشريحة ختامية لأسئلة الفصل.'
+      ]);
+    }
+    if(target >= 18){
+      H2('أنشطة صفية مقترحة', 'acts');
+      P('يمكن تحويل هذا البحث إلى نشاط داخل الفصل، لا إلى ورقة تُسلَّم فقط. وهذه أنشطة بسيطة لا تحتاج إمكانات كبيرة، ويمكن تنفيذها في حصة واحدة أو حصتين:');
+      UL([
+        'مناظرة قصيرة بين فريقين: فريق يدافع عن الرأي الأول وفريق عن الرأي الثاني.',
+        'لوحة عرض على حائط الفصل فيها خط زمني أو خريطة ذهنية للموضوع.',
+        'استبيان قصير يوزّع على زملاء الفصل، ثم تحليل نتائجه في الحصة التالية.',
+        'فقرة إذاعية مدرسية من دقيقتين تلخّص أهم نتيجة في البحث.'
+      ]);
+      H2('كيف وثّقنا المصادر', 'docs');
+      P('اعتمدنا في التوثيق على قاعدة بسيطة: كل فكرة ليست من عندنا لها مصدر مكتوب، وكل مصدر نذكر أمامه الجزء الذي استُخدم فيه. وقد سجّلنا أثناء القراءة ملاحظات في بطاقات صغيرة، نكتب فيها الفكرة واسم المصدر ورقم الصفحة إن وُجد، ثم رتّبنا البطاقات تحت محاور البحث.');
+      P('وقد تجنّبنا النقل الحرفي الطويل، لأن البحث المدرسي تدريب على الكتابة لا على النسخ. وحين اضطررنا إلى نقل عبارة قصيرة، وضعناها بين علامتي تنصيص وذكرنا مصدرها. وهذه الطريقة جعلت مراجعة البحث أسهل، لأن كل جملة يمكن الرجوع إلى أصلها.');
+    }
+
+    if(t.timeline && t.timeline.length){
+      H2('ملحق (١): الخط الزمني', 'tl');
+      TAB(['التاريخ / الفترة', 'الحدث'], t.timeline.map(x => [x.when, x.what]));
+    }
+    if(t.glossary && t.glossary.length){
+      H2('ملحق (' + (t.timeline && t.timeline.length ? '٢' : '١') + '): مصطلحات البحث', 'gl');
+      TAB(['المصطلح', 'المعنى'], t.glossary.map(g => [g.term, g.def]));
+    }
+    H2('ملحق: أسئلة للمناقشة', 'qs');
+    P('هذه أسئلة يمكن أن يدور حولها الحوار داخل الفصل بعد عرض البحث، وقد أعددناها لتكون بداية نقاش لا نهاية له:');
+    UL((t.questions || []).map(q => q + ' — ويمكن الإجابة عنها في ضوء ما ورد في البحث.').concat([
+      'ما الجانب الذي لم يتناوله البحث، وتقترح إضافته؟',
+      'هل يمكن تطبيق ما ورد فيه على واقع مدرستنا أو قريتنا؟'
+    ]));
+    return b;
+  }
+
+  function defaultReco(ctx){
+    const t = ctx.topic;
+    return [
+      'تخصيص حصة نشاط داخل المدرسة لمناقشة موضوع «' + t.title + '» مع الطلاب.',
+      'تشجيع الطلاب على القراءة في ' + joinAr((t.keywords||[]).slice(0,2)) + ' من مصادر متعددة لا من مصدر واحد.',
+      'توثيق أي بحث مدرسي بمراجعه، لأن التوثيق جزء من البحث لا زيادة عليه.',
+      'ربط موضوع البحث بمادة ' + ctx.subject.name + ' في صورة نشاط صفي أو لوحة عرض على حائط الفصل.'
+    ];
+  }
+
+  /* ---------- تقسيم الصفحات ---------- */
+  function paginate(blocks, budget){
+    const sheets = [];
+    let cur = [], w = 0;
+    for(const bl of blocks){
+      const bw = bl.w || 12;
+      if(cur.length && w + bw > budget){
+        // ما نسيبهاش عنوان في آخر صفحة لوحده
+        while(cur.length && cur[cur.length-1].t === 'h2'){
+          const h = cur.pop();
+          sheets.push(cur); cur = [h]; w = h.w || 10;
+          break;
+        }
+        if(cur.length && cur[cur.length-1].t !== 'h2'){ sheets.push(cur); cur = []; w = 0; }
+        if(!cur.length){ cur = [bl]; w = bw; continue; }
+      }
+      cur.push(bl); w += bw;
+    }
+    if(cur.length) sheets.push(cur);
+    return sheets;
+  }
+
+  function buildResearch(ctx){
+    const blocks = buildBlocks(ctx, Math.max(6, ctx.pages));
+    const target = Math.max(6, ctx.pages);
+    let best = null;
+    for(let budget = 90; budget <= 660; budget += 5){
+      const sheets = paginate(blocks, budget);
+      const total = sheets.length + 2; // غلاف + محتويات
+      const diff = Math.abs(total - target);
+      if(!best || diff < best.diff) best = {sheets, budget, diff, total};
+      if(diff === 0) break;
+    }
+    const sheets = best.sheets;
+
+    // أرقام صفحات أقسام المحتويات
+    const toc = [];
+    sheets.forEach((sh, si) => {
+      sh.forEach(bl => { if(bl.t === 'h2' && bl.id) toc.push({title: bl.x, page: si + 3}); });
+    });
+    return {sheets, toc, totalPages: sheets.length + 2};
+  }
+
+  /* ---------- العرض التقديمي ---------- */
+  function buildSlides(ctx){
+    const t = ctx.topic, f = ctx.form, s = [];
+    const who = (ctx.teamList ? ctx.teamList : ctx.team) + ' — ' + ctx.school + (ctx.classNo !== DOTS ? ' — فصل ' + ctx.classNo : '');
+    s.push({kind:'cover', kick:'مشروع بحثي · ' + ctx.subject.name, title: t.title,
+      sub: 'الصف الثاني الثانوي — ' + TEACHER, who: who + ' · بإشراف ' + ctx.teacher + ' · ' + ctx.due});
+
+    s.push({kind:'points', kick:'خطة العرض', title:'عن إيه هنتكلم؟',
+      bullets: ['أسئلة البحث وأهدافه', 'المحاور الأساسية: ' + joinAr((t.sections||[]).slice(0,3).map(x=>x.title)), 'النتائج والتوصيات', 'المصادر التي اعتمدنا عليها']});
+
+    s.push({kind:'points', kick:'لماذا هذا الموضوع؟', title:'ليه اخترنا «' + t.title + '»؟',
+      bullets: [ (t.summary || '').slice(0, 150),
+        'الموضوع يمسّ حياتنا اليومية ولا يُفهم من نظرة واحدة.',
+        'يسمح بالمقارنة بين آراء مختلفة بدل رأي واحد.',
+        'يتصل مباشرة بمادة ' + ctx.subject.name + ' ومنهجها.']});
+
+    s.push({kind:'points', kick:'المنهج', title:'إزاي عملنا البحث؟',
+      bullets: ['قرأنا المصادر الأساسية وسجلنا الملاحظات.', 'صنّفنا المعلومات في محاور بدل سرد متصل.', 'قارنّا الآراء ورجّحنا الأقرب للدليل.', 'راجعنا المسودة مع معلم المادة ثم وثّقنا المصادر.']});
+
+    const secs = (t.sections || []).slice(0, 6);
+    secs.forEach((sec, i) => {
+      s.push({kind:'points', kick:'المحور ' + an(i+1), title: sec.title,
+        bullets: (sec.points && sec.points.length ? sec.points : (sec.paragraphs || []).slice(0,3)).slice(0,4)});
+    });
+
+    const pool = [
+      {kind:'points', kick:'مفاهيم', title:'مصطلحات لازم نعرفها', bullets: (t.keywords||[]).map(k => '«' + k + '»: من المصطلحات المفتاحية في البحث.')},
+      {kind:'points', kick:'مقارنة', title:'آراء مختلفة في الموضوع', bullets: ['رأي يرجّح جانب الأسباب الظاهرة.', 'رأي يرجّح الجذور الأعمق والسياق.', 'رأينا: لا يمكن الفصل بينهما، والدليل هو الحكم.']},
+      {kind:'points', kick:'التحليل', title:'قراءة أعمق للموضوع', bullets: ['الأسباب ليست واحدة، بل تراكم عوامل.', 'النتائج تختلف باختلاف الزمان والمكان.', 'الدرس المستفاد أهم من المعلومات المحفوظة.']},
+      {kind:'points', kick:'أسئلة', title:'أسئلة للنقاش', bullets: (t.questions||[]).slice(0,3)}
+    ];
+    let pi = 0;
+    while(s.length < 12 && pi < pool.length) s.push(pool[pi++]);
+
+    s.push({kind:'points', kick:'النتائج', title:'إيه اللي وصلنا له؟', bullets: (t.findings||[]).slice(0,4)});
+    s.push({kind:'points', kick:'التوصيات', title:'بنوصي بإيه؟', bullets: (t.recommendations && t.recommendations.length ? t.recommendations : defaultReco(ctx)).slice(0,4)});
+    s.push({kind:'points', kick:'ماذا تعلمنا؟', title:'ماذا تعلمنا من المشروع؟',
+      bullets: ['البحث ليس تجميع معلومات، بل ترتيبها ثم الحكم عليها.', 'العمل الجماعي يوزّع الجهد ويحسّن النتيجة.', 'توثيق المصدر جزء من البحث لا زيادة عليه.', 'السؤال الجيد أهم من الإجابة السريعة.']});
+    s.push({kind:'points', kick:'المصادر', title:'اعتمدنا على', bullets: (t.sources||[]).slice(0,4).map(x => x.author + ' — ' + x.title)});
+    s.push({kind:'end', kick:'شكراً لحسن استماعكم', title:'أسئلتكم؟', bullets: ['فريق العمل: ' + (ctx.teamList || ctx.team), ctx.teacher + ' — ' + ctx.school, ctx.due]});
+    return s.slice(0, 15);
+  }
+
+  /* ---------- أوراق الطلاب ---------- */
+  function buildPapers(ctx){
+    const t = ctx.topic, secs = t.sections || [], out = [];
+    const n = ctx.count;
+    for(let i = 0; i < n; i++){
+      const sec = secs[i % secs.length];
+      const nextSec = secs[(i+1) % secs.length];
+      const name = (ctx.form.students || [])[i] && (ctx.form.students[i] || '').trim() ? ctx.form.students[i].trim() : DOTS;
+      out.push({
+        kind:'explain', student: name, part: sec.title,
+        paragraphs: [
+          'في هذا الجزء من البحث تناولتُ محور «' + sec.title + '»، وأحاول هنا أن أشرحه بلغتي كما فهمته من المصادر، لا أن أنقل كلامها.',
+          (sec.paragraphs || [])[0] || '',
+          (sec.paragraphs || [])[1] || '',
+          'وأهم ما خرجتُ به من هذا المحور: ' + ((sec.points || [])[0] || 'أن الفهم يحتاج قراءة أكثر من مصدر لا الاكتفاء بمصدر واحد.') + ' وهذا الجزء مرتبط بمحور «' + nextSec.title + '»، لأن كل محور يمهّد للذي بعده وينتهي إلى نتيجة واحدة.'
+        ].filter(Boolean)
+      });
+      out.push({
+        kind:'sources', student: name, part: sec.title,
+        sources: (t.sources || []).map(s => ({...s, use: 'استخدمته في: ' + sec.title})),
+        note: 'جمعتُ هذه المصادر بنفسي وراجعتُها، وكل معلومة في هذا البحث يمكن الرجوع فيها إلى أحدها. وقد ذكرتُ أمام كل مصدر الجزء الذي استعنت به فيه، لأن التوثيق يجعل البحث قابلًا للمراجعة.'
+      });
+    }
+    return out;
+  }
+
+  /* ---------- الموقع (٥ صفحات) ---------- */
+  function buildSite(ctx){
+    const t = ctx.topic, secs = t.sections || [];
+    return [
+      {id:'home', label:'الرئيسية', kind:'hero', title:t.title,
+       sub:ctx.subject.name + ' · ' + ctx.school + ' · ' + ctx.due,
+       body:['مشروع بحثي من إعداد ' + ctx.team + '، بإشراف ' + ctx.teacher + '.'],
+       list:(t.keywords||[]).map(k=>'محور: '+k)},
+      {id:'intro', label:'المقدمة والأهداف', title:'المقدمة وأهداف البحث',
+       body:[ (t.intro||[])[0] || '', 'أهداف البحث: ' + joinAr((t.questions||[]).slice(0,3)) ],
+       list:[]},
+      {id:'body', label:'المحاور', title:'محاور البحث',
+       body:[ (secs[0] && (secs[0].paragraphs||[])[0]) || '', (secs[1] && (secs[1].paragraphs||[])[0]) || '' ],
+       list: secs.map((s,i)=> an(i+1) + '. ' + s.title)},
+      {id:'results', label:'النتائج', title:'النتائج والتوصيات',
+       body:['أهم ما توصّل إليه البحث:'],
+       list:(t.findings||[]).slice(0,4).concat((t.recommendations||[]).slice(0,2))},
+      {id:'refs', label:'المصادر', title:'المصادر والمراجع',
+       body:['اعتمد البحث على المصادر الآتية:'],
+       list:(t.sources||[]).map(s=>s.author+' — '+s.title+' — '+s.publisher+' ('+s.year+')')}
+    ];
+  }
+
+  /* ---------- نص للنسخ ---------- */
+  function plainText(ctx, research){
+    const L = [];
+    const head = (x) => L.push('', x, '='.repeat(Math.min(40, x.length)));
+    L.push('مشروع بحثي: ' + ctx.topic.title);
+    L.push('المادة: ' + ctx.subject.name + ' — الصف الثاني الثانوي (' + TEACHER + ')');
+    L.push('المدرسة: ' + ctx.school + ' — الإدارة: ' + ctx.admin);
+    L.push('المعلم: ' + ctx.teacher + (ctx.group ? ' — المجموعة: ' + ctx.group : '') + ' — الفصل: ' + ctx.classNo);
+    L.push('تاريخ البدء: ' + ctx.start + ' — التسليم: ' + ctx.due);
+    if(ctx.teamList) L.push('الطلاب: ' + ctx.teamList);
+    research.sheets.forEach((sh, si) => {
+      L.push('', '— صفحة ' + an(si + 3) + ' —');
+      sh.forEach(bl => {
+        if(bl.t === 'h2') head(bl.x);
+        else if(bl.t === 'h3') L.push('', bl.x);
+        else if(bl.t === 'p') L.push(bl.x);
+        else if(bl.t === 'ul') bl.x.forEach(i => L.push('• ' + i));
+        else if(bl.t === 'table'){ L.push(bl.head.join(' | ')); bl.rows.forEach(r => L.push(r.join(' | '))); }
+      });
+    });
+    return L.join('\n');
+  }
+
+  window.ENGINE = {makeCtx, buildResearch, buildSlides, buildPapers, buildSite, plainText, an, esc, wc, DOTS, TEACHER, fmtDate};
+})();
+
+</script>
+<script>
+/* ================= UI ================= */
+(function(){
+  const E = window.ENGINE, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const an = E.an, esc = E.esc, DOTS = E.DOTS;
+  const KEY = 'ms_research_project_v1';
+  const PAGES = [8, 10, 12, 15, 20];
+
+  const state = {
+    subjectId: (window.SUBJECTS[0] || {}).id,
+    topicId: null,
+    form: {students: [''], school: '', admin: '', teacher: '', group: '', classNo: '', start: '', due: '', pages: 12},
+    project: null,
+    view: 'research',
+    slide: 0,
+    sitePage: 0
+  };
+
+  function letterOf(name){
+    const clean = String(name || '').replace(/^ال/, '');
+    return clean.charAt(0) || '•';
+  }
+  const subject = id => window.SUBJECTS.find(s => s.id === id) || window.SUBJECTS[0];
+  const topic = id => { for(const s of window.SUBJECTS){ const t = s.topics.find(t => t.id === id); if(t) return {subject: s, topic: t}; } return null; };
+
+  /* ---------- toast ---------- */
+  let toastT;
+  function toast(msg){
+    const el = $('#toast'); el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600);
+  }
+
+  /* ---------- screens ---------- */
+  function show(id){
+    $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+    window.scrollTo({top: 0, behavior: 'instant' in window ? 'instant' : 'auto'});
+  }
+
+  /* ---------- topics ---------- */
+  function renderChips(){
+    $('#subjectChips').innerHTML = window.SUBJECTS.map(s =>
+      '<button type="button" class="chip' + (s.id === state.subjectId ? ' on' : '') + '" data-sub="' + s.id + '">' +
+      '<span class="ic">' + esc(letterOf(s.name)) + '</span>' + esc(s.name) + '<small>' + an(s.topics.length) + '</small></button>').join('');
+  }
+  function renderTopics(){
+    const s = subject(state.subjectId);
+    $('#topicGrid').innerHTML = s.topics.map(t =>
+      '<button type="button" class="topic' + (t.id === state.topicId ? ' on' : '') + '" data-topic="' + t.id + '">' +
+        '<span class="tt">' + esc(t.title) + '</span>' +
+        '<span class="ts">' + esc(t.summary) + '</span>' +
+        '<span class="tfoot"><span class="tag">' + esc(s.name) + '</span><span class="pick">✓ مختارة</span></span>' +
+      '</button>').join('');
+    const picked = state.topicId && topic(state.topicId);
+    $('#pickedTopic').textContent = picked ? picked.topic.title : 'لسه مختارتش';
+    $('#toFormBtn').disabled = !picked;
+  }
+
+  /* ---------- form ---------- */
+  function renderNames(){
+    const n = state.form.students.length;
+    $('#studentCount').textContent = an(n);
+    $('#studentNames').innerHTML = state.form.students.map((v, i) =>
+      '<label><span>اسم الطالب ' + an(i+1) + ' <i>(اختياري)</i></span>' +
+      '<input data-name="' + i + '" value="' + esc(v) + '" placeholder="سيبه فاضي لو مش عايز تكتبه"></label>').join('');
+  }
+  function renderPageChips(){
+    $('#pageChips').innerHTML = PAGES.map(p =>
+      '<button type="button" class="chip' + (p === state.form.pages ? ' on' : '') + '" data-pages="' + p + '">' + an(p) + ' صفحة</button>').join('');
+  }
+  function openForm(){
+    const picked = topic(state.topicId);
+    if(!picked){ toast('اختار فكرة الأول'); return; }
+    $('#formPicked').innerHTML = '<div><small>المادة</small><br><b>' + esc(picked.subject.name) + '</b></div>' +
+      '<div style="border-inline-start:1px solid rgba(255,255,255,.12);padding-inline-start:10px"><small>الفكرة</small><br><b>' + esc(picked.topic.title) + '</b></div>';
+    const f = $('#projectForm');
+    ['school','admin','teacher','group','classNo','start','due'].forEach(k => { if(f[k]) f[k].value = state.form[k] || ''; });
+    renderNames(); renderPageChips();
+    show('screen-form');
+  }
+
+  /* ---------- generation ---------- */
+  function collectForm(){
+    const f = $('#projectForm');
+    if(!f) return;
+    ['school','admin','teacher','group','classNo','start','due'].forEach(k => { if(f[k]) state.form[k] = f[k].value; });
+    $$('#studentNames input').forEach(el => { const i = +el.dataset.name; state.form.students[i] = el.value; });
+  }
+
+  function generate(){
+    const picked = topic(state.topicId);
+    if(!picked) return;
+    collectForm();
+    const msgs = ['بنرتب المقدمة والأهداف…', 'بنكتب محاور البحث…', 'بنظّم النتائج والتوصيات…', 'بنجهّز أوراق الطلاب…', 'بنبني العرض التقديمي…', 'بنجهّز نسخة الطباعة…'];
+    show('screen-loading');
+    $('#loadBar').style.width = '4%';
+    let i = 0;
+    const tick = setInterval(() => {
+      i = Math.min(i + 1, msgs.length - 1);
+      $('#loadMsg').textContent = msgs[i];
+      $('#loadBar').style.width = Math.round(((i + 1) / msgs.length) * 100) + '%';
+    }, 420);
+    setTimeout(() => {
+      clearInterval(tick);
+      const ctx = E.makeCtx(picked.subject, picked.topic, state.form);
+      state.project = {
+        ctx,
+        research: E.buildResearch(ctx),
+        slides: E.buildSlides(ctx),
+        papers: E.buildPapers(ctx),
+        site: E.buildSite(ctx)
+      };
+      try{ localStorage.setItem(KEY, JSON.stringify({subjectId: state.subjectId, topicId: state.topicId, form: state.form})); }catch(e){}
+      renderResult();
+    }, 2100);
+  }
+
+  /* ---------- result ---------- */
+  function renderResult(){
+    const p = state.project, c = p.ctx;
+    $('#resSubject').textContent = c.subject.name + ' · ' + c.topic.kicker;
+    $('#resTitle').textContent = c.topic.title;
+    const chips = [
+      an(p.research.totalPages) + ' صفحة',
+      an(c.count) + ' طالب',
+      '١٥ شريحة',
+      c.school,
+      'تسليم ' + c.due
+    ];
+    $('#resMeta').innerHTML = chips.map(x => '<span>' + esc(x) + '</span>').join('');
+    renderResearch(); renderPapers(); renderSlides(); renderSite();
+    state.view = 'research'; state.slide = 0; state.sitePage = 0;
+    $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === 'research'));
+    $$('.panel').forEach(el => el.classList.toggle('active', el.id === 'panel-research'));
+    show('screen-result');
+  }
+
+  function renderResearch(){
+    const p = state.project, c = p.ctx, r = p.research;
+    const cover =
+      '<div class="sheet cover-sheet">' +
+        '<div class="frame">' +
+          '<div class="gov">جمهورية مصر العربية<br>وزارة التربية والتعليم والتعليم الفني<br>الإدارة التعليمية: ' + esc(c.admin) + '<br>مدرسة: ' + esc(c.school) + '</div>' +
+          '<div class="crest" style="margin-top:18px">م</div>' +
+          '<div class="sub" style="margin-top:10px;letter-spacing:2px">المشروع البحثي — النشاط التعليمي</div>' +
+          '<div class="ttl">' + esc(c.topic.title) + '</div>' +
+          '<div class="sub">مادة ' + esc(c.subject.name) + ' · الصف الثاني الثانوي — ' + E.TEACHER + '</div>' +
+          '<div class="rule"></div>' +
+          '<div class="year">العام الدراسي ٢٠٢٦ / ٢٠٢٧</div>' +
+        '</div>' +
+        '<div class="who">' +
+          '<div><b>إعداد الطلاب:</b> ' + esc(c.teamList || (c.count === 1 ? DOTS : 'فريق من ' + an(c.count) + ' طلاب')) + '</div>' +
+          '<div><b>اسم المعلم / المشرف:</b> ' + esc(c.teacher) + '</div>' +
+          (c.group ? '<div><b>اسم المجموعة:</b> ' + esc(c.group) + '</div>' : '') +
+          '<div><b>رقم الفصل:</b> ' + esc(c.classNo) + '</div>' +
+          '<div><b>تاريخ بدء المشروع:</b> ' + esc(c.start) + ' — <b>الموعد النهائي للتسليم:</b> ' + esc(c.due) + '</div>' +
+        '</div>' +
+        '<div class="page-no">١</div>' +
+      '</div>';
+
+    const toc =
+      '<div class="sheet">' +
+        '<div class="head-line"><span>' + esc(c.topic.title) + '</span><span>' + esc(c.subject.name) + '</span></div>' +
+        '<h2>المحتويات</h2>' +
+        '<ul class="toc-list">' + r.toc.map(x => '<li><b>' + esc(x.title) + '</b><span>' + an(x.page) + '</span></li>').join('') + '</ul>' +
+        '<p style="margin-top:16px;font-size:12px;color:#6b6355">عدد صفحات هذا البحث ' + an(r.totalPages) + ' صفحة، موزّعة كما هو موضّح أعلاه. وأوراق الطلاب (ورقة الشرح وورقة المصادر) تأتي بعد البحث في ملف منفصل عند الطباعة.</p>' +
+        '<div class="page-no">٢</div>' +
+      '</div>';
+
+    const sheets = r.sheets.map((sh, si) =>
+      '<div class="sheet">' +
+        '<div class="head-line"><span>' + esc(c.topic.title) + '</span><span>' + esc(c.subject.name) + ' · ' + esc(c.school) + '</span></div>' +
+        sh.map(blockHTML).join('') +
+        '<div class="page-no">' + an(si + 3) + '</div>' +
+      '</div>').join('');
+
+    $('#researchBody').innerHTML = cover + toc + sheets;
+  }
+
+  function blockHTML(bl){
+    if(bl.t === 'h2') return '<h2>' + esc(bl.x) + '</h2>';
+    if(bl.t === 'h3') return '<h3>' + esc(bl.x) + '</h3>';
+    if(bl.t === 'p') return '<p>' + esc(bl.x) + '</p>';
+    if(bl.t === 'ul') return '<ul>' + bl.x.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
+    if(bl.t === 'table') return '<table><thead><tr>' + bl.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
+      bl.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+    return '';
+  }
+
+  function renderPapers(){
+    const p = state.project, c = p.ctx;
+    const cards = p.papers.map((paper, i) => {
+      const isExplain = paper.kind === 'explain';
+      return '<div class="paper">' +
+        '<div class="paper-head"><b>' + (isExplain ? 'ورقة شرح البحث' : 'ورقة مصادر البحث') + '</b><small style="color:#8b8375;font-size:11px">' + (isExplain ? 'الجزء: ' : 'الجزء: ') + esc(paper.part) + '</small></div>' +
+        '<h3>' + esc(c.topic.title) + '</h3>' +
+        '<div class="p-sub">مادة ' + esc(c.subject.name) + ' · ' + esc(c.school) + ' · ' + E.TEACHER + '</div>' +
+        '<div class="p-name"><span>اسم الطالب: ' + esc(paper.student) + '</span><span>الفصل: ' + esc(c.classNo) + '</span></div>' +
+        (isExplain
+          ? paper.paragraphs.map(x => '<p>' + esc(x) + '</p>').join('')
+          : '<p>' + esc(paper.note) + '</p><ol>' + paper.sources.map(s => '<li><b>' + esc(s.author) + '</b> — ' + esc(s.title) + '، ' + esc(s.publisher) + '، ' + esc(s.year) + '. <i style="color:#6b6355">(' + esc(s.use) + ')</i></li>').join('') + '</ol>') +
+        '<div class="sign"><span>توقيع الطالب: ....................</span><span>توقيع المعلم: ....................</span></div>' +
+      '</div>';
+    }).join('');
+    $('#papersBody').innerHTML = '<p class="hint" style="margin-bottom:12px">ورقتان لكل طالب: الأولى يشرح فيها الجزء الذي شارك فيه، والثانية يوثّق فيها مصادر بحثه. اضغط «حفظ PDF» وهي مفتوحة لطباعة كل الأوراق.</p><div class="papers">' + cards + '</div>';
+  }
+
+  function renderSlides(){
+    const p = state.project, c = p.ctx;
+    const deck = p.slides.map((s, i) => {
+      const cls = s.kind === 'cover' ? 'slide cover' : 'slide';
+      const body = s.kind === 'cover'
+        ? '<div class="s-kick">' + esc(s.kick) + '</div><h3>' + esc(s.title) + '</h3><div class="s-sub">' + esc(s.sub) + '</div><div class="s-who">' + esc(s.who) + '</div>'
+        : '<div class="s-kick">' + esc(s.kick) + '</div><h3>' + esc(s.title) + '</h3><ul>' + (s.bullets || []).map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>';
+      return '<div class="' + cls + '" data-slide="' + i + '">' + body +
+        '<div class="s-foot"><span>MAHMOUD STUDY</span><span>شريحة ' + an(i + 1) + ' من ' + an(p.slides.length) + '</span></div></div>';
+    }).join('');
+    $('#slidesBody').innerHTML =
+      '<div class="slides-wrap">' +
+        '<div class="deck-top"><span>العرض ' + an(p.slides.length) + ' شريحة · اضغط السهم أو استخدم الكيبورد</span><span>' + esc(c.topic.title) + '</span></div>' +
+        '<div id="deck">' + deck + '</div>' +
+        '<div class="slide-nav"><button class="btn mini" id="prevSlide" type="button">→ السابق</button>' +
+          '<div class="dots" id="dots"></div>' +
+          '<button class="btn mini primary" id="nextSlide" type="button">التالي ←</button></div>' +
+        '<div class="slide-thumbs" id="thumbs"></div>' +
+      '</div>';
+    $('#dots').innerHTML = p.slides.map((s, i) => '<button class="dot" data-go="' + i + '" type="button" aria-label="شريحة ' + (i+1) + '"></button>').join('');
+    $('#thumbs').innerHTML = p.slides.map((s, i) => '<button class="thumb" data-go="' + i + '" type="button">' + an(i + 1) + '. <br>' + esc((s.title || '').slice(0, 18)) + '</button>').join('');
+    paintSlide(0);
+  }
+
+  function paintSlide(i){
+    const p = state.project; if(!p) return;
+    const n = p.slides.length;
+    state.slide = Math.max(0, Math.min(n - 1, i));
+    $$('#deck .slide').forEach((el, k) => { el.style.display = k === state.slide ? 'flex' : 'none'; });
+    $$('#dots .dot').forEach((el, k) => el.classList.toggle('on', k === state.slide));
+    $$('#thumbs .thumb').forEach((el, k) => el.classList.toggle('on', k === state.slide));
+  }
+
+  function renderSite(){
+    const p = state.project, c = p.ctx, pages = p.site;
+    const cur = pages[state.sitePage] || pages[0];
+    $('#siteBody').innerHTML =
+      '<p class="hint" style="margin-bottom:10px">موقع من ٥ صفحات مربوطين ببعض، بنفس الألوان، جاهز للعرض على اللاب أو الموبايل.</p>' +
+      '<div class="site-card">' +
+        '<div class="site-nav">' + pages.map((pg, i) =>
+          '<button class="chip' + (i === state.sitePage ? ' on' : '') + '" data-site="' + i + '" type="button">' + esc(pg.label) + '</button>').join('') + '</div>' +
+        '<div class="site-body">' +
+          (cur.kind === 'hero' ? '<div class="site-hero"><b>' + esc(cur.title) + '</b><small>' + esc(cur.sub) + '</small></div>' : '<h3>' + esc(cur.title) + '</h3>') +
+          (cur.body || []).filter(Boolean).map(x => '<p>' + esc(x) + '</p>').join('') +
+          (cur.list && cur.list.length ? '<ul>' + cur.list.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') +
+          '<p style="margin-top:16px;font-size:11.5px;color:#8b8477">' + esc(c.teamList || c.team) + ' — ' + esc(c.school) + ' — بإشراف ' + esc(c.teacher) + '</p>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ---------- print / copy ---------- */
+  function printView(){
+    const view = state.view;
+    const style = document.createElement('style');
+    style.id = 'printRule';
+    style.textContent = view === 'slides'
+      ? '@page{size:A4 landscape;margin:0} .slide{display:flex!important}'
+      : '@page{size:A4;margin:0}';
+    document.head.appendChild(style);
+    setTimeout(() => {
+      window.print();
+      setTimeout(() => { const el = $('#printRule'); if(el) el.remove(); }, 800);
+    }, 120);
+  }
+
+  function copyResearch(){
+    const p = state.project; if(!p) return;
+    const txt = E.plainText(p.ctx, p.research);
+    const done = () => toast('اتنسخ البحث كله — الصقه في Word أو أي مكان');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+    } else fallbackCopy(txt, done);
+  }
+  function fallbackCopy(txt, done){
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('النسخ مش متاح — جرّب من اللاب'); }
+    ta.remove();
+  }
+
+  /* ---------- events ---------- */
+  function bind(){
+    $('#startBtn').addEventListener('click', () => { renderChips(); renderTopics(); show('screen-topics'); });
+    $('#brandBtn').addEventListener('click', () => show('screen-home'));
+    $('#howBtn').addEventListener('click', () => { const el = $('#howSteps'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); });
+    $('#backHome').addEventListener('click', () => show('screen-home'));
+    $('#backTopics').addEventListener('click', () => show('screen-topics'));
+    $('#toFormBtn').addEventListener('click', openForm);
+    $('#newProject').addEventListener('click', newProject);
+    $('#newBtn').addEventListener('click', newProject);
+    $('#pdfBtn').addEventListener('click', printView);
+    $('#copyBtn').addEventListener('click', copyResearch);
+    $('#generateBtn').addEventListener('click', (e) => { e.preventDefault(); generate(); });
+    $('#projectForm').addEventListener('submit', (e) => { e.preventDefault(); generate(); });
+
+    document.addEventListener('click', (e) => {
+      const sub = e.target.closest('[data-sub]');
+      if(sub){ state.subjectId = sub.dataset.sub; state.topicId = null; renderChips(); renderTopics(); return; }
+      const tp = e.target.closest('[data-topic]');
+      if(tp){ state.topicId = tp.dataset.topic; renderTopics(); return; }
+      const pg = e.target.closest('[data-pages]');
+      if(pg){ state.form.pages = +pg.dataset.pages; renderPageChips(); return; }
+      const go = e.target.closest('[data-go]');
+      if(go){ paintSlide(+go.dataset.go); return; }
+      const st = e.target.closest('[data-site]');
+      if(st){ state.sitePage = +st.dataset.site; renderSite(); return; }
+      const step = e.target.closest('[data-step]');
+      if(step){
+        const cur = state.form.students.length + (+step.dataset.step);
+        const n = Math.max(1, Math.min(5, cur));
+        while(state.form.students.length < n) state.form.students.push('');
+        state.form.students = state.form.students.slice(0, n);
+        renderNames(); return;
+      }
+      const tab = e.target.closest('.tab');
+      if(tab){
+        state.view = tab.dataset.view;
+        $$('.tab').forEach(t => t.classList.toggle('on', t === tab));
+        $$('.panel').forEach(el => el.classList.toggle('active', el.id === 'panel-' + state.view));
+        if(state.view === 'slides') paintSlide(state.slide);
+        return;
+      }
+    });
+
+    $('#projectForm').addEventListener('input', (e) => {
+      const el = e.target;
+      if(el.dataset.name !== undefined){ state.form.students[+el.dataset.name] = el.value; return; }
+      if(el.name) state.form[el.name] = el.value;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if(state.view !== 'slides' || !$('#screen-result').classList.contains('active')) return;
+      if(e.key === 'ArrowLeft') paintSlide(state.slide + 1);
+      if(e.key === 'ArrowRight') paintSlide(state.slide - 1);
+    });
+    document.addEventListener('click', (e) => {
+      if(e.target.id === 'prevSlide') paintSlide(state.slide - 1);
+      if(e.target.id === 'nextSlide') paintSlide(state.slide + 1);
+    });
+  }
+
+  function newProject(){
+    if(state.project && !confirm('تبدأ مشروع جديد؟ المشروع الحالي مش هيتحفظ هنا (بس ممكن تطبعه الأول).')) return;
+    state.topicId = null; state.project = null;
+    state.form = {students: [''], school: '', admin: '', teacher: '', group: '', classNo: '', start: '', due: '', pages: 12};
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    $('#resumeCard').hidden = true;
+    renderChips(); renderTopics(); show('screen-home');
+  }
+
+  function boot(){
+    bind();
+    renderChips(); renderTopics();
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(raw){
+        const saved = JSON.parse(raw);
+        if(saved && saved.topicId && topic(saved.topicId)){
+          const el = $('#resumeCard');
+          $('#resumeTitle').textContent = topic(saved.topicId).topic.title;
+          el.hidden = false;
+          $('#resumeBtn').addEventListener('click', () => {
+            state.subjectId = saved.subjectId; state.topicId = saved.topicId;
+            state.form = Object.assign(state.form, saved.form || {});
+            generate();
+          });
+        }
+      }
+    }catch(e){}
+    // افتراضيًا: تاريخ بدء النهاردة، والتسليم بعد ٩٠ يوم
+    const today = new Date(), due = new Date(Date.now() + 90 * 864e5);
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const f = $('#projectForm');
+    if(f.start) f.start.value = iso(today);
+    if(f.due) f.due.value = iso(due);
+    state.form.start = iso(today); state.form.due = iso(due);
+  }
+
+  document.addEventListener('DOMContentLoaded', boot);
+})();
+
+</script>
+</body>
+</html>
