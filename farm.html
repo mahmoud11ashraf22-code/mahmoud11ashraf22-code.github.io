@@ -391,6 +391,51 @@ body.sheet-on #toast{bottom:auto;top:18px}
 @keyframes upPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .grid>.card:last-child:nth-child(odd) .upchip{display:none}
 
+/* ---------- daily quests ---------- */
+.qstrip{display:flex;align-items:center;gap:8px;width:100%;border:0;cursor:pointer;font-family:inherit;
+  margin:0 0 9px;padding:7px 11px;border-radius:14px;position:relative;z-index:2;text-align:right;
+  color:#6b4a12;font-weight:900;font-size:11.5px;
+  background:linear-gradient(180deg,#fff8e4,#f7e3b6);
+  border:1px solid rgba(190,145,70,.5);
+  box-shadow:0 2px 0 rgba(180,135,60,.35),0 8px 14px -10px rgba(120,80,20,.8),0 1px 0 #fff inset}
+.qstrip b{flex:0 0 auto;display:flex;align-items:center;gap:5px;font-size:11.5px}
+.qstrip .qdots{display:flex;gap:5px;margin-inline-start:auto}
+.qstrip .qdots i{width:9px;height:9px;border-radius:99px;background:rgba(150,110,50,.2);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset}
+.qstrip .qdots i.ok{background:linear-gradient(180deg,#8ed07a,#57a53f);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.qstrip .qdots i.cl{background:linear-gradient(180deg,#ffd166,#e0a12a);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.qstrip .qchev{width:13px;height:13px;flex:0 0 auto;opacity:.55}
+.qstrip.ready{background:linear-gradient(180deg,#fff3cf,#ffe1a4);animation:qglow 1.8s ease-in-out infinite}
+.qstrip:active{transform:scale(.985)}
+@keyframes qglow{0%,100%{box-shadow:0 2px 0 rgba(180,135,60,.35),0 8px 14px -10px rgba(120,80,20,.8),0 0 0 0 rgba(255,205,90,0)}
+  50%{box-shadow:0 2px 0 rgba(180,135,60,.35),0 8px 18px -8px rgba(120,80,20,.9),0 0 0 5px rgba(255,205,90,.35)}}
+.qsum{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 11px}
+.qpill{font-size:11px;font-weight:900;color:#2f6b22;padding:4px 11px;border-radius:99px;
+  background:linear-gradient(180deg,#eaf7dd,#d6ecc2);box-shadow:0 1px 0 #fff inset,0 1px 2px rgba(60,90,30,.16)}
+.qpot{font-size:11px;font-weight:800;color:#8a7358;white-space:nowrap}
+.qlist{margin-bottom:4px}
+.qrow{background:linear-gradient(180deg,#fffdf7,#f8efdc);border:1px solid rgba(140,105,65,.18);
+  border-radius:16px;padding:11px 12px;margin-bottom:9px;box-shadow:0 5px 12px -10px rgba(90,60,20,.9)}
+.qrow.ok{border-color:rgba(110,170,80,.6);background:linear-gradient(180deg,#f8ffef,#e8f7db)}
+.qrow.cl{opacity:.75}
+.qtop{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.qic{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#fff8e2,#f4e3bd);border:1px solid rgba(180,140,70,.35);
+  box-shadow:0 2px 5px -3px rgba(120,80,20,.9),0 1px 0 #fff inset}
+.qtop b{flex:1 1 auto;font-size:12.5px;color:#4a3418;font-weight:900;line-height:1.5}
+.qrew{flex:0 0 auto;font-size:11px;font-weight:900;color:#8a5a06;padding:3px 9px;border-radius:99px;
+  background:linear-gradient(180deg,#ffe9a8,#f6cf72);box-shadow:0 1px 0 #fff inset,0 1px 2px rgba(150,110,20,.25)}
+.qbar{height:9px;border-radius:99px;background:rgba(140,105,65,.16);overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.75) inset}
+.qbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8ed07a,#5aa83f);
+  transition:width .45s cubic-bezier(.2,.8,.3,1)}
+.qrow.ok .qbar i{background:linear-gradient(90deg,#ffd166,#f2a33c)}
+.qfoot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;
+  font-size:11px;font-weight:800;color:#8a7358;min-height:26px}
+.qclaim{width:auto;flex:0 0 auto;padding:7px 18px;font-size:11.5px;border-radius:11px;white-space:nowrap}
+.qnum{white-space:nowrap;font-variant-numeric:tabular-nums}
+.qdone{color:#4b8f39;font-weight:900}
+
 </style>
 </head>
 <body>
@@ -475,6 +520,11 @@ body.sheet-on #toast{bottom:auto;top:18px}
           </g>
         </svg>
       </div>
+        <button class="qstrip" id="qstrip" type="button">
+          <b><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.4 6.8 19.2l1.1-5.9L3.6 9.2l5.9-.8z"/></svg><span id="qstripTxt">مهام اليوم</span></b>
+          <span class="qdots" id="qstripDots"><i></i><i></i><i></i></span>
+          <svg class="qchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
         <div class="grid" id="grid"></div>
       </div>
     </div>
@@ -488,6 +538,9 @@ body.sheet-on #toast{bottom:auto;top:18px}
   <button class="tab" data-tab="market" id="tabMarket">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.2 11H5.2z"/><path d="M8.5 9V6.5a3.5 3.5 0 017 0V9"/></svg>
     السوق<span class="dot" id="marketDot" style="display:none"></span></button>
+  <button class="tab" data-tab="quest" id="tabQuest">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h9M9 12h9M9 19h9"/><path d="M4 5l1.4 1.4L8 3.8M4 12l1.4 1.4L8 10.8M4 19l1.4 1.4L8 17.8"/></svg>
+    المهام<span class="dot" id="questDot" style="display:none"></span></button>
   <button class="tab" data-tab="barn">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
     الترقية</button>
@@ -543,12 +596,67 @@ function fmtTime(ms){
   var m=Math.floor(s/60);return ar(m)+":"+ar(("0"+(s%60)).slice(-2));
 }
 
+/* ===== daily quests ===== */
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+var QPOOL=[
+  {k:"collect",t:"اجمع {n} منتجات من الحيوانات",goal:8,coins:120,xp:20},
+  {k:"feed",t:"اطعم {n} حيوانات",goal:6,coins:110,xp:18},
+  {k:"sell",t:"بيع منتجات بـ {n} جنيه",goal:600,coins:150,xp:24},
+  {k:"buy",t:"اشتري {n} حيوان جديد",goal:1,coins:140,xp:22},
+  {k:"up",t:"رقّي حيوان مرة واحدة",goal:1,coins:130,xp:20}
+];
+function dayHash(str){var h=7;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))%99991;return h;}
+function makeQuests(){
+  var key=todayKey(),h=dayHash(key),pool=QPOOL.slice(),picks=[];
+  for(var i=0;i<3;i++){var idx=h%pool.length;h=Math.floor(h/11)+17;picks.push(pool.splice(idx,1)[0]);}
+  return {d:key,q:picks.map(function(p){
+    return {k:p.k,t:p.t,goal:p.goal,prog:0,done:false,claimed:false,coins:p.coins,xp:p.xp};
+  })};
+}
+function ensureQuests(){
+  if(!state.quests||state.quests.d!==todayKey()||!Array.isArray(state.quests.q)||state.quests.q.length!==3){
+    state.quests=makeQuests();
+  }
+  return state.quests;
+}
+function questAdd(k,n){
+  var qs=ensureQuests(),hit=false;
+  qs.q.forEach(function(q){
+    if(q.k!==k||q.done)return;
+    q.prog=Math.min(q.goal,q.prog+(n||1));
+    if(q.prog>=q.goal){q.done=true;hit=true;}
+  });
+  if(hit){
+    SFX.level();buzz([10,22,10]);
+    toast("مهمة اليوم خلصت — استلم مكافأتها","good");
+    var t=document.querySelector("#nav .tab[data-tab='quest']");
+    if(t){var r=t.getBoundingClientRect();sparkle(r.left+r.width/2,r.top,14,["#ffd166","#fff","#f2a33c"]);}
+  }
+  if(typeof renderQuestStrip==="function")renderQuestStrip();
+  if(typeof refreshQuestDot==="function")refreshQuestDot();
+  return hit;
+}
+function claimQuest(q){
+  if(!q||!q.done||q.claimed)return false;
+  q.claimed=true;
+  state.coins+=q.coins;
+  bumpCoins();
+  addXp(q.xp);
+  SFX.sell();buzz([12,26,12]);
+  var r=$("#sheetQuest .sbody").getBoundingClientRect();
+  sparkle(r.left+r.width/2,r.top+60,18,["#ffd166","#fff","#8ed07a","#f2a33c"]);
+  floatText(r.left+r.width/2,r.top+70,"+"+nf(q.coins)+" ج","#b8860b");
+  toast("استلمت "+nf(q.coins)+" جنيه من مهمة اليوم","good");
+  renderSheets();refreshTop();save();
+  return true;
+}
+
 var KEY="farm_ar_v1";
 var state=null, seq=1;
 
 function fresh(){
   return {coins:320,xp:0,level:1,inv:{egg:0,duckEgg:0,wool:0,milk:0,bigEgg:0},
-    animals:[],muted:false,lastSeen:Date.now(),sound:true,created:Date.now()};
+    animals:[],muted:false,lastSeen:Date.now(),sound:true,created:Date.now(),quests:null};
 }
 function mkAnimal(type){
   var t=TYPES[type];
@@ -573,6 +681,13 @@ function load(){
     s.muted=!!d.muted;
     s.created=d.created||Date.now();
     s.lastSeen=d.lastSeen||Date.now();
+    if(d.quests&&d.quests.d===todayKey()&&Array.isArray(d.quests.q)){
+      s.quests={d:d.quests.d,q:d.quests.q.map(function(q){
+        return {k:String(q.k||""),t:String(q.t||""),goal:Math.max(1,q.goal||1),
+          prog:Math.max(0,Math.min(q.goal||1,q.prog||0)),done:!!q.done,claimed:!!q.claimed,
+          coins:Math.max(0,q.coins||0),xp:Math.max(0,q.xp||0)};
+      })};
+    }
     for(var k in s.inv){if(d.inv&&typeof d.inv[k]==="number")s.inv[k]=Math.max(0,Math.floor(d.inv[k]));}
     (d.animals||[]).forEach(function(a){
       if(!TYPES[a.t])return;
@@ -836,6 +951,27 @@ function refreshTop(){
   var hasSomething=false;
   for(var k in state.inv){if(state.inv[k]>0)hasSomething=true;}
   dot.style.display=hasSomething?"block":"none";
+  renderQuestStrip();refreshQuestDot();
+}
+function questCounts(){
+  var qs=ensureQuests(),done=0,ready=0;
+  qs.q.forEach(function(q){if(q.done)done++;if(q.done&&!q.claimed)ready++;});
+  return {done:done,ready:ready,total:qs.q.length};
+}
+function refreshQuestDot(){
+  var d=$("#questDot");if(!d)return;
+  d.style.display=questCounts().ready>0?"block":"none";
+}
+function renderQuestStrip(){
+  var el=$("#qstrip");if(!el)return;
+  var c=questCounts(),qs=ensureQuests();
+  el.classList.toggle("ready",c.ready>0);
+  var txt=$("#qstripTxt");
+  if(txt)txt.textContent="مهام اليوم "+ar(c.done)+" من "+ar(c.total);
+  var dots=$("#qstripDots");
+  if(dots)dots.innerHTML=qs.q.map(function(q){
+    return '<i class="'+(q.claimed?"cl":q.done?"ok":"")+'"></i>';
+  }).join("");
 }
 function bumpCoins(){var c=$("#cCoins");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");}
 
@@ -879,7 +1015,7 @@ function buy(type){
   if(!canAfford(t.cost)){SFX.nope();toast("فلوسك مش كفاية","bad");return false;}
   spend(t.cost);
   var a=mkAnimal(type);state.animals.push(a);
-  SFX.buy();buzz(14);addXp(5);
+  SFX.buy();buzz(14);addXp(5);questAdd("buy",1);
   renderFarm(a.id);renderSheets();save();
   var el=document.querySelector('.card[data-id="'+a.id+'"]');
   if(el){var r=el.getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height/2,12,["#ffd166","#fff","#8ed07a"]);}
@@ -902,7 +1038,7 @@ function feed(a,ev){
     var r=card.getBoundingClientRect();
     floatText(r.left+r.width/2,r.top+20,"-"+nf(t.feed)+" ج","#c06a12");
   }
-  updateCard(a);refreshTop();save();
+  updateCard(a);refreshTop();save();questAdd("feed",1);
   return true;
 }
 
@@ -919,7 +1055,7 @@ function collect(a){
     sparkle(r.left+r.width/2,r.top+r.height/2,16,["#ffd166","#fff","#8ed07a","#f2a33c"]);
     floatText(r.left+r.width/2,r.top+r.height/3,"+"+ar(q)+" "+productName(t.product),"#2e7d32");
   }
-  addXp(t.xp+(q-1)*4);
+  addXp(t.xp+(q-1)*4);questAdd("collect",q);
   updateCard(a);renderSheets();refreshTop();save();
   return true;
 }
@@ -931,7 +1067,7 @@ function sellProduct(k){
   var total=q*p.price;
   state.inv[k]=0;state.coins+=total;
   SFX.sell();buzz([10,24,10]);
-  addXp(Math.round(q*1.5));
+  addXp(Math.round(q*1.5));questAdd("sell",total);
   bumpCoins();refreshTop();renderSheets();save();
   var row=document.querySelector('.mrow[data-p="'+k+'"]');
   if(row){var r=row.getBoundingClientRect();sparkle(r.left+30,r.top+r.height/2,12,["#ffd166","#fff"]);}
@@ -966,7 +1102,7 @@ function upgradeAnimal(a){
     sparkle(r.left+r.width/2,r.top+r.height/2,18,["#ffd166","#fff","#f2a33c"]);
     floatText(r.left+r.width/2,r.top+26,"مستوى "+ar(a.lvl)+" ★","#b8860b");
   }
-  addXp(12);
+  addXp(12);questAdd("up",1);
   updateCard(a);renderSheets();refreshTop();save();
   toast(TYPES[a.t].name+" بقت أسرع — مستوى "+ar(a.lvl),"good");
   return true;
@@ -1189,10 +1325,43 @@ function openAnimal(id){
   curAnimal=id;openSheet("animal");
 }
 function renderMarket(){var el=$("#sheetMarket .sbody");if(el)el.innerHTML=marketHTML();bindSheet("#sheetMarket");}
+function questIcon(k){
+  if(k==="collect")return prodIcon("egg",20);
+  if(k==="sell")return '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="#f6c453" stroke="#c98c1c" stroke-width="1.5"/><circle cx="12" cy="12" r="5.6" fill="#ffdb85" opacity=".85"/><path d="M12 8.4v7.2M9.9 10.4h3a1.7 1.7 0 010 3.4H9.9" stroke="#a9700f" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>';
+  if(k==="feed")return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#b5762a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-6 4-11 11-12-1 7-5 11-11 12z" fill="#e8b25c"/><path d="M5 19c2-4 5-7 9-9"/></svg>';
+  if(k==="buy")return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8a5a2b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20V11l7-6 7 6v9"/><path d="M10 20v-5h4v5"/></svg>';
+  return '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.3 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z" fill="#f6c453" stroke="#c98c1c" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+}
+function questHTML(){
+  var qs=ensureQuests(),c=questCounts();
+  var pot=0;qs.q.forEach(function(q){pot+=q.coins;});
+  var html='<div class="qsum"><span class="qpill">'+ar(c.done)+' من '+ar(c.total)+' خلصت</span>'+
+    '<span class="qpot">مكافآت النهارده '+nf(pot)+' ج</span></div><div class="qlist">';
+  qs.q.forEach(function(q,i){
+    var pct=clamp(q.prog/q.goal*100,0,100);
+    html+='<div class="qrow'+(q.claimed?' cl':q.done?' ok':'')+'">'+
+      '<div class="qtop"><span class="qic">'+questIcon(q.k)+'</span>'+
+      '<b>'+q.t.replace("{n}",ar(q.goal))+'</b>'+
+      '<span class="qrew">+'+nf(q.coins)+' ج</span></div>'+
+      '<div class="qbar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="qfoot"><span class="qnum">'+ar(q.prog)+' من '+ar(q.goal)+'</span>'+
+      (q.claimed?'<span class="qdone">تم الاستلام ✓</span>':
+       q.done?'<button class="btn gold qclaim" data-claim="'+i+'">استلم المكافأة</button>':
+       '<span class="qnum">باقي '+ar(q.goal-q.prog)+'</span>')+
+      '</div></div>';
+  });
+  html+='</div><div class="snote dim">٣ مهام جديدة كل يوم. خلّصها كلها ومكافآت النهارده تبقى أكبر من أي شغل عادي.</div>';
+  return html;
+}
+function renderQuest(){
+  var el=$("#sheetQuest .sbody");
+  if(el){el.innerHTML=questHTML();bindSheet("#sheetQuest");}
+}
 function renderBarn(){var el=$("#sheetBarn .sbody");if(el)el.innerHTML=barnHTML();bindSheet("#sheetBarn");}
 function renderSheets(){
   if(openSheetName==="market")renderMarket();
   if(openSheetName==="barn")renderBarn();
+  if(openSheetName==="quest")renderQuest();
   if(openSheetName==="animal")renderAnimal();
 }
 function bindSheet(sel){
@@ -1211,6 +1380,13 @@ function bindSheet(sel){
   });
   var up=$("#doUpgrade",root);
   if(up)up.addEventListener("click",function(e){e.stopPropagation();upgradeBarn();});
+  $$(".qclaim",root).forEach(function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      var qs=ensureQuests(),q=qs.q[+b.dataset.claim];
+      if(claimQuest(q))renderQuest();
+    });
+  });
   $$("[data-close]",root).forEach(function(el){
     el.addEventListener("click",function(){closeSheet();});
   });
@@ -1220,8 +1396,9 @@ function buildSheets(){
   host.innerHTML=
     '<div class="sheetwrap" id="sheetMarket">'+sheetShell("market","السوق","")+'</div>'+
     '<div class="sheetwrap" id="sheetBarn">'+sheetShell("barn","ترقية الحظيرة","")+'</div>'+
-    '<div class="sheetwrap" id="sheetAnimal">'+sheetShell("animal","ترقية الحيوان","")+'</div>';
-  renderMarket();renderBarn();
+    '<div class="sheetwrap" id="sheetAnimal">'+sheetShell("animal","ترقية الحيوان","")+'</div>'+
+    '<div class="sheetwrap" id="sheetQuest">'+sheetShell("quest","مهام اليوم","")+'</div>';
+  renderMarket();renderBarn();renderQuest();
 }
 function openSheet(name){
   var w=$("#sheet"+name.charAt(0).toUpperCase()+name.slice(1));
@@ -1229,6 +1406,7 @@ function openSheet(name){
   openSheetName=name;
   if(name==="market")renderMarket();
   else if(name==="animal")renderAnimal();
+  else if(name==="quest")renderQuest();
   else renderBarn();
   w.classList.add("open");
   document.body.classList.add("sheet-on");
@@ -1286,6 +1464,9 @@ function seedDemo(){
   state.coins=1860;state.level=3;state.xp=95;
   state.inv={egg:7,duckEgg:3,wool:2,milk:4,bigEgg:1};
   var plan=[["chicken","hungry",0,1],["cow","busy",21000,2],["sheep","ready",0,3],["duck","ready",0,1],["ostrich","busy",43000,2]];
+  state.quests=makeQuests();
+  if(state.quests.q[0]){state.quests.q[0].prog=state.quests.q[0].goal;state.quests.q[0].done=true;}
+  if(state.quests.q[1]){var d1=state.quests.q[1];d1.prog=Math.min(d1.goal-1,Math.max(0,Math.round(d1.goal*0.5)));d1.done=false;}
   plan.forEach(function(p){
     var a=mkAnimal(p[0]);var t=TYPES[p[0]];
     if(p[3])a.lvl=p[3];
@@ -1323,8 +1504,10 @@ function boot(){
   if(r.fresh){
     setTimeout(function(){toast("ابدأ بفرخة واحدة… السوق فيه كل حاجة","good");},700);
   }
+  var st=$("#qstrip");
+  if(st)st.addEventListener("click",function(){openSheet("quest");});
   var qm=location.search.match(/[?&]open=([a-z]+)/);
-  if(qm){setTimeout(function(){openSheet(["market","barn","animal"].indexOf(qm[1])>=0?qm[1]:"market");},260);}
+  if(qm){setTimeout(function(){openSheet(["market","barn","animal","quest"].indexOf(qm[1])>=0?qm[1]:"market");},260);}
   if(/[?&]selftest/.test(location.search))runSelfTest();
 }
 
@@ -1383,6 +1566,19 @@ function runSelfTest(){
       feed(a0);chk("الدورة الجديدة اتسجلت",Math.round(a0.dur)===Math.round(effectiveCycle(a0)*1000));
       advanceAll();collect(a0);
       chk("جمع بعد الترقية",state.inv.egg===2,String(state.inv.egg));
+      ensureQuests();
+      chk("٣ مهام لليوم",state.quests.q.length===3,String(state.quests.q.length));
+      var q0=state.quests.q[0];q0.prog=0;q0.done=false;q0.claimed=false;
+      var qc0=state.coins;
+      questAdd(q0.k,q0.goal);
+      chk("المهمة خلصت",q0.done===true,String(q0.prog)+"/"+q0.goal);
+      chk("الاستلام بيزود الفلوس",claimQuest(q0)===true&&state.coins===qc0+q0.coins,String(state.coins)+" vs "+(qc0+q0.coins));
+      chk("مش بيتستلم مرتين",claimQuest(q0)===false);
+      chk("اتسجلت مستلمة",q0.claimed===true);
+      var q1=state.quests.q[1];q1.prog=0;q1.done=false;q1.claimed=false;
+      questAdd(q1.k,1);
+      chk("التقدم بيتسجل",q1.prog===1,String(q1.prog));
+      chk("المهام بتتحفظ في الحالة",!!state.quests.d);
       save();
       chk("اتحفظ في المتصفح",!!localStorage.getItem(KEY));
       chk("مفيش أخطاء",ERRORS.length===0,ERRORS.join("|"));
@@ -1394,6 +1590,7 @@ function runSelfTest(){
       chk("نفس عدد الحيوانات",state.animals.length===(before.animals||[]).length,String(state.animals.length));
       chk("نفس المخزن",state.inv.egg===(before.inv||{}).egg,String(state.inv.egg));
       chk("نفس المستوى",state.level===(before.level||1),String(state.level));
+      chk("المهام رجعت",!!(state.quests&&state.quests.q&&state.quests.q.length===3),"quests");
       chk("الأزرار اترسمت",document.querySelectorAll(".card").length===state.animals.length,
         document.querySelectorAll(".card").length+" cards");
       chk("مفيش أخطاء",ERRORS.length===0,ERRORS.join("|"));
