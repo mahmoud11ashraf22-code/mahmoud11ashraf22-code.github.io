@@ -1524,15 +1524,25 @@ window.SUBJECTS.push(
     const t = ctx.topic, secs = topicSections(ctx), out = [];
     const n = ctx.count;
     const qs = (t.questions || []);
+    const share = (function(list, parts){
+      const out = [];
+      for(let i = 0; i < parts; i++){
+        const from = Math.floor(i * list.length / parts);
+        const to = Math.floor((i + 1) * list.length / parts);
+        out.push(list.slice(from, Math.max(to, from + (i < list.length ? 1 : 0))));
+      }
+      return out;
+    })(qs, Math.max(1, n));
     for(let i = 0; i < n; i++){
       const sec = secs[i % secs.length];
       const nextSec = secs[(i+1) % secs.length];
-      const subQ = qs.length ? qs[i % qs.length] : '';
+      const mine = share[i] || [];
+      const subQ = mine.length ? mine.join(' / ') : (qs.length ? qs[i % qs.length] : '');
       const name = (ctx.form.students || [])[i] && (ctx.form.students[i] || '').trim() ? ctx.form.students[i].trim() : DOTS;
       out.push({
         kind:'explain', student: name, part: sec.title, role: roleOf(i), question: subQ,
         paragraphs: [
-          subQ ? ('سؤالي الفرعي في هذا البحث هو: «' + subQ + '»، ودوري داخل الفريق: ' + roleOf(i) + '.') : '',
+          subQ ? ('أسئلتي الفرعية في هذا البحث: «' + subQ + '»، ودوري داخل الفريق: ' + roleOf(i) + '.') : '',
           'في هذا الجزء من البحث تناولتُ محور «' + sec.title + '»، وأحاول هنا أن أشرحه بلغتي كما فهمته من المصادر، لا أن أنقل كلامها.',
           (sec.paragraphs || [])[0] || '',
           (sec.paragraphs || [])[1] || '',
