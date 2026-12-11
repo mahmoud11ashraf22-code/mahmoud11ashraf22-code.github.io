@@ -113,6 +113,10 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .hidden{display:none !important}
+.set-form{display:grid;gap:10px}
+.set-form label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+.set-form input{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.35);color:var(--ink);font-family:inherit;font-size:14px;outline:none}
+.set-form input:focus{border-color:rgba(217,180,91,.5);box-shadow:0 0 0 3px rgba(217,180,91,.1)}
 @media(max-width:520px){
   .stats{grid-template-columns:repeat(2,1fr)}
   body{padding:14px 10px 60px}
@@ -131,6 +135,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
       </span>
     </div>
     <div id="topActions" class="hidden">
+      <button class="btn mini" id="settingsBtn" type="button">الإعدادات</button>
       <button class="btn mini" id="refreshBtn" type="button">تحديث</button>
       <button class="btn mini" id="logoutBtn" type="button">خروج</button>
     </div>
@@ -166,6 +171,24 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
     </div>
 
     <div id="list"></div>
+  </section>
+
+  <!-- settings -->
+  <section id="settingsView" class="hidden">
+    <div class="card" style="max-width:520px;margin:0 auto">
+      <h2 style="font-size:18px;margin:0 0 6px">تغيير كلمة سر الأدمن</h2>
+      <p style="color:var(--muted);font-size:12.5px;line-height:1.9;margin:0 0 16px">
+        كلمة السر بتتحفظ مشفّرة على السيرفر. بعد التغيير أي جلسة قديمة بتتقفل أوتوماتيك، وهتفضل داخل من الجهاز ده بس.
+      </p>
+      <div class="set-form">
+        <label>كلمة السر الحالية<input id="pwCurrent" type="password" autocomplete="current-password" placeholder="كلمة السر الحالية"></label>
+        <label>كلمة السر الجديدة<input id="pwNew" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"></label>
+        <label>تأكيد كلمة السر الجديدة<input id="pwConfirm" type="password" autocomplete="new-password" placeholder="اكتبها تاني"></label>
+        <button class="btn primary" id="pwSave" type="button">حفظ كلمة السر الجديدة</button>
+        <button class="btn" id="setBack" type="button">رجوع للطلبات</button>
+      </div>
+      <p id="pwMsg" class="hidden" style="font-size:12.5px;line-height:1.9;margin-top:12px"></p>
+    </div>
   </section>
 </div>
 
@@ -330,6 +353,50 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 
   $('logoutBtn').addEventListener('click', function(){ logout(); });
   $('refreshBtn').addEventListener('click', function(){ load(); toast('اتحدّث.'); });
+
+  function pwMsg(text, ok){
+    var el = $('pwMsg');
+    el.textContent = text;
+    el.style.color = ok ? '#7ee0b9' : '#f0a08f';
+    el.classList.remove('hidden');
+  }
+
+  $('settingsBtn').addEventListener('click', function(){
+    $('dashView').classList.add('hidden');
+    $('settingsView').classList.remove('hidden');
+    $('pwMsg').classList.add('hidden');
+    $('pwCurrent').value = ''; $('pwNew').value = ''; $('pwConfirm').value = '';
+    window.scrollTo({ top: 0 });
+  });
+
+  $('setBack').addEventListener('click', function(){
+    $('settingsView').classList.add('hidden');
+    $('dashView').classList.remove('hidden');
+    load();
+  });
+
+  $('pwSave').addEventListener('click', function(){
+    var cur = $('pwCurrent').value, nw = $('pwNew').value, cf = $('pwConfirm').value;
+    if(!cur){ pwMsg('اكتب كلمة السر الحالية.', false); return; }
+    if(nw.length < 8){ pwMsg('كلمة السر الجديدة لازم ٨ حروف على الأقل.', false); return; }
+    if(nw !== cf){ pwMsg('التأكيد مش مطابق لكلمة السر الجديدة.', false); return; }
+    $('pwSave').disabled = true;
+    api('/api/admin/password', { method:'POST', body:{ current: cur, next: nw } }).then(function(r){
+      $('pwSave').disabled = false;
+      if(r && r.ok && r.token){
+        state.token = r.token;
+        sessionStorage.setItem(TKEY, r.token);
+        $('pwCurrent').value = ''; $('pwNew').value = ''; $('pwConfirm').value = '';
+        pwMsg('اتغيرت ✓ الجلسات القديمة اتقفلت. احفظ كلمة السر الجديدة في مكان آمن.', true);
+        toast('كلمة السر اتغيرت');
+        return;
+      }
+      pwMsg((r && r.message) || 'مش قادر أغيّرها. جرّب تاني.', false);
+    }).catch(function(){
+      $('pwSave').disabled = false;
+      pwMsg('مشكلة في الاتصال. جرّب تاني.', false);
+    });
+  });
 
   $('qInput').addEventListener('input', function(e){
     state.q = e.target.value.trim();
