@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>بطاقات المراجعة — محمود أشرف</title>
+<meta name="description" content="بطاقات مراجعة: اكتب سؤال وجواب، راجع بالقلب، وعلّم اللي حفظته.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--gold2:#b9924a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;justify-content:center;padding:16px 14px 28px;overflow-x:hidden}
+.wrap{width:100%;max-width:440px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:23px;margin-bottom:5px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.8;margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tabs button{background:#15151a;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:11px;font-family:inherit;font-size:13.5px;cursor:pointer}
+.tabs button.on{background:linear-gradient(180deg,#2a2418,#1c1810);border-color:var(--gold2);color:var(--gold);font-weight:700}
+.panel{display:none}
+.panel.on{display:block}
+textarea{width:100%;background:#14141a;border:1px solid var(--line);border-radius:13px;padding:11px;color:var(--txt);font-family:inherit;font-size:14px;line-height:1.7;resize:vertical}
+textarea:focus{outline:0;border-color:var(--gold2);background:#1a1a21}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.row2 label{display:block;font-size:11px;color:var(--mut);margin-bottom:4px}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600;font-size:13.5px}
+.card3{perspective:1000px;margin-bottom:12px}
+.inner{position:relative;width:100%;min-height:210px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.8,.3,1);cursor:pointer}
+.card3.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;overflow:auto}
+.front{background:linear-gradient(160deg,#231d12,#14110b);border:1px solid var(--gold2)}
+.back{background:linear-gradient(160deg,#1a1a21,#101014);border:1px solid #3a3a44;transform:rotateY(180deg)}
+.face small{font-size:10.5px;letter-spacing:.14em;color:var(--mut)}
+.face .t{font-size:17px;line-height:1.9;font-weight:700}
+.front .t{color:var(--gold)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.acts .btn{font-size:14px;padding:13px}
+.progress{font-size:12px;color:var(--mut);text-align:center;margin-bottom:10px}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.item{background:#14141a;border:1px solid var(--line);border-radius:13px;padding:11px 12px;font-size:13px;line-height:1.7}
+.item b{color:var(--gold);display:block;margin-bottom:3px;font-size:13.5px}
+.item .del{float:left;background:transparent;border:0;color:#8a6a6a;font-size:15px;cursor:pointer;font-family:inherit;padding:0 2px}
+.empty{font-size:12.5px;color:var(--mut);text-align:center;padding:14px}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:16px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:21px}
+  .face .t{font-size:16px}
+  .inner{min-height:190px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">بطاقات المراجعة</div></div>
+  <h1>بطاقات <span>المراجعة</span></h1>
+  <p class="sub">اكتب السؤال والجواب، وبعدين راجع بالقلب: علّم اللي حفظته وسيب اللي محتاج مراجعة تانية.</p>
+
+  <div class="tabs">
+    <button id="tabStudy" class="on">المراجعة</button>
+    <button id="tabEdit">إضافة وتعديل</button>
+  </div>
+
+  <div class="panel on" id="pStudy">
+    <div class="card3" id="card3">
+      <div class="inner" id="inner">
+        <div class="face front"><small>السؤال</small><div class="t" id="qTxt">—</div><small>دوس على البطاقة تشوف الجواب</small></div>
+        <div class="face back"><small>الجواب</small><div class="t" id="aTxt">—</div></div>
+      </div>
+    </div>
+    <div class="progress" id="prog">٠ / ٠</div>
+    <div class="acts">
+      <button class="btn" id="known">حفظتها ✓</button>
+      <button class="btn ghost" id="again2">راجعها تاني</button>
+    </div>
+    <button class="btn ghost" id="restart">ابدأ المراجعة من الأول</button>
+  </div>
+
+  <div class="panel" id="pEdit">
+    <div class="row2">
+      <div><label>السؤال</label><textarea id="nq" rows="2" placeholder="مثال: إيه عاصمة مصر؟"></textarea></div>
+      <div><label>الجواب</label><textarea id="na" rows="2" placeholder="القاهرة"></textarea></div>
+    </div>
+    <button class="btn" id="addCard">ضيف البطاقة</button>
+    <div class="list" id="list"></div>
+  </div>
+
+  <div class="credit">أداة من تصميم محمود أشرف</div>
+</div>
+
+<script>
+(function(){
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return AR[+c]||c}).join('')}
+  var KEY='flashcards-v1';
+  var cards=[],queue=[],idx=0,known=0;
+  var qTxt=document.getElementById('qTxt'),aTxt=document.getElementById('aTxt'),prog=document.getElementById('prog'),
+      card3=document.getElementById('card3'),listEl=document.getElementById('list');
+
+  function load(){
+    try{cards=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){cards=[]}
+    if(!Array.isArray(cards))cards=[];
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(cards))}catch(e){}}
+  function renderList(){
+    listEl.innerHTML='';
+    if(!cards.length){listEl.innerHTML='<div class="empty">مفيش بطاقات لسه — اكتب سؤال وجواب فوق واضغط «ضيف البطاقة».</div>';return}
+    cards.forEach(function(c,i){
+      var d=document.createElement('div');
+      d.className='item';
+      d.innerHTML='<button class="del" aria-label="امسح">✕</button><b>'+esc(c.q)+'</b>'+esc(c.a);
+      d.querySelector('.del').addEventListener('click',function(){cards.splice(i,1);save();renderList();reset()});
+      listEl.appendChild(d);
+    });
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+  function reset(){
+    queue=cards.map(function(c,i){return i});
+    idx=0;known=0;card3.classList.remove('flip');
+    show();
+  }
+  function show(){
+    if(!cards.length){qTxt.textContent='مفيش بطاقات';aTxt.textContent='ضيف بطاقة من تاب «إضافة وتعديل»';prog.textContent='٠ / ٠';return}
+    if(idx>=queue.length){
+      qTxt.textContent='خلصت المراجعة';
+      aTxt.textContent='حفظت '+ar(known)+' من '+ar(cards.length)+' بطاقة';
+      prog.textContent=ar(known)+' / '+ar(cards.length);
+      return;
+    }
+    var c=cards[queue[idx]];
+    qTxt.textContent=c.q;aTxt.textContent=c.a;
+    prog.textContent=ar(idx)+' / '+ar(queue.length)+' — حفظت '+ar(known);
+  }
+  function mark(ok){
+    if(!cards.length||idx>=queue.length)return;
+    if(ok){known++;idx++}
+    else{var cur=queue.splice(idx,1)[0];queue.push(cur)}
+    card3.classList.remove('flip');
+    show();
+  }
+  card3.addEventListener('click',function(){if(cards.length)card3.classList.toggle('flip')});
+  document.getElementById('known').addEventListener('click',function(){mark(true)});
+  document.getElementById('again2').addEventListener('click',function(){mark(false)});
+  document.getElementById('restart').addEventListener('click',function(){reset()});
+  document.getElementById('addCard').addEventListener('click',function(){
+    var q=document.getElementById('nq').value.trim(),a=document.getElementById('na').value.trim();
+    if(!q||!a)return;
+    cards.push({q:q,a:a});save();
+    document.getElementById('nq').value='';document.getElementById('na').value='';
+    renderList();reset();
+  });
+  document.getElementById('tabStudy').addEventListener('click',function(){
+    document.getElementById('tabStudy').classList.add('on');document.getElementById('tabEdit').classList.remove('on');
+    document.getElementById('pStudy').classList.add('on');document.getElementById('pEdit').classList.remove('on');
+  });
+  document.getElementById('tabEdit').addEventListener('click',function(){
+    document.getElementById('tabEdit').classList.add('on');document.getElementById('tabStudy').classList.remove('on');
+    document.getElementById('pEdit').classList.add('on');document.getElementById('pStudy').classList.remove('on');
+  });
+  load();
+  if(!cards.length){
+    cards=[{q:'إيه عاصمة مصر؟',a:'القاهرة'},{q:'كم عدد أيام السنة الميلادية؟',a:'٣٦٥ يوم'}];
+    save();
+  }
+  renderList();reset();
+})();
+</script>
+</body>
+</html>
