@@ -45,28 +45,6 @@
    "visible": true
   },
   {
-   "id": "accounting",
-   "name": "المحاسبة",
-   "icon": "م",
-   "desc": "قوائم مالية وتحليل وتدفقات نقدية.",
-   "badge": "suggested",
-   "order": 3,
-   "file": "accounting.json",
-   "topics": [
-    "ac1",
-    "ac2",
-    "ac3",
-    "ac4",
-    "ac5",
-    "ac6",
-    "ac7",
-    "ac8",
-    "ac9",
-    "ac10"
-   ],
-   "visible": false
-  },
-  {
    "id": "business",
    "name": "إدارة الأعمال",
    "icon": "أ",
@@ -128,6 +106,28 @@
     "hi7",
     "hi8",
     "hi9"
+   ],
+   "visible": false
+  },
+  {
+   "id": "accounting",
+   "name": "المحاسبة",
+   "icon": "ح",
+   "desc": "محاسبة مالية وتكاليف — عناوين وأسئلة من كراسة مشروعات الوزارة.",
+   "badge": "book",
+   "order": 6,
+   "file": "accounting.json",
+   "topics": [
+    "ac1",
+    "ac2",
+    "ac3",
+    "ac4",
+    "ac5",
+    "ac6",
+    "ac7",
+    "ac8",
+    "ac9",
+    "ac10"
    ],
    "visible": false
   },
