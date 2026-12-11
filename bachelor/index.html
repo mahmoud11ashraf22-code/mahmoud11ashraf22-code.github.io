@@ -1139,11 +1139,11 @@ window.SUBJECTS.push(
 
   /* ---------- سياق المشروع ---------- */
   function makeCtx(subject, topic, form){
-    const names = (form.students || []).filter(n => n && n.trim());
-    const count = Math.max(1, (form.students || []).length);
+    const names = (form.students || []).map(n => String(n == null ? '' : n).trim()).filter(Boolean);
+    const count = Math.max(1, names.length);
     return {
       subject, topic, form, names, count,
-      school: val(form.school, 'مدرسة ' + DOTS),
+      school: val(form.school, DOTS),
       admin: val(form.admin, DOTS),
       teacher: val(form.teacher, 'أ. ' + DOTS),
       group: val(form.group, ''),
@@ -1153,7 +1153,8 @@ window.SUBJECTS.push(
       pages: +form.pages || 12,
       team: count === 1 ? (names[0] || 'الطالب') : (count === 2 ? 'الطالبان ' + (names.length === 2 ? names.join(' و') : DOTS + ' و' + DOTS) : 'فريق من ' + an(count) + ' طلاب'),
       teamPhrase: count === 1 ? ('الطالب ' + (names[0] || DOTS)) : (count === 2 ? ('الطالبان ' + (names.length === 2 ? names.join(' و') : DOTS + ' و' + DOTS)) : ('فريق من ' + an(count) + ' طلاب' + (names.length ? ': ' + names.join('، ') : ''))),
-      teamList: names.length ? joinAr(names) : ''
+      teamList: names.length ? joinAr(names) : '',
+      studentNames: names
     };
   }
 
@@ -1471,7 +1472,7 @@ window.SUBJECTS.push(
     // أرقام صفحات أقسام المحتويات
     const toc = [];
     sheets.forEach((sh, si) => {
-      sh.forEach(bl => { if(bl.t === 'h2' && bl.id) toc.push({title: bl.x, page: si + 3}); });
+      sh.forEach(bl => { if(bl.t === 'h2' && bl.id) toc.push({id: bl.id, title: bl.x, page: si + 3}); });
     });
     return {sheets, toc, totalPages: sheets.length + 2};
   }
@@ -1538,7 +1539,7 @@ window.SUBJECTS.push(
       const nextSec = secs[(i+1) % secs.length];
       const mine = share[i] || [];
       const subQ = mine.length ? mine.join(' / ') : (qs.length ? qs[i % qs.length] : '');
-      const name = (ctx.form.students || [])[i] && (ctx.form.students[i] || '').trim() ? ctx.form.students[i].trim() : DOTS;
+      const name = (ctx.studentNames || [])[i] || DOTS;
       out.push({
         kind:'explain', student: name, part: sec.title, role: roleOf(i), question: subQ,
         paragraphs: [
@@ -1880,11 +1881,14 @@ window.SUBJECTS.push(
   }
   function payClear(){ try{ localStorage.removeItem(PKEY); }catch(e){} }
   function payApi(path, body, method){
+    const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => { try{ ctl.abort(); }catch(e){} }, 15000) : null;
     return fetch(PAY_API + path, {
       method: method || 'POST',
       headers: {'content-type': 'application/json'},
-      body: method === 'GET' ? undefined : JSON.stringify(body || {})
-    }).then(r => r.json());
+      body: method === 'GET' ? undefined : JSON.stringify(body || {}),
+      signal: ctl ? ctl.signal : undefined
+    }).then(r => r.json()).finally(() => { if(timer) clearTimeout(timer); });
   }
   function normPhoneLocal(v){
     let d = String(v || '').replace(/\D/g, '');
@@ -1981,9 +1985,10 @@ window.SUBJECTS.push(
             const u = $('#unlockForm');
             if(u) u.scrollIntoView({behavior:'smooth', block:'center'});
           });
-        }).catch(() => {
+        }).catch((e) => {
           btn.disabled = false; btn.textContent = 'إرسال الطلب';
-          payErr($('#orderErr'), 'مشكلة في الاتصال. جرّب تاني.');
+          const to = e && (e.name === 'AbortError' || String(e).indexOf('abort') >= 0);
+          payErr($('#orderErr'), to ? 'الاتصال بطيء والطلب مابعتش. اتأكد من النت وجرّب تاني — مش هيتحسب مرتين.' : 'مشكلة في الاتصال. جرّب تاني.');
         });
       });
     }
@@ -2243,6 +2248,7 @@ window.SUBJECTS.push(
   }
 
   function generate(){
+    syncForm();
     const picked = topic(state.topicId);
     if(!picked) return;
     collectForm();
@@ -2270,6 +2276,18 @@ window.SUBJECTS.push(
       try{ localStorage.setItem(KEY, JSON.stringify({subjectId: state.subjectId, topicId: state.topicId, form: state.form})); }catch(e){}
       renderResult();
     }, 2100);
+  }
+
+  function syncForm(){
+    const f = $('#projectForm');
+    if(!f) return;
+    f.querySelectorAll('input').forEach(el => {
+      let v = (el.value || '').trim();
+      if(v && el.placeholder && v === el.placeholder.trim()) v = '';
+      if(el.dataset && el.dataset.name !== undefined && el.dataset.name !== ''){
+        state.form.students[+el.dataset.name] = v;
+      } else if(el.name){ state.form[el.name] = v; }
+    });
   }
 
   /* ---------- result ---------- */
@@ -2310,7 +2328,7 @@ window.SUBJECTS.push(
         '</div>' +
         '<div class="who">' +
           '<div><b>إعداد الطلاب:</b> ' + esc(c.teamList || (c.count === 1 ? DOTS : 'فريق من ' + an(c.count) + ' طلاب')) + '</div>' +
-          '<div><b>أدوار المجموعة:</b> ' + (c.form.students || ['']).map((n, i) => ((n && n.trim()) ? n.trim() : 'الطالب ' + an(i + 1)) + ' — ' + E.roleOf(i)).join(' · ') + '</div>' +
+          '<div><b>أدوار المجموعة:</b> ' + ((c.studentNames && c.studentNames.length) ? c.studentNames.map((n, i) => esc(n) + ' — ' + E.roleOf(i)).join(' · ') : (DOTS + ' — ' + E.roleOf(0))) + '</div>' +
           '<div><b>اسم المعلم / المشرف:</b> ' + esc(c.teacher) + '</div>' +
           (c.group ? '<div><b>اسم المجموعة:</b> ' + esc(c.group) + '</div>' : '') +
           '<div><b>رقم الفصل:</b> ' + esc(c.classNo) + '</div>' +
@@ -2323,7 +2341,7 @@ window.SUBJECTS.push(
       '<div class="sheet">' +
         '<div class="head-line"><span>' + esc(c.topic.title) + '</span><span>' + esc(c.subject.name) + '</span></div>' +
         '<h2>المحتويات</h2>' +
-        '<ul class="toc-list">' + r.toc.map(x => '<li><b>' + esc(x.title) + '</b><span>' + an(x.page) + '</span></li>').join('') + '</ul>' +
+        '<ul class="toc-list">' + r.toc.map(x => '<li><b>' + esc(x.title) + '</b><span data-toc="' + esc(x.id || '') + '">—</span></li>').join('') + '</ul>' +
         '<p style="margin-top:16px;font-size:12px;color:#6b6355">عدد صفحات هذا البحث ' + an(r.totalPages) + ' صفحة، وعدد كلماته نحو ' + an(Math.round(words / 50) * 50) + ' كلمة ' + (words < 3000 ? '— أقل من النطاق المتداول (٣٠٠٠–٥٠٠٠ كلمة)، فزد الصفحات أو المحاور. ' : (words > 5000 ? '— أكثر من النطاق المتداول (٣٠٠٠–٥٠٠٠ كلمة)، فقلّل الصفحات. ' : '— داخل النطاق المتداول (٣٠٠٠–٥٠٠٠ كلمة). ')) + 'والقيم افتراضية، راجع تعليمات مدرستك. وأوراق الطلاب تأتي بعد البحث في ملف منفصل عند الطباعة، وكل طالب مسؤول عن ورقتيه.</p>' +
         '<div class="page-no">٢ — من تطوير محمود أشرف</div>' +
       '</div>';
@@ -2336,6 +2354,17 @@ window.SUBJECTS.push(
       '</div>').join('');
 
     $('#researchBody').innerHTML = cover + toc + sheets;
+
+    const pageOf = {};
+    const sheetEls = $('#researchBody').children;
+    for(let i = 0; i < sheetEls.length; i++){
+      const h = sheetEls[i].querySelectorAll ? sheetEls[i].querySelectorAll('h2[id]') : [];
+      for(let j = 0; j < h.length; j++){ if(!(h[j].id in pageOf)) pageOf[h[j].id] = i + 1; }
+    }
+    $$('#researchBody .toc-list span[data-toc]').forEach(sp => {
+      const k = sp.getAttribute('data-toc');
+      sp.textContent = (k && pageOf[k]) ? an(pageOf[k]) : '—';
+    });
   }
 
   function blockHTML(bl){
