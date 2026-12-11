@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>اضرب الخلد — لعبة من تصميم محمود أشرف</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0b0b0d;color:#f5efe2;font-family:"Segoe UI",Tahoma,system-ui,sans-serif;user-select:none;overscroll-behavior:none}
+#app{max-width:420px;margin:0 auto;padding:14px 14px 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+h1{margin:0;font-size:18px;letter-spacing:.05em;font-weight:800}
+h1 span{color:#e8b96a}
+.scores{display:flex;gap:8px}
+.sc{background:rgba(255,255,255,.05);border:1px solid rgba(232,220,192,.18);border-radius:12px;padding:6px 12px;text-align:center;min-width:70px}
+.sc i{display:block;font-size:10px;color:rgba(232,220,192,.6);font-style:normal}
+.sc b{font-size:16px;color:#e8b96a}
+#timebar{height:6px;border-radius:99px;background:#1a1a20;overflow:hidden;margin-bottom:12px}
+#timebar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f7d79b,#dca44a);transition:width .25s linear}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hole{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1b1b22,#101014 70%);border:1px solid rgba(232,220,192,.12);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.mole{width:74%;height:74%;border-radius:50% 50% 44% 44%;background:linear-gradient(180deg,#f0c67c,#c98f3d);transform:translateY(110%);transition:transform .12s ease-out;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.mole:after{content:"";position:absolute;inset:0}
+.hole.up .mole{transform:translateY(8%)}
+.hole.hit .mole{transform:translateY(8%) scale(.86);background:linear-gradient(180deg,#9fe0d4,#4a9e91)}
+.hole.bad .mole{background:linear-gradient(180deg,#e27878,#a84a4a)}
+#hint{margin-top:14px;font-size:12.5px;line-height:1.9;color:#c9c2b2}
+#start{margin-top:14px;width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,#f0c67c,#dca44a);color:#20180a;font-weight:800;font-size:15px;padding:14px;border-radius:14px;letter-spacing:.04em}
+#ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(11,11,13,.94);z-index:9;text-align:center;padding:30px}
+#ov.hide{display:none}
+#ov .big{font-size:34px;font-weight:800;color:#e8b96a}
+#ov p{margin:0;color:#c9c2b2;font-size:14px;line-height:1.9}
+#ov button{border:0;background:linear-gradient(180deg,#f0c67c,#dca44a);color:#20180a;font-weight:800;padding:13px 34px;border-radius:999px;font-size:15px;cursor:pointer}
+#credit{text-align:center;font-size:11px;color:rgba(232,220,192,.4);margin-top:16px;letter-spacing:.07em}
+#snd{position:fixed;bottom:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,220,192,.22);background:rgba(255,255,255,.05);color:#e8dcc0;font-size:15px;cursor:pointer;z-index:10}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>اضرب <span>الخلد</span></h1>
+    <div class="scores">
+      <div class="sc"><i>النقط</i><b id="sc">٠</b></div>
+      <div class="sc"><i>أعلى</i><b id="bs">٠</b></div>
+    </div>
+  </header>
+  <div id="timebar"><i id="tb"></i></div>
+  <div id="grid"></div>
+  <div id="hint">٣٠ ثانية. الخلد الذهبي بنقطة، وكل ما تلحق واحد ورا التاني النقط بتزيد. الطوبة الحمرا بتخصم.</div>
+  <button id="start">ابدأ</button>
+  <div id="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+<div id="ov" class="hide"></div>
+<button id="snd" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+"use strict";
+var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function ar(n){ return String(n).split("").map(function(d){return AR[+d];}).join(""); }
+var grid=document.getElementById("grid"), scEl=document.getElementById("sc"), bsEl=document.getElementById("bs"), tb=document.getElementById("tb"), ov=document.getElementById("ov");
+var holes=[], score=0, best=0, playing=false, left=30, tick=null, spawn=null, combo=0;
+try{ best=parseInt(localStorage.getItem("mole_best")||"0",10)||0; }catch(e){ best=0; }
+bsEl.textContent=ar(best);
+for(var i=0;i<9;i++){
+  var h=document.createElement("div"); h.className="hole";
+  var m=document.createElement("div"); m.className="mole";
+  h.appendChild(m); grid.appendChild(h); holes.push(h);
+}
+var actx=null, sndOn=true;
+function tone(f,d,t,v){
+  if(!sndOn) return;
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type=t||"triangle"; o.frequency.value=f; g.gain.value=v||0.05;
+    o.connect(g); g.connect(actx.destination);
+    var now=actx.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.0001, now+d);
+    o.start(now); o.stop(now+d+0.02);
+  }catch(e){}
+}
+document.getElementById("snd").addEventListener("click",function(){ sndOn=!sndOn; this.textContent=sndOn?"🔊":"🔇"; });
+function pop(h, bad){
+  if(!playing) return;
+  h.classList.remove("hit","bad");
+  h.classList.add("up");
+  if(bad) h.classList.add("bad");
+  h.dataset.bad = bad?"1":"0";
+  var life = Math.max(420, 1000 - (30-left)*22);
+  setTimeout(function(){ if(!h.classList.contains("hit")) h.classList.remove("up","bad"); }, life);
+  setTimeout(function(){ if(h.classList.contains("up") && !h.classList.contains("hit")){ combo=0; } }, life+10);
+}
+function spawnLoop(){
+  if(!playing) return;
+  var free=holes.filter(function(h){ return !h.classList.contains("up"); });
+  if(free.length){
+    var h=free[Math.floor(Math.random()*free.length)];
+    pop(h, Math.random()<0.18);
+  }
+  spawn=setTimeout(spawnLoop, Math.max(360, 800-(30-left)*16));
+}
+holes.forEach(function(h){
+  h.addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    if(!playing) return;
+    if(!h.classList.contains("up")) { combo=0; return; }
+    if(h.dataset.bad==="1"){
+      score=Math.max(0,score-1); combo=0;
+      h.classList.add("hit");
+      tone(180,0.12,"sawtooth",0.05);
+    } else {
+      combo++;
+      var pts = combo>=4 ? 3 : (combo>=2 ? 2 : 1);
+      score+=pts;
+      h.classList.add("hit");
+      tone(620+combo*70,0.08,"triangle",0.05);
+    }
+    scEl.textContent=ar(score);
+    setTimeout(function(){ h.classList.remove("up","hit","bad"); }, 140);
+  });
+});
+function startGame(){
+  playing=true; score=0; combo=0; left=30;
+  scEl.textContent=ar(0); tb.style.width="100%";
+  ov.classList.add("hide");
+  holes.forEach(function(h){ h.classList.remove("up","hit","bad"); });
+  clearInterval(tick); clearTimeout(spawn);
+  spawnLoop();
+  tick=setInterval(function(){
+    left--;
+    tb.style.width=Math.max(0,(left/30)*100)+"%";
+    if(left<=0) endGame();
+  },1000);
+}
+function endGame(){
+  playing=false;
+  clearInterval(tick); clearTimeout(spawn);
+  holes.forEach(function(h){ h.classList.remove("up","hit","bad"); });
+  if(score>best){ best=score; try{ localStorage.setItem("mole_best",String(best)); }catch(e){} }
+  bsEl.textContent=ar(best);
+  ov.classList.remove("hide");
+  ov.innerHTML='<div class="big">'+ar(score)+'</div><p>نقطة · أعلى رقم '+ar(best)+'</p><button id="again">من جديد</button>';
+  document.getElementById("again").addEventListener("click",startGame);
+  tone(300,0.3,"triangle",0.06);
+}
+document.getElementById("start").addEventListener("click", startGame);
+})();
+</script>
+</body>
+</html>
