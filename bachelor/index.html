@@ -483,6 +483,9 @@ a{color:var(--gold2)}
 .credit{margin:22px 0 0;text-align:center;font-size:12px;letter-spacing:.3px;color:var(--muted)}
 .credit::before{content:"";display:block;width:36px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.6),transparent);margin:0 auto 10px}
 
+.lock-topic{margin:0 0 16px;font-size:13px;color:var(--gold2);background:rgba(217,180,91,.08);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.lock-box .btn.ghost{margin-top:12px;width:100%}
+
 </style>
 </head>
 <body>
@@ -499,18 +502,22 @@ a{color:var(--gold2)}
 <main id="main">
 
 
-  <!-- ================= LOCK ================= -->
-  <section class="screen lock active" id="screen-lock">
+  <!-- ================= PAYWALL (screen-lock) ================= -->
+  <section class="screen lock" id="screen-lock">
     <div class="lock-box">
-      <span class="eyebrow">دخول مرخّص</span>
-      <h1>اكتب كود <span class="gold">الدخول</span></h1>
-      <p class="lead">الكود بيوصلك بعد تأكيد الدفع، ويفتح المنصة على الجهاز اللي بتستخدمه.</p>
+      <span class="eyebrow">الخطوة الأخيرة</span>
+      <h1>افتح <span class="gold">المشروع كامل</span></h1>
+      <p class="lead">التصفح والمواد والمواضيع مفتوحة للكل. البحث والعرض والـ PDF بيتولدوا بعد تأكيد الدفع، ويظهروا كامل بعد الموافقة.</p>
+      <p class="lock-topic" id="lockTopic" hidden></p>
+      <!-- MAH PAY: زر/خطوات الدفع تتحط جوه paySlot. الوكيل بتاع MAH PAY يستبدل محتواه، والفحص النهائي بيفضل على hasAccess() -->
+      <div class="pay-slot" id="paySlot" hidden></div>
       <form class="lock-form" id="lockForm" novalidate>
         <input id="lockCode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BAC-XXXX-XXXX" aria-label="كود الدخول">
-        <button class="btn primary big" type="submit">دخول</button>
+        <button class="btn primary big" type="submit">عندي كود دخول</button>
       </form>
       <p class="lock-err" id="lockErr" role="alert" hidden></p>
-      <p class="lock-foot">من غير كود صحيح مفيش بحث ولا عرض تقديمي.</p>
+      <button class="btn ghost" id="lockBack" type="button">رجوع للمواضيع</button>
+      <p class="lock-foot">الكود بيوصلك بعد تأكيد الدفع، ويفتح المشروع على الجهاز اللي بتستخدمه.</p>
     </div>
   </section>
 
@@ -1533,8 +1540,11 @@ window.SUBJECTS.push(
       const res = tryCode($('#lockCode').value);
       if(!res.ok){ lockMsg(res.msg); return; }
       startApp();
-      if(!bootFromHash()) show('screen-home');
+      if(state.pending){ state.pending = false; generate(); }
+      else if(!bootFromHash()) show('screen-home');
     });
+    const back = $('#lockBack');
+    if(back) back.addEventListener('click', () => show('screen-home'));
     const inp = $('#lockCode');
     if(inp) inp.addEventListener('input', () => lockMsg(''));
   }
@@ -1602,7 +1612,6 @@ window.SUBJECTS.push(
 
   /* ---------- screens ---------- */
   function show(id){
-    if(id !== 'screen-lock' && !hasAccess()) id = 'screen-lock';
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
     window.scrollTo({top: 0, behavior: 'instant' in window ? 'instant' : 'auto'});
   }
@@ -1665,10 +1674,20 @@ window.SUBJECTS.push(
     $$('#studentNames input').forEach(el => { const i = +el.dataset.name; state.form.students[i] = el.value; });
   }
 
+  function showPaywall(){
+    const picked = topic(state.topicId);
+    const el = $('#lockTopic');
+    if(el){ if(picked){ el.textContent = 'هتفتح: ' + picked.topic.title + ' — ' + picked.subject.name; el.hidden = false; } else { el.hidden = true; } }
+    lockMsg('');
+    show('screen-lock');
+  }
+
   function generate(){
     const picked = topic(state.topicId);
     if(!picked) return;
     collectForm();
+    if(!hasAccess()){ state.pending = true; showPaywall(); return; }
+    state.pending = false;
     const msgs = ['بنرتب المقدمة والأهداف…', 'بنكتب محاور البحث…', 'بنظّم النتائج والتوصيات…', 'بنجهّز أوراق الطلاب…', 'بنبني العرض التقديمي…', 'بنجهّز نسخة الطباعة…'];
     show('screen-loading');
     $('#loadBar').style.width = '4%';
@@ -1952,7 +1971,6 @@ window.SUBJECTS.push(
       if(!bootFromHash()) show('screen-home');
       return;
     }
-    if(!hasAccess()){ show('screen-lock'); return; }
     startApp();
     if(!bootFromHash()) show('screen-home');
   }
@@ -1986,7 +2004,6 @@ window.SUBJECTS.push(
   }
 
   function bootFromHash(){
-    if(!hasAccess()) return false;
     const obj = readHash();
     if(!obj) return false;
     if(!applyPayload(obj)) return false;
