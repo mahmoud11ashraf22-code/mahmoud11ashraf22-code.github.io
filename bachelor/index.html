@@ -76,6 +76,10 @@ a{color:var(--gold2)}
 .brand-text{display:flex;flex-direction:column;text-align:right;line-height:1.15}
 .brand-text b{font-size:13px;letter-spacing:1.6px;color:var(--gold2)}
 .brand-text small{font-size:11px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:8px}
+.wa-btn{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#1b1304;
+  background:linear-gradient(160deg,#f3dca0,#c99c3c);box-shadow:0 6px 16px rgba(217,180,91,.25)}
+.wa-btn svg{width:19px;height:19px}
 .pill{
   font-size:11.5px;color:var(--gold2);
   border:1px solid var(--line);border-radius:999px;padding:5px 11px;
@@ -153,6 +157,17 @@ a{color:var(--gold2)}
 }
 .step-list b{display:block;font-size:14px}
 .step-list small{color:var(--muted);font-size:12.5px}
+.contact{margin-top:26px;border:1px solid var(--line);border-radius:20px;padding:16px;
+  background:linear-gradient(180deg,rgba(217,180,91,.12),rgba(217,180,91,.02))}
+.contact-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.contact-head b{font-size:15px;color:var(--gold2)}
+.contact-head small{font-size:11.5px;color:var(--muted)}
+.contact-num{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;
+  border:1px dashed rgba(217,180,91,.35);border-radius:14px;padding:11px 14px;margin-bottom:10px;
+  background:rgba(0,0,0,.25)}
+.contact-num .cn-label{font-size:11.5px;color:var(--gold);letter-spacing:.5px}
+.contact-num b{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:1px;font-variant-numeric:tabular-nums}
+.contact .hint{text-align:center;margin-top:8px}
 .fineprint{margin-top:26px;font-size:12px;color:#8b8477;line-height:1.8}
 
 /* ---------- screen head ---------- */
@@ -456,7 +471,12 @@ a{color:var(--gold2)}
     <span class="brand-mark">م</span>
     <span class="brand-text"><b>MAHMOUD STUDY</b><small>منصة المشروعات البحثية</small></span>
   </button>
-  <span class="pill hide-sm">الصف الثاني الثانوي · بكالوريا ٢٠٢٧</span>
+  <div class="top-actions">
+    <span class="pill hide-sm">الصف الثاني الثانوي · بكالوريا ٢٠٢٧</span>
+    <a class="wa-btn" href="https://wa.me/201558288143" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.3-1.4-2.9-1.4-4.5C3.4 7.3 7.3 3.4 12 3.4s8.6 3.9 8.6 8.6-3.9 8.2-8.6 8.2z"/></svg>
+    </a>
+  </div>
 </header>
 
 <main id="main">
@@ -491,6 +511,16 @@ a{color:var(--gold2)}
         <li><span class="n">٢</span><div><b>بيانات المشروع</b><small>الطلاب، المدرسة، الإدارة، المعلم، المجموعة، تاريخ البدء والتسليم، رقم الفصل.</small></div></li>
         <li><span class="n">٣</span><div><b>استلم شغلك</b><small>بحث + أوراق الطلاب + عرض تقديمي + نسخة PDF، وكل حاجة قابلة للتعديل بالطباعة.</small></div></li>
       </ol>
+    </div>
+
+    <div class="contact" id="contactCard">
+      <div class="contact-head"><b>تواصل معنا</b><small>استفسارات · تفعيل · دفع</small></div>
+      <a class="contact-num" href="https://wa.me/201558288143" target="_blank" rel="noopener">
+        <span class="cn-label">واتساب · فودافون كاش</span>
+        <b dir="ltr">01558288143</b>
+      </a>
+      <a class="btn primary full" href="https://wa.me/201558288143" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+      <p class="hint">الرقم ده للتواصل والدفع — فودافون كاش على نفس الرقم.</p>
     </div>
 
     <p class="fineprint">الأداة تساعدك في ترتيب البحث وكتابته. راجع المحتوى مع معلم المادة قبل التسليم، وأضف مصادر مدرستك إن وجدت.</p>
@@ -2814,4 +2844,4 @@ window.SUBJECTS.push(
 
 </script>
 </body>
-       </html>
+  </html>
