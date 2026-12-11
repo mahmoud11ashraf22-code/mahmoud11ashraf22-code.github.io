@@ -240,6 +240,16 @@ body.night #grain{opacity:.32}
   line-height:1.7;padding:8px;backdrop-filter:saturate(.6)}
 
 /* ---------- bottom nav ---------- */
+#collectAll{position:fixed;left:50%;bottom:124px;transform:translate(-50%,10px) scale(.96);z-index:16;
+  display:none;align-items:center;gap:6px;padding:8px 18px;border:0;border-radius:99px;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:900;color:#fff;
+  background:linear-gradient(180deg,#6bd47a,#3f9c4f 70%,#358a45);
+  box-shadow:0 10px 20px -10px rgba(30,80,40,.95),0 1px 0 rgba(255,255,255,.45) inset,0 -2px 0 rgba(0,0,0,.16) inset;
+  transition:opacity .25s,transform .25s}
+#collectAll.on{display:flex;opacity:1;transform:translate(-50%,0) scale(1);animation:cAllPulse 1.9s ease-in-out infinite}
+#collectAll:active{transform:translate(-50%,0) scale(.96)}
+@keyframes cAllPulse{0%,100%{box-shadow:0 10px 20px -10px rgba(30,80,40,.95),0 1px 0 rgba(255,255,255,.45) inset,0 0 0 0 rgba(110,215,120,.5)}
+  50%{box-shadow:0 10px 22px -8px rgba(30,80,40,1),0 1px 0 rgba(255,255,255,.45) inset,0 0 0 7px rgba(110,215,120,0)}}
 #hud{position:fixed;left:50%;bottom:86px;transform:translate(-50%,8px);z-index:15;
   display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;
   background:linear-gradient(180deg,rgba(255,252,240,.97),rgba(247,231,197,.97));
@@ -578,6 +588,10 @@ body.sheet-on #toast{bottom:auto;top:18px}
     الترقية</button>
 </div></div>
 
+<button id="collectAll" type="button">
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+  <b id="collectAllTxt">اجمع الكل</b>
+</button>
 <div id="hud" class="on">
   <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#f6c453" stroke="#c98c1c" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="#ffdb85" opacity=".8"/><path d="M12 8v8M9.6 10.2h3.2a1.8 1.8 0 010 3.6H9.6" stroke="#a9700f" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
   <b id="hudTxt">٠ ج/دقيقة</b>
@@ -1050,6 +1064,32 @@ function incomePerMin(){
   });
   return Math.max(0,per);
 }
+function readyCount(){
+  return state.animals.filter(function(a){return animalState(a)==="ready";}).length;
+}
+function updateCollectAll(){
+  var b=$("#collectAll");if(!b)return;
+  var n=readyCount();
+  b.classList.toggle("on",n>=2&&openSheetName===null);
+  var t=$("#collectAllTxt");
+  if(t)t.textContent=n>0?"اجمع الكل ("+ar(n)+")":"اجمع الكل";
+}
+function collectAll(){
+  var ready=state.animals.filter(function(a){return animalState(a)==="ready";});
+  if(!ready.length)return 0;
+  var got=0;
+  ready.forEach(function(a,i){
+    setTimeout(function(){
+      var before=state.inv[TYPES[a.t].product]||0;
+      if(collect(a))got+=(state.inv[TYPES[a.t].product]||0)-before;
+      if(i===ready.length-1){
+        SFX.claim();
+        toast("جمعت "+ar(got)+" منتجات من "+ar(ready.length)+" حيوانات","good");
+      }
+    },i*160);
+  });
+  return ready.length;
+}
 function updateHud(){
   var h=$("#hud");if(!h)return;
   var txt=$("#hudTxt");
@@ -1066,7 +1106,7 @@ function refreshTop(){
   var hasSomething=false;
   for(var k in state.inv){if(state.inv[k]>0)hasSomething=true;}
   dot.style.display=hasSomething?"block":"none";
-  renderQuestStrip();refreshQuestDot();updateHud();
+  renderQuestStrip();refreshQuestDot();updateHud();updateCollectAll();
 }
 function questCounts(){
   var qs=ensureQuests(),done=0,ready=0;
@@ -1524,6 +1564,7 @@ function openSheet(name){
   w.classList.add("open");
   document.body.classList.add("sheet-on");
   var hud=$("#hud");if(hud)hud.classList.remove("on");
+  var ca=$("#collectAll");if(ca)ca.classList.remove("on");
   $$("#nav .tab").forEach(function(t){t.classList.toggle("on",t.dataset.tab===name);});
   SFX.buy();buzz(6);
 }
@@ -1636,6 +1677,8 @@ function boot(){
   if(r.fresh){
     setTimeout(function(){toast("ابدأ بفرخة واحدة… السوق فيه كل حاجة","good");},700);
   }
+  var ca=$("#collectAll");
+  if(ca)ca.addEventListener("click",function(e){e.stopPropagation();collectAll();});
   var st=$("#qstrip");
   if(st)st.addEventListener("click",function(){openSheet("quest");});
   var qm=location.search.match(/[?&]open=([a-z]+)/);
@@ -1717,6 +1760,10 @@ function runSelfTest(){
       a0.state="ready";a0.ready=0;
       state.lastSeen=Date.now()-180000;
       chk("تنبيه الرجوع",notifyReturn()>0);
+      a0.state="ready";state.animals[1].state="ready";
+      refreshTop();
+      chk("زر اجمع الكل بيظهر",$("#collectAll").classList.contains("on"),readyCount()+" ready");
+      chk("اجمع الكل شغال",collectAll()===2);
       save();
       chk("اتحفظ في المتصفح",!!localStorage.getItem(KEY));
       chk("مفيش أخطاء",ERRORS.length===0,ERRORS.join("|"));
