@@ -190,6 +190,7 @@ canvas{display:block;width:100%;height:100%;touch-action:manipulation}
   window.addEventListener('keydown',function(e){
     if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!started){started=true;ov.classList.add('hide');reset()}else if(playing)flap()}
   });
+  window.__g=function(){return {y:bird.y,vy:bird.vy,score:score,playing:playing,pipes:pipes.map(function(p){return {x:p.x,top:p.top,gap:p.gap}})}};
   window.addEventListener('resize',resize);
   resize();
   bird={x:W*0.26,y:H*0.45,vy:0,r:11,rot:0};pipes=[];score=0;playing=false;started=false;
