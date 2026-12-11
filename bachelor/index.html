@@ -454,6 +454,31 @@ a{color:var(--gold2)}
 }
 @media print and (orientation:landscape){}
 
+/* ================= LOCK ================= */
+.screen.lock{padding:0}
+.lock-box{
+  max-width:430px;margin:8vh auto 0;padding:30px 22px 26px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+}
+.lock-box .eyebrow{margin-bottom:14px}
+.lock-box h1{font-size:27px;line-height:1.35;margin:0 0 10px;font-weight:900}
+.lock-box .lead{font-size:14px;color:var(--muted);margin:0 0 20px;line-height:1.9}
+.lock-form{display:flex;flex-direction:column;gap:12px}
+.lock-form input{
+  width:100%;padding:16px 18px;border-radius:16px;border:1px solid var(--line2);
+  background:rgba(0,0,0,.35);color:var(--ink);font-family:inherit;font-size:19px;font-weight:700;
+  letter-spacing:2.5px;text-align:center;outline:none;transition:border-color .18s,box-shadow .18s;
+}
+.lock-form input::placeholder{color:rgba(167,159,143,.55);letter-spacing:2px;font-weight:600}
+.lock-form input:focus{border-color:rgba(217,180,91,.55);box-shadow:0 0 0 3px rgba(217,180,91,.12)}
+.lock-err{
+  margin:14px 0 0;font-size:13.5px;color:#f0a08f;background:rgba(224,102,79,.10);
+  border:1px solid rgba(224,102,79,.35);border-radius:12px;padding:10px 12px;
+}
+.lock-foot{margin:18px 0 0;font-size:11.5px;color:var(--muted);line-height:1.8}
+.lock-ok{color:var(--green)}
+
 </style>
 </head>
 <body>
@@ -469,8 +494,24 @@ a{color:var(--gold2)}
 
 <main id="main">
 
+
+  <!-- ================= LOCK ================= -->
+  <section class="screen lock active" id="screen-lock">
+    <div class="lock-box">
+      <span class="eyebrow">دخول مرخّص</span>
+      <h1>اكتب كود <span class="gold">الدخول</span></h1>
+      <p class="lead">الكود بيوصلك بعد تأكيد الدفع، ويفتح المنصة على الجهاز اللي بتستخدمه.</p>
+      <form class="lock-form" id="lockForm" novalidate>
+        <input id="lockCode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BAC-XXXX-XXXX" aria-label="كود الدخول">
+        <button class="btn primary big" type="submit">دخول</button>
+      </form>
+      <p class="lock-err" id="lockErr" role="alert" hidden></p>
+      <p class="lock-foot">من غير كود صحيح مفيش بحث ولا عرض تقديمي.</p>
+    </div>
+  </section>
+
   <!-- ================= HOME ================= -->
-  <section class="screen active" id="screen-home">
+  <section class="screen" id="screen-home">
     <div class="hero">
       <span class="eyebrow">النشاط التعليمي · المشروع البحثي</span>
       <h1>بحثك كامل،<br><span class="gold">جاهز للطباعة في دقايق.</span></h1>
@@ -625,6 +666,9 @@ a{color:var(--gold2)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+window.__K=["006e3340e53e45bcd57f094f1a262a21940130e04e17bbe9438eaf1a02bc1493", "da19d3fc8089f4f75c8d8283c63bf7c40730cf73e4fa734398c10d9ca700c0ee", "2837baa5e78047fa5c82bc47c36b22021a207db88f49b1d65ea93e6955c9d39f", "f8ec6572189d8b447a8c47f0ee18d003a2cca1463a351b27e27d545c6f893f31", "9fd75f7eb2489ef5c60d33a869667b3b27f25fe96cd8c19745a06bc1e3a2e5ed", "c0758b12d01bdaaa35edbcd861ea681efd0608554f26c60c697207d44675fb59", "a6604b7d222d76b05a6ca6f97bac902e7a2b1b0ad3c29cb62615929219276154", "f8e84f9fee24417ecff26362e4e93c7d56a2b45f0c03627af71447f6f6e45926", "6cad5939cae39af24e30f2c2189567b538f9ffb284121a58085924b844aeeb37", "f2528bc9bef29f3756139729855377d409acdc19896810f22a33c1f0477032be", "b3618a50dd868d670c7bd23bc5e341ea786663f5fdd179866038b47659949b0b", "8214d60e82b1940797b57a5397eb7a7a5ea0a8751c6183202a502479d77e402a", "c67ca2eec98b68793051716e9eab0a4e2a511432cc2a2c365b63d6822d7385ce", "1d27b5fa8655292361534d26318c1bc51cddca9b4a279b9a7617b6ff5ec2fef4", "f5c475ccfcebf818b5d45a5f08c4fb4853725888ef35bd02dfbf85171746fbd8", "af0a9021ffbea9cb91c25b7787416d0596814148838e79f7e8991432c00d1dbc", "a01e40a6e119c39ca4aa19e2be303517c1658299bc22233709db7355628e5cb0", "f9bbe1f6cbbf136314144ffff20b5cc01b0e57d491d229b802a3ad9dc30edfbe", "b43e52216878b21a83a2dc06ffb969c0fcf96a63716ffe70310e97d0e3cb8d74", "713ca986a3e747986113127973077f8816edbe03ff7805b8a8f75fdeaba97773", "2b278e07ce04258e0e727905b6ad2531ead05678ff9f5894e4f47a7bbf8922b7", "3ee60ae6f07bbe867e2eab4d33e3c88abfcaa34418c4602b3ffa744275f6031e", "efdcd2402a43c9735312214f427cff85c22f8bfbde1cdefb1cbb5fe63ff3f22f", "22491193d3227b4f6c60acf7369d17a06f20866ff7905da98fcbba71e7de6b70", "e35681f2d84114c9048b75fb55a1ed9793006c861274094673866f8adc26bb7f"];window.__KE="2027-06-30";
+</script>
 <script>
 /* بيانات المواد — ١: اللغة العربية + اللغة الأجنبية الأولى */
 window.SUBJECTS = [];
@@ -1360,6 +1404,111 @@ window.SUBJECTS.push(
   const topic = id => { for(const s of window.SUBJECTS){ const t = s.topics.find(t => t.id === id); if(t) return {subject: s, topic: t}; } return null; };
 
 
+  /* ---------- قفل بكود الدخول ---------- */
+  const LKEY = 'ms_license_v1';
+
+  function normCode(s){
+    return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+  function sha256hex(str){
+    const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const bytes = [];
+    for(let i = 0; i < str.length; i++){
+      const c = str.charCodeAt(i);
+      if(c < 128) bytes.push(c);
+      else if(c < 2048){ bytes.push(192 | (c >> 6), 128 | (c & 63)); }
+      else { bytes.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63)); }
+    }
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while(bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0,0,0,0,(bitLen >>> 24) & 255,(bitLen >>> 16) & 255,(bitLen >>> 8) & 255,bitLen & 255);
+    const W = new Array(64);
+    const rr = (n, x) => (x >>> n) | (x << (32 - n));
+    for(let off = 0; off < bytes.length; off += 64){
+      for(let i = 0; i < 16; i++) W[i] = (bytes[off+i*4]<<24) | (bytes[off+i*4+1]<<16) | (bytes[off+i*4+2]<<8) | bytes[off+i*4+3];
+      for(let i = 16; i < 64; i++){
+        const s0 = rr(7,W[i-15]) ^ rr(18,W[i-15]) ^ (W[i-15] >>> 3);
+        const s1 = rr(17,W[i-2]) ^ rr(19,W[i-2]) ^ (W[i-2] >>> 10);
+        W[i] = (W[i-16] + s0 + W[i-7] + s1) | 0;
+      }
+      let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for(let i = 0; i < 64; i++){
+        const S1 = rr(6,e) ^ rr(11,e) ^ rr(25,e);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) | 0;
+        const S0 = rr(2,a) ^ rr(13,a) ^ rr(22,a);
+        const mj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + mj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0;
+        d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0]+a)|0; H[1] = (H[1]+b)|0; H[2] = (H[2]+c)|0; H[3] = (H[3]+d)|0;
+      H[4] = (H[4]+e)|0; H[5] = (H[5]+f)|0; H[6] = (H[6]+g)|0; H[7] = (H[7]+h)|0;
+    }
+    return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+  function licExpired(){
+    const e = window.__KE;
+    if(!e) return false;
+    return new Date().toISOString().slice(0, 10) > e;
+  }
+  function codeValid(hash){
+    const list = (window.__K || []).map(x => String(x).toLowerCase());
+    return list.indexOf(String(hash || '').toLowerCase()) >= 0;
+  }
+  function isUnlocked(){
+    if(licExpired()) return false;
+    try{
+      const raw = localStorage.getItem(LKEY);
+      if(!raw) return false;
+      const o = JSON.parse(raw);
+      return !!(o && codeValid(o.h));
+    }catch(e){ return false; }
+  }
+  function unlock(hash){
+    try{ localStorage.setItem(LKEY, JSON.stringify({h: hash, d: new Date().toISOString()})); }catch(e){}
+  }
+  function lockMsg(text){
+    const el = $('#lockErr');
+    if(!el) return;
+    if(!text){ el.hidden = true; el.textContent = ''; return; }
+    el.textContent = text;
+    el.hidden = false;
+  }
+  function tryCode(raw){
+    const val = normCode(raw);
+    if(val.length < 8) return { ok: false, msg: 'اكتب الكود كامل.' };
+    if(licExpired()) return { ok: false, msg: 'النسخة دي انتهت صلاحيتها. اطلب كود جديد.' };
+    const h = sha256hex(val);
+    if(!codeValid(h)) return { ok: false, msg: 'الكود مش صح. راجع الحروف والأرقام وجرب تاني.' };
+    unlock(h);
+    return { ok: true, hash: h };
+  }
+  function bindLock(){
+    const f = $('#lockForm');
+    if(!f || f.dataset.bound) return;
+    f.dataset.bound = '1';
+    f.addEventListener('submit', ev => {
+      ev.preventDefault();
+      lockMsg('');
+      const res = tryCode($('#lockCode').value);
+      if(!res.ok){ lockMsg(res.msg); return; }
+      startApp();
+      if(!bootFromHash()) show('screen-home');
+    });
+    const inp = $('#lockCode');
+    if(inp) inp.addEventListener('input', () => lockMsg(''));
+  }
+
   /* ---------- مشاركة/فتح مشروع من لينك ---------- */
   function b64enc(str){
     const bytes = new TextEncoder().encode(str);
@@ -1423,6 +1572,7 @@ window.SUBJECTS.push(
 
   /* ---------- screens ---------- */
   function show(id){
+    if(id !== 'screen-lock' && !isUnlocked()) id = 'screen-lock';
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
     window.scrollTo({top: 0, behavior: 'instant' in window ? 'instant' : 'auto'});
   }
@@ -1765,6 +1915,18 @@ window.SUBJECTS.push(
   }
 
   function boot(){
+    bindLock();
+    const k = (new URLSearchParams(location.search)).get('k');
+    if(!isUnlocked() && k && tryCode(k).ok){
+      startApp();
+      if(!bootFromHash()) show('screen-home');
+      return;
+    }
+    if(!isUnlocked()){ show('screen-lock'); return; }
+    startApp();
+  }
+
+  function startApp(){
     bind();
     renderChips(); renderTopics();
     try{
@@ -1793,6 +1955,7 @@ window.SUBJECTS.push(
   }
 
   function bootFromHash(){
+    if(!isUnlocked()) return false;
     const obj = readHash();
     if(!obj) return false;
     if(!applyPayload(obj)) return false;
