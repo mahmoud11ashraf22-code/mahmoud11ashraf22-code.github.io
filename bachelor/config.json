@@ -1,5 +1,5 @@
 {
- "brand": "MAHMOUD STUDY",
+ "brand": "BAC HERO",
  "credit": "من تطوير محمود أشرف",
  "price": {
   "single": 30,
@@ -15,5 +15,5 @@
   15,
   17
  ],
- "maintenance": true
+ "maintenance": false
 }
