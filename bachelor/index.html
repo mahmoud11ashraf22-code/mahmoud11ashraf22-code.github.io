@@ -827,6 +827,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
 
     <div class="actionbar">
       <button class="btn primary" id="pdfBtn" type="button">حفظ PDF</button>
+      <button class="btn ghost" id="wordBtn" type="button">تحميل Word</button>
       <button class="btn ghost" id="copyBtn" type="button">نسخ البحث</button>
       <button class="btn ghost" id="linkBtn" type="button">نسخ اللينك</button>
       <button class="btn ghost" id="newBtn" type="button">مشروع جديد</button>
@@ -1167,6 +1168,8 @@ window.SUBJECTS.push(
     {n:'السادسة', d:'الثلاثاء ١٦ مارس ٢٠٢٧', task:'إعداد العرض النهائي، مراجعة التوثيق، الاستعداد للتسليم', out:'عرض جاهز + توثيق مكتمل'}
   ];
   const FINAL_DAY = 'الاثنين ٢٩ مارس ٢٠٢٧';
+  const ROLES = ['منسّق الفريق وتجميع المسودة', 'الباحث في المصادر والتوثيق', 'المنفّذ للجانب العملي وتحليل النتائج', 'المراجع اللغوي وإعداد العرض', 'المسؤول عن العرض والمناقشة'];
+  const roleOf = i => ROLES[i % ROLES.length];
 
   function scaffoldSections(ctx){
     const t = ctx.topic, subj = ctx.subject.name;
@@ -1282,6 +1285,18 @@ window.SUBJECTS.push(
         'فقرة مكتوبة + شرح شفهي في جلسة العرض'
       ]));
 
+    /* الخطة البحثية */
+    H2('الخطة البحثية', 'plan');
+    P('قبل الكتابة وضعنا خطة مكتوبة تحدد ما نريد الوصول إليه وكيف نصل، وهي نفسها ما راجعناه مع المشرف في الجلسة الثانية ثم عدّلناه بعد ملاحظاته. والخطة ليست ورقة إضافية في البحث، بل هي ما يفسر لماذا اختيرت كل خطوة فيه.');
+    if(t.main_question) P('السؤال الرئيسي للبحث: «' + t.main_question + '»');
+    UL((t.questions || []).map((q, i) => 'السؤال الفرعي ' + an(i + 1) + ': ' + q));
+    TAB(['عنصر الخطة', 'التفصيل'], [
+      ['أداة البحث', t.method_type || 'تحليل مادة معرفية'],
+      ['المصادر المزمعة', (t.sources || []).slice(0, 4).map(s => s.author + ' — ' + s.title).join(' / ')],
+      ['الجلسات', 'ست جلسات إشرافية من ٨ ديسمبر ٢٠٢٦ إلى ١٦ مارس ٢٠٢٧، والعرض النهائي ' + FINAL_DAY],
+      ['المخرج النهائي', 'تقرير بحثي + بحث فردي لكل طالب + عرض تقديمي']
+    ]);
+
     /* الإطار المفاهيمي */
     H2('الإطار المفاهيمي', 'frame');
     P('قبل الدخول في المحاور، من المفيد تحديد المصطلحات التي يتكرر ذكرها في البحث، حتى لا يختلف فهمها بين القارئ والكاتب. ويدور هذا البحث حول مفاهيم ' + joinAr(t.keywords || []) + '، وقد حرصنا على استخدام كل مصطلح بمعناه العلمي المعروف في مادة ' + ctx.subject.name + '، لا بمعناه الدارج في الحديث اليومي.');
@@ -1394,6 +1409,8 @@ window.SUBJECTS.push(
       'المرحلة الخامسة (٢٠٪): المنتج النهائي والعرض أمام الفصل والتسليم والتأمل في التعلم.'
     ]);
     P('ودرجة المشروع ١٥ درجة من ١٠٠ داخل سجل الأداءات والتقييمات، ودرجته لا تُخصم من درجة الامتحان التحريري. وإنجاز ٦٠٪ من الأداءات والتقييمات شرط لدخول امتحان الفرصة الأولى. وطلاب الدمج والمكفوفين لا تُحتسب لهم درجة المشروع وتُوزَّع على بقية سجل الأداءات.');
+    H2('إخلاء مسؤولية', 'disc');
+    P('هذا التقرير أُعدّ بمساعدة منصة تنظيم وكتابة، وهي ليست جهة معتمدة من وزارة التربية والتعليم. وعدد الصفحات وحد الكلمات وبنية التقرير قيم افتراضية مبنية على تعليمات متداولة للمدارس، فتراجع مع معلم المادة قبل التسليم، وتُعتمد تعليمات مدرستك عند الاختلاف.');
     return b;
   }
 
@@ -1499,13 +1516,16 @@ window.SUBJECTS.push(
   function buildPapers(ctx){
     const t = ctx.topic, secs = topicSections(ctx), out = [];
     const n = ctx.count;
+    const qs = (t.questions || []);
     for(let i = 0; i < n; i++){
       const sec = secs[i % secs.length];
       const nextSec = secs[(i+1) % secs.length];
+      const subQ = qs.length ? qs[i % qs.length] : '';
       const name = (ctx.form.students || [])[i] && (ctx.form.students[i] || '').trim() ? ctx.form.students[i].trim() : DOTS;
       out.push({
-        kind:'explain', student: name, part: sec.title,
+        kind:'explain', student: name, part: sec.title, role: roleOf(i), question: subQ,
         paragraphs: [
+          subQ ? ('سؤالي الفرعي في هذا البحث هو: «' + subQ + '»، ودوري داخل الفريق: ' + roleOf(i) + '.') : '',
           'في هذا الجزء من البحث تناولتُ محور «' + sec.title + '»، وأحاول هنا أن أشرحه بلغتي كما فهمته من المصادر، لا أن أنقل كلامها.',
           (sec.paragraphs || [])[0] || '',
           (sec.paragraphs || [])[1] || '',
@@ -1567,7 +1587,7 @@ window.SUBJECTS.push(
     return L.join('\n');
   }
 
-  window.ENGINE = {makeCtx, buildResearch, buildSlides, buildPapers, buildSite, plainText, an, esc, wc, DOTS, TEACHER, fmtDate};
+  window.ENGINE = {makeCtx, buildResearch, buildSlides, buildPapers, buildSite, plainText, an, esc, wc, DOTS, TEACHER, fmtDate, roleOf, SESSIONS, FINAL_DAY};
 })();
 
 </script>
@@ -1648,27 +1668,27 @@ window.SUBJECTS.push(
   function renderSubjectGrid(){
     const g = $('#subjectGrid');
     if(!g) return;
-    const list = window.SUBJECTS || [];
+    const list = (window.SUBJECTS || []).filter(s => !manifestOf(s.id) || manifestOf(s.id).visible !== false);
     g.innerHTML = list.map((s, i) => {
       const m = manifestOf(s.id) || {};
       const count = (s.topics && s.topics.length) ? s.topics.length : ((m.topics || []).length);
-      const official = s.badge === 'official' || OFFICIAL[s.id];
+      const badge = s.badge === 'guide' ? 'من دليل المعلم' : ((s.badge === 'official' || OFFICIAL[s.id]) ? 'رسمية' : '');
       return '<button type="button" class="subj-card" data-sub="' + s.id + '" style="--i:' + i + '">' +
         '<span class="subj-ico">' + esc(s.icon || letterOf(s.name)) + '</span>' +
         '<span class="subj-main"><b>' + esc(s.name) + '</b><small>' + esc(s.desc || '') + '</small></span>' +
         '<span class="subj-side"><span class="subj-count">' + an(count) + ' موضوع</span>' +
-        (official ? '<span class="tag off">رسمية</span>' : '') + '</span>' +
+        (badge ? '<span class="tag off">' + esc(badge) + '</span>' : '') + '</span>' +
         '</button>';
     }).join('');
     const c = $('#subjCount');
-    if(c) c.textContent = an(list.length) + ' مادة · ' + an(list.reduce((n, s) => n + ((s.topics && s.topics.length) || ((manifestOf(s.id) || {}).topics || []).length), 0)) + ' موضوع';
+    if(c) c.textContent = an(list.length) + ' مواد · ' + an(list.reduce((n, s) => n + ((s.topics && s.topics.length) || ((manifestOf(s.id) || {}).topics || []).length), 0)) + ' موضوع · باقي المواد بنضيفها لما توصلنا قوائم مشروعاتها الرسمية';
   }
 
   function openSubjectScreen(id){
     state.subjectId = id; state.topicId = null;
     const s = subjById(id) || {};
     const kick = $('#subjKicker'), tt = $('#subjTitle');
-    if(kick) kick.textContent = (s.badge === 'official' || OFFICIAL[id]) ? 'قائمة رسمية' : 'أفكار بحثية';
+    if(kick) kick.textContent = s.badge === 'guide' ? 'من دليل المعلم' : ((s.badge === 'official' || OFFICIAL[id]) ? 'قائمة رسمية' : 'أفكار بحثية');
     if(tt) tt.textContent = s.name || '';
     renderTopics();
     show('screen-topics');
@@ -1685,7 +1705,8 @@ window.SUBJECTS.push(
   function route(){
     const r = parseRoute();
     if(r.name === 'subject'){
-      if(!manifestOf(r.id)){ location.hash = '#/'; return Promise.resolve(); }
+      const mm = manifestOf(r.id);
+      if(!mm || mm.visible === false){ location.hash = '#/'; return Promise.resolve(); }
       return ensureSubject(r.id).then(() => { openSubjectScreen(r.id); });
     }
     if(r.name === 'project') return ensureManifest().then(() => bootFromHash()).then(ok => { if(!ok) show('screen-home'); });
@@ -2135,6 +2156,7 @@ window.SUBJECTS.push(
       '<button type="button" class="topic' + (t.id === state.topicId ? ' on' : '') + '" data-topic="' + t.id + '" style="--i:' + i + '">' +
         '<span class="tt">' + esc(t.title) + '</span>' +
         (t.unit ? '<span class="unit">الوحدة: ' + esc(t.unit) + '</span>' : '') +
+        (t.variables ? '<span class="unit">المتغير المستقل: ' + esc(t.variables.independent) + ' · المتغير التابع: ' + esc(t.variables.dependent) + '</span>' : '') +
         '<span class="ts">' + esc(t.summary) + '</span>' +
         '<span class="tfoot"><span class="tag">' + esc(t.method_type || s.name) + '</span>' +
           ((s.badge === 'official' || OFFICIAL[s.id]) ? '<span class="tag off">القائمة الرسمية</span>' : '') +
@@ -2267,6 +2289,7 @@ window.SUBJECTS.push(
         '</div>' +
         '<div class="who">' +
           '<div><b>إعداد الطلاب:</b> ' + esc(c.teamList || (c.count === 1 ? DOTS : 'فريق من ' + an(c.count) + ' طلاب')) + '</div>' +
+          '<div><b>أدوار المجموعة:</b> ' + (c.form.students || ['']).map((n, i) => ((n && n.trim()) ? n.trim() : 'الطالب ' + an(i + 1)) + ' — ' + E.roleOf(i)).join(' · ') + '</div>' +
           '<div><b>اسم المعلم / المشرف:</b> ' + esc(c.teacher) + '</div>' +
           (c.group ? '<div><b>اسم المجموعة:</b> ' + esc(c.group) + '</div>' : '') +
           '<div><b>رقم الفصل:</b> ' + esc(c.classNo) + '</div>' +
@@ -2280,7 +2303,7 @@ window.SUBJECTS.push(
         '<div class="head-line"><span>' + esc(c.topic.title) + '</span><span>' + esc(c.subject.name) + '</span></div>' +
         '<h2>المحتويات</h2>' +
         '<ul class="toc-list">' + r.toc.map(x => '<li><b>' + esc(x.title) + '</b><span>' + an(x.page) + '</span></li>').join('') + '</ul>' +
-        '<p style="margin-top:16px;font-size:12px;color:#6b6355">عدد صفحات هذا البحث ' + an(r.totalPages) + ' صفحة، وعدد كلماته نحو ' + an(Math.round(words / 50) * 50) + ' كلمة (الهدف الموصى به في تعليمات المدارس من ٣٠٠٠ إلى ٥٠٠٠ كلمة). وأوراق الطلاب تأتي بعد البحث في ملف منفصل عند الطباعة، وكل طالب مسؤول عن ورقتيه.</p>' +
+        '<p style="margin-top:16px;font-size:12px;color:#6b6355">عدد صفحات هذا البحث ' + an(r.totalPages) + ' صفحة، وعدد كلماته نحو ' + an(Math.round(words / 50) * 50) + ' كلمة ' + (words < 3000 ? '— أقل من النطاق المتداول (٣٠٠٠–٥٠٠٠ كلمة)، فزد الصفحات أو المحاور. ' : (words > 5000 ? '— أكثر من النطاق المتداول (٣٠٠٠–٥٠٠٠ كلمة)، فقلّل الصفحات. ' : '— داخل النطاق المتداول (٣٠٠٠–٥٠٠٠ كلمة). ')) + 'والقيم افتراضية، راجع تعليمات مدرستك. وأوراق الطلاب تأتي بعد البحث في ملف منفصل عند الطباعة، وكل طالب مسؤول عن ورقتيه.</p>' +
         '<div class="page-no">٢ — من تطوير محمود أشرف</div>' +
       '</div>';
 
@@ -2373,6 +2396,26 @@ window.SUBJECTS.push(
   }
 
   /* ---------- print / copy ---------- */
+  function exportWord(){
+    const body = $('#researchBody');
+    if(!body) return;
+    const title = (state.project && state.project.ctx.topic.title) || 'بحث';
+    const html = '<html dir="rtl" lang="ar"><head><meta charset="utf-8">' +
+      '<style>@page{size:A4;margin:2cm} body{font-family:"Times New Roman",Arial,sans-serif;direction:rtl;font-size:13px;line-height:1.9;color:#111}' +
+      'h2{font-size:16px;margin:14px 0 6px} h3{font-size:13.5px;margin:10px 0 4px} p{margin:0 0 8px;text-align:justify}' +
+      'ul{margin:0 0 10px 0;padding-right:18px} li{margin-bottom:4px} table{width:100%;border-collapse:collapse;margin:8px 0}' +
+      'td,th{border:1px solid #888;padding:5px;font-size:11.5px;text-align:right} .page-no{display:none} .sheet{page-break-after:always}</style></head><body>' +
+      body.innerHTML + '</body></html>';
+    const blob = new Blob(['\ufeff' + html], {type: 'application/msword;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = title.replace(/[\\/:*?"<>|]/g, '') + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('اتنزّل ملف Word — تقدر تعدّله وتطبعه على A4');
+  }
+
   function printView(){
     const view = state.view;
     const style = document.createElement('style');
@@ -2418,6 +2461,7 @@ window.SUBJECTS.push(
     $('#newProject').addEventListener('click', newProject);
     $('#newBtn').addEventListener('click', newProject);
     $('#pdfBtn').addEventListener('click', printView);
+    const wb = $('#wordBtn'); if(wb) wb.addEventListener('click', exportWord);
     $('#copyBtn').addEventListener('click', copyResearch);
     $('#linkBtn').addEventListener('click', () => {
       const url = projectLink();
