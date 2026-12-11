@@ -538,9 +538,9 @@ a{color:var(--gold2)}
 @media (max-width:560px){.price-pill{font-size:10.5px;padding:4px 9px}}
 
 /* ================= حركة وانتقالات ================= */
-@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
-.screen.anim{animation:screenIn .26s cubic-bezier(.2,.8,.2,1) both}
+.screen.anim{animation:screenIn .26s cubic-bezier(.2,.8,.2,1) backwards}
 .subj-card,.topic{animation:cardIn .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
 .feature,.sys-item{animation:cardIn .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
 .stats{display:flex;gap:8px;margin:16px 0 4px}
@@ -573,6 +573,19 @@ a{color:var(--gold2)}
 .topbar{flex-wrap:nowrap;gap:8px;overflow:hidden}
 .topbar .price-pill{max-width:52vw;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:420px){.topbar .pill.hide-sm{display:none}}
+
+
+/* شاشة «قريبًا» */
+.maint{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#121826 0%,#07090d 60%,#05070a 100%);padding:24px}
+.maint[hidden]{display:none}
+.maint-in{text-align:center;max-width:340px}
+.brand-mark.big{width:64px;height:64px;font-size:30px;border-radius:20px;display:grid;place-items:center;margin:0 auto 18px;background:linear-gradient(180deg,rgba(217,180,91,.28),rgba(217,180,91,.08));border:1px solid var(--line);color:var(--gold2);font-weight:900}
+.maint-brand{display:block;font-size:15px;letter-spacing:3px;color:var(--gold2);margin-bottom:10px}
+.maint-line{margin:0;font-size:19px;font-weight:700;color:var(--ink);line-height:1.7}
+.maint-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:22px;animation:pulse2 1.8s ease-in-out infinite}
+@keyframes pulse2{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!important}
+@media (prefers-reduced-motion: reduce){.maint-dot{animation:none;opacity:1}}
 
 </style>
 </head>
@@ -704,7 +717,7 @@ a{color:var(--gold2)}
         <div class="sys-item"><b>٦ جلسات + عرض نهائي</b><small>من ٨ ديسمبر ٢٠٢٦ إلى العرض والتسليم في ٢٩ مارس ٢٠٢٧، داخل اليوم الدراسي وضمن نصاب المعلم.</small></div>
         <div class="sys-item"><b>التقييم ٥ مراحل × ٢٠٪</b><small>المشروع ١٥ درجة من ١٠٠ داخل سجل الأداءات، ودرجته لا تُخصم من الامتحان التحريري، وإنجاز ٦٠٪ شرط لدخول الفرصة الأولى.</small></div>
         <div class="sys-item"><b>تقييم فردي</b><small>كل طالب مسؤول عن الجزء الذي شارك فيه ويشرحه بنفسه، والغياب عن جلسة يؤثر على الدرجة.</small></div>
-        <div class="sys-item"><b>الأفكار مقترحة</b><small>أفكار المنصة ليست قائمة الوزارة الرسمية؛ الوزارة تنشر ١٠ أفكار لكل مادة داخل دليل المعلم، فاختر فكرتنا أو فكرة معلمك.</small></div>
+        <div class="sys-item"><b>أفكار بحثية</b><small>كل مادة فيها ١٠ أفكار بحثية جاهزة بسؤال رئيسي وأسئلة فرعية وأداة تنفيذ.</small></div>
       </div>
       <p class="hint">المنصة أداة تنظيم وكتابة، وليست معتمدة من وزارة التربية والتعليم. استخدم أدوات الذكاء الاصطناعي بحدود، وتحقق بنفسك من كل معلومة ومصدر قبل التسليم.</p>
     </div>
@@ -820,6 +833,14 @@ a{color:var(--gold2)}
 
 </main>
 
+<div class="maint" id="maint" hidden>
+  <div class="maint-in">
+    <span class="brand-mark big">م</span>
+    <b class="maint-brand">MAHMOUD STUDY</b>
+    <p class="maint-line">منصة المشروعات البحثية — قريبًا</p>
+    <span class="maint-dot"></span>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1581,6 +1602,7 @@ window.SUBJECTS.push(
         if(+c.price.count) CFG.price.count = +c.price.count;
       }
       if(c && Array.isArray(c.pages) && c.pages.length) window.__PAGES = c.pages;
+      CFG.maintenance = !!(c && c.maintenance);
       try{
         PRICES.single = CFG.price.single; PRICES.bundle = CFG.price.bundle; PRICES.count = CFG.price.count;
       }catch(e){}
@@ -1633,7 +1655,7 @@ window.SUBJECTS.push(
         '<span class="subj-ico">' + esc(s.icon || letterOf(s.name)) + '</span>' +
         '<span class="subj-main"><b>' + esc(s.name) + '</b><small>' + esc(s.desc || '') + '</small></span>' +
         '<span class="subj-side"><span class="subj-count">' + an(count) + ' موضوع</span>' +
-        (official ? '<span class="tag off">رسمية</span>' : '<span class="tag sug">مقترحة</span>') + '</span>' +
+        (official ? '<span class="tag off">رسمية</span>' : '') + '</span>' +
         '</button>';
     }).join('');
     const c = $('#subjCount');
@@ -1644,7 +1666,7 @@ window.SUBJECTS.push(
     state.subjectId = id; state.topicId = null;
     const s = subjById(id) || {};
     const kick = $('#subjKicker'), tt = $('#subjTitle');
-    if(kick) kick.textContent = (s.badge === 'official' || OFFICIAL[id]) ? 'قائمة رسمية' : 'أفكار مقترحة';
+    if(kick) kick.textContent = (s.badge === 'official' || OFFICIAL[id]) ? 'قائمة رسمية' : 'أفكار بحثية';
     if(tt) tt.textContent = s.name || '';
     renderTopics();
     show('screen-topics');
@@ -1683,6 +1705,8 @@ window.SUBJECTS.push(
     el.classList.remove('anim');
     void el.offsetWidth;
     el.classList.add('anim');
+    clearTimeout(el.__animT);
+    el.__animT = setTimeout(() => el.classList.remove('anim'), 340);
   }
   function countUp(){
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2110,14 +2134,14 @@ window.SUBJECTS.push(
         '<span class="tt">' + esc(t.title) + '</span>' +
         '<span class="ts">' + esc(t.summary) + '</span>' +
         '<span class="tfoot"><span class="tag">' + esc(t.method_type || s.name) + '</span>' +
-          ((s.badge === 'official' || OFFICIAL[s.id]) ? '<span class="tag off">القائمة الرسمية</span>' : '<span class="tag sug">مقترحة</span>') +
+          ((s.badge === 'official' || OFFICIAL[s.id]) ? '<span class="tag off">القائمة الرسمية</span>' : '') +
           '<span class="price">' + money(CFG.price.single) + '</span>' +
           '<span class="pick">✓ مختارة</span></span>' +
       '</button>').join('');
     const note = $('#topicNote');
     if(note) note.textContent = (s.badge === 'official' || OFFICIAL[s.id])
-      ? 'الطالب يدرس ٣ مواد إجبارية (العربية · اللغة الأجنبية الأولى · التاريخ المصري) + مادة تخصصية. عناوين وأسئلة العربي هنا من القائمة الرسمية للوزارة بالترتيب، وباقي المواد أفكار مقترحة.'
-      : 'الطالب يدرس ٣ مواد إجبارية (العربية · اللغة الأجنبية الأولى · التاريخ المصري) + مادة تخصصية. الأفكار هنا مقترحة من المنصة، والقائمة الرسمية للمادة دي مش منشورة — اختر فكرتنا أو فكرة معلمك.';
+      ? 'عناوين وأسئلة المادة دي من القائمة الرسمية للوزارة بالترتيب.'
+      : 'اختر الفكرة اللي تناسبك — كل موضوع جاهز ببحث كامل وأوراق طلاب وعرض تقديمي.';
     const picked = state.topicId && topic(state.topicId);
     $('#pickedTopic').textContent = picked ? picked.topic.title : 'لسه مختارتش';
     $('#toFormBtn').disabled = !picked;
@@ -2472,6 +2496,12 @@ window.SUBJECTS.push(
     bindScroll();
     const k = (new URLSearchParams(location.search)).get('k');
     Promise.all([loadConfig(), ensureManifest()]).then(() => {
+      if(CFG.maintenance && location.pathname.indexOf('/admin') === -1){
+        const m = $('#maint');
+        if(m) m.hidden = false;
+        document.body.classList.add('maint-on');
+        return;
+      }
       renderSubjectGrid();
       countUp();
       if(!hasAccess() && k && tryCode(k).ok){ startApp(); return route(); }
