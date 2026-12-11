@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>إكس أو — محمود أشرف</title>
+<meta name="description" content="لعبة إكس أو ضد الكمبيوتر بثلاث مستويات صعوبة.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--gold2:#b9924a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:14px;overflow-x:hidden}
+.wrap{width:100%;max-width:420px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:22px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.7;margin-bottom:12px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.lv button{background:#15151a;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:10px 3px;font-family:inherit;font-size:12.5px;cursor:pointer}
+.lv button.on{background:linear-gradient(180deg,#2a2418,#1c1810);border-color:var(--gold2);color:var(--gold);font-weight:700}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sc{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:13px;padding:8px 4px;text-align:center}
+.sc i{display:block;font-size:10px;color:var(--mut);font-style:normal;margin-bottom:2px}
+.sc b{font-size:16px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.cell{aspect-ratio:1/1;border-radius:16px;border:1px solid #34343d;background:linear-gradient(160deg,#20202a,#14141a);
+  display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;cursor:pointer;transition:.15s;font-family:inherit;color:var(--txt)}
+.cell:active{transform:scale(.97)}
+.cell.x{color:var(--gold);border-color:var(--gold2);background:linear-gradient(160deg,#2a2418,#191510)}
+.cell.o{color:#9fd0c0;border-color:#3d6b5e;background:linear-gradient(160deg,#16241f,#0f1a16)}
+.cell.win{box-shadow:0 0 0 2px rgba(230,192,122,.7) inset;animation:pop .4s}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.status{text-align:center;font-size:14px;color:var(--mut);min-height:22px;margin-bottom:10px}
+.status b{color:var(--gold)}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600;font-size:14px;margin-top:8px}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:14px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:20px}
+  .cell{font-size:34px;border-radius:13px}
+  .board{gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">إكس أو</div></div>
+  <h1>إكس <span>أو</span></h1>
+  <p class="sub">إنت X والكمبيوتر O. كوّن ٣ في صف واحد قبل ما يكوّن هو.</p>
+
+  <div class="lv">
+    <button data-lv="1" class="on">سهل</button>
+    <button data-lv="2">متوسط</button>
+    <button data-lv="3">صعب</button>
+  </div>
+
+  <div class="score">
+    <div class="sc"><i>إنت</i><b id="sw">٠</b></div>
+    <div class="sc"><i>تعادل</i><b id="sd">٠</b></div>
+    <div class="sc"><i>الكمبيوتر</i><b id="sl">٠</b></div>
+  </div>
+
+  <div class="board" id="board"></div>
+  <div class="status" id="status">دورك — دوس على أي خانة</div>
+  <button class="btn" id="again">جولة جديدة</button>
+  <button class="btn ghost" id="resetScore">صفّر النتايج</button>
+  <div class="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+
+<script>
+(function(){
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return AR[+c]||c}).join('')}
+  var boardEl=document.getElementById('board'),statusEl=document.getElementById('status');
+  var swEl=document.getElementById('sw'),sdEl=document.getElementById('sd'),slEl=document.getElementById('sl');
+  var b,human='X',cpu='O',turn='X',over=false,level=1;
+  var wins=0,draws=0,losses=0;
+  var LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+  function newRound(){
+    b=['','','','','','','','',''];
+    turn='X';over=false;
+    statusEl.innerHTML='دورك — دوس على أي خانة';
+    render();
+  }
+  function render(winLine){
+    boardEl.innerHTML='';
+    b.forEach(function(v,i){
+      var c=document.createElement('button');
+      c.className='cell'+(v==='X'?' x':v==='O'?' o':'');
+      c.type='button';c.textContent=v==='X'?'✕':v==='O'?'◯':'';
+      if(winLine&&winLine.indexOf(i)>=0)c.classList.add('win');
+      if(!v&&!over&&turn==='X')c.addEventListener('click',function(){play(i)});
+      boardEl.appendChild(c);
+    });
+  }
+  function winner(bd){
+    for(var i=0;i<LINES.length;i++){
+      var l=LINES[i];
+      if(bd[l[0]]&&bd[l[0]]===bd[l[1]]&&bd[l[1]]===bd[l[2]])return {p:bd[l[0]],line:l};
+    }
+    return bd.indexOf('')<0?{p:'draw',line:null}:null;
+  }
+  function play(i){
+    if(over||b[i]||turn!=='X')return;
+    b[i]='X';
+    var w=winner(b);
+    if(w){finish(w);return}
+    turn='O';render();
+    statusEl.innerHTML='الكمبيوتر بيفكر…';
+    setTimeout(function(){
+      var mv=cpuMove();
+      if(mv>=0){b[mv]='O'}
+      var w2=winner(b);
+      if(w2){finish(w2);return}
+      turn='X';render();
+      statusEl.innerHTML='دورك';
+    },260);
+  }
+  function finish(w){
+    over=true;
+    if(w.p==='draw'){
+      draws++;sdEl.textContent=ar(draws);
+      statusEl.innerHTML='<b>تعادل</b> — جولة كويسة';
+      render();
+    }else if(w.p==='X'){
+      wins++;swEl.textContent=ar(wins);
+      statusEl.innerHTML='<b>كسبت!</b> ٣ في صف واحد';
+      render(w.line);
+    }else{
+      losses++;slEl.textContent=ar(losses);
+      statusEl.innerHTML='الكمبيوتر كسب — جرّب تاني';
+      render(w.line);
+    }
+  }
+  function empty(bd){var a=[];bd.forEach(function(v,i){if(!v)a.push(i)});return a}
+  function cpuMove(){
+    var e=empty(b);
+    if(!e.length)return -1;
+    if(level===1){
+      // mostly random, sometimes blocks
+      if(Math.random()<0.3){
+        var bl=findBlock();
+        if(bl>=0)return bl;
+      }
+      return e[Math.floor(Math.random()*e.length)];
+    }
+    if(level===2){
+      var win=findWin('O');if(win>=0)return win;
+      var blk=findBlock();if(blk>=0)return blk;
+      if(b[4]==='')return 4;
+      return e[Math.floor(Math.random()*e.length)];
+    }
+    // hard: minimax
+    var best=-Infinity,choice=e[0];
+    for(var k=0;k<e.length;k++){
+      b[e[k]]='O';
+      var sc=minimax(b,false,0);
+      b[e[k]]='';
+      if(sc>best){best=sc;choice=e[k]}
+    }
+    return choice;
+  }
+  function findWin(p){
+    for(var i=0;i<LINES.length;i++){
+      var l=LINES[i],vs=l.map(function(x){return b[x]});
+      var cnt=vs.filter(function(v){return v===p}).length;
+      var emp=vs.filter(function(v){return v===''}).length;
+      if(cnt===2&&emp===1)return l[vs.indexOf('')];
+    }
+    return -1;
+  }
+  function findBlock(){return findWin('X')}
+  function minimax(bd,maxing,depth){
+    var w=winner(bd);
+    if(w){
+      if(w.p==='O')return 10-depth;
+      if(w.p==='X')return depth-10;
+      return 0;
+    }
+    var es=empty(bd);
+    if(maxing){
+      var best=-Infinity;
+      for(var i=0;i<es.length;i++){
+        bd[es[i]]='O';
+        best=Math.max(best,minimax(bd,false,depth+1));
+        bd[es[i]]='';
+      }
+      return best;
+    }else{
+      var worst=Infinity;
+      for(var j=0;j<es.length;j++){
+        bd[es[j]]='X';
+        worst=Math.min(worst,minimax(bd,true,depth+1));
+        bd[es[j]]='';
+      }
+      return worst;
+    }
+  }
+  document.querySelectorAll('.lv button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.lv button').forEach(function(x){x.classList.remove('on')});
+      btn.classList.add('on');level=+btn.dataset.lv;newRound();
+    });
+  });
+  document.getElementById('again').addEventListener('click',newRound);
+  document.getElementById('resetScore').addEventListener('click',function(){
+    wins=draws=losses=0;swEl.textContent='٠';sdEl.textContent='٠';slEl.textContent='٠';newRound();
+  });
+  newRound();
+})();
+</script>
+</body>
+</html>
