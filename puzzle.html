@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>بازل الأرقام — محمود أشرف</title>
+<meta name="description" content="بازل أرقام بالعربي: رتّب المربعات بالترتيب في أقل عدد حركات.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--gold2:#b9924a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:14px;overflow-x:hidden}
+.wrap{width:100%;max-width:430px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:22px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.7;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.st i{display:block;font-size:10.5px;color:var(--mut);font-style:normal;margin-bottom:3px}
+.st b{font-size:17px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.board{display:grid;gap:7px;background:linear-gradient(160deg,#1b1b22,#101014);border:1px solid var(--line);border-radius:20px;padding:9px;margin-bottom:12px}
+.cell{aspect-ratio:1/1;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;
+  font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .12s,background .2s,color .2s;user-select:none}
+.cell.num{background:linear-gradient(160deg,#2a2418,#191510);border:1px solid var(--gold2);color:var(--gold)}
+.cell.num:active{transform:scale(.96)}
+.cell.good{background:linear-gradient(160deg,#1d2a1d,#141a14);border-color:#4f8a4f;color:#a9e2a9}
+.cell.empty{background:transparent;border:1px dashed #2f2f38;cursor:default}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.lv button{background:#15151a;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:11px 4px;font-family:inherit;font-size:13.5px;cursor:pointer}
+.lv button.on{background:linear-gradient(180deg,#2a2418,#1c1810);border-color:var(--gold2);color:var(--gold);font-weight:700}
+.btn{width:100%;border:0;border-radius:15px;padding:15px;font-size:15.5px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600;font-size:14px;margin-top:8px}
+.msg{position:fixed;inset:0;background:rgba(6,6,8,.86);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.msg.on{display:flex}
+.card2{width:100%;max-width:340px;background:linear-gradient(180deg,#1a1a21,#101014);border:1px solid var(--gold2);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.card2 h2{font-size:21px;margin-bottom:6px}
+.card2 h2 span{color:var(--gold)}
+.card2 p{font-size:13.5px;color:var(--mut);line-height:1.9;margin-bottom:16px}
+.big{font-size:34px;color:var(--gold);font-weight:800;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:16px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:20px}
+  .cell{font-size:22px;border-radius:11px}
+  .board{gap:6px;padding:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">بازل الأرقام</div></div>
+  <h1>بازل <span>الأرقام</span></h1>
+  <p class="sub">دوس على المربع اللي جنب الفراغ عشان تحرّكه. رتّب الأرقام من ١ لحد آخر رقم في أقل عدد حركات.</p>
+
+  <div class="lv">
+    <button data-n="3" class="on">٣ × ٣ — سهل</button>
+    <button data-n="4">٤ × ٤ — صعب</button>
+  </div>
+
+  <div class="stats">
+    <div class="st"><i>الحركات</i><b id="mv">٠</b></div>
+    <div class="st"><i>الوقت</i><b id="tm">٠:٠٠</b></div>
+    <div class="st"><i>أفضل نتيجة</i><b id="bs">—</b></div>
+  </div>
+
+  <div class="board" id="board"></div>
+  <button class="btn" id="shuffle">خلط جديد</button>
+  <button class="btn ghost" id="solve">وريني الحل (يرجّع الترتيب)</button>
+  <div class="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+
+<div class="msg" id="msg">
+  <div class="card2">
+    <h2>حلّيتها! <span>برافو</span></h2>
+    <div class="big" id="ms">٠</div>
+    <p id="mp"></p>
+    <button class="btn" id="mbtn">لعبة جديدة</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return AR[+c]||c}).join('')}
+  function clock(s){var m=Math.floor(s/60),r=s%60;return ar(m)+':'+(r<10?'٠':'')+ar(r)}
+  var boardEl=document.getElementById('board'),mvEl=document.getElementById('mv'),tmEl=document.getElementById('tm'),bsEl=document.getElementById('bs');
+  var n=3,tiles=[],moves=0,secs=0,timer=null,solved=true;
+  function bestKey(){return 'puzzle-best-'+n}
+  function showBest(){
+    var b=localStorage.getItem(bestKey());
+    bsEl.textContent=b?ar(b)+' حركة':'—';
+  }
+  function goal(){var g=[];for(var i=1;i<n*n;i++)g.push(i);g.push(0);return g}
+  function isSolved(){for(var i=0;i<tiles.length-1;i++){if(tiles[i]!==i+1)return false}return tiles[tiles.length-1]===0}
+  function draw(){
+    boardEl.style.gridTemplateColumns='repeat('+n+',1fr)';
+    boardEl.innerHTML='';
+    tiles.forEach(function(v,i){
+      var d=document.createElement('div');
+      d.className='cell '+(v===0?'empty':(v===i+1?'num good':'num'));
+      d.textContent=v===0?'':ar(v);
+      if(v!==0)d.addEventListener('click',function(){move(i)});
+      boardEl.appendChild(d);
+    });
+  }
+  function move(i){
+    if(solved)return;
+    var e=tiles.indexOf(0);
+    var r1=Math.floor(i/n),c1=i%n,r2=Math.floor(e/n),c2=e%n;
+    if(Math.abs(r1-r2)+Math.abs(c1-c2)!==1)return;
+    tiles[e]=tiles[i];tiles[i]=0;
+    moves++;mvEl.textContent=ar(moves);
+    draw();
+    if(isSolved())win();
+  }
+  function startClock(){
+    if(timer)return;
+    timer=setInterval(function(){secs++;tmEl.textContent=clock(secs)},1000);
+  }
+  function win(){
+    solved=true;clearInterval(timer);timer=null;
+    var b=parseInt(localStorage.getItem(bestKey())||'0',10);
+    var isBest=!b||moves<b;
+    if(isBest)localStorage.setItem(bestKey(),String(moves));
+    showBest();
+    document.getElementById('ms').textContent=ar(moves)+' حركة';
+    document.getElementById('mp').textContent='خلّصت البازل في '+clock(secs)+(isBest?' — دي أفضل نتيجة ليك!':' — جرّب تكسرها في حركات أقل.');
+    setTimeout(function(){document.getElementById('msg').classList.add('on')},260);
+  }
+  function shuffle(){
+    // random walk from solved keeps it always solvable
+    tiles=goal();
+    var steps=n===3?60:140;
+    var last=-1;
+    for(var s=0;s<steps;s++){
+      var e=tiles.indexOf(0);
+      var r=Math.floor(e/n),c=e%n;
+      var cand=[];
+      if(r>0)cand.push(e-n);
+      if(r<n-1)cand.push(e+n);
+      if(c>0)cand.push(e-1);
+      if(c<n-1)cand.push(e+1);
+      cand=cand.filter(function(x){return x!==last});
+      var pick=cand[Math.floor(Math.random()*cand.length)];
+      tiles[e]=tiles[pick];tiles[pick]=0;last=e;
+    }
+    if(isSolved())return shuffle();
+    moves=0;secs=0;solved=false;mvEl.textContent='٠';tmEl.textContent='٠:٠٠';
+    clearInterval(timer);timer=null;
+    document.getElementById('msg').classList.remove('on');
+    draw();startClock();
+  }
+  document.querySelectorAll('.lv button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.lv button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');n=+b.dataset.n;showBest();shuffle();
+    });
+  });
+  document.getElementById('shuffle').addEventListener('click',shuffle);
+  document.getElementById('mbtn').addEventListener('click',shuffle);
+  document.getElementById('solve').addEventListener('click',function(){
+    clearInterval(timer);timer=null;solved=true;
+    tiles=goal();draw();moves=0;mvEl.textContent='٠';
+    document.getElementById('msg').classList.remove('on');
+  });
+  showBest();shuffle();
+})();
+</script>
+</body>
+</html>
