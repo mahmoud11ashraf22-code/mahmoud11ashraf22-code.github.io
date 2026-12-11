@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>مؤقت مذاكرة — أداة من تصميم محمود أشرف</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0b0b0d;color:#f5efe2;font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
+#app{max-width:420px;margin:0 auto;padding:18px 14px 30px;text-align:center}
+h1{margin:0 0 6px;font-size:19px;letter-spacing:.04em}
+h1 span{color:#e8b96a}
+p.sub{margin:0 0 16px;font-size:12.5px;color:#a9a294;line-height:1.8}
+.modes{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+.mode{border:1px solid rgba(232,220,192,.18);background:rgba(255,255,255,.04);color:#c9c2b2;border-radius:999px;padding:8px 16px;font-size:12.5px;font-family:inherit;cursor:pointer}
+.mode.on{background:rgba(232,185,106,.16);border-color:rgba(232,185,106,.5);color:#f0c67c}
+.ringwrap{position:relative;width:250px;height:250px;margin:0 auto}
+.ringwrap svg{transform:rotate(-90deg)}
+.time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time b{font-size:44px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.time i{font-style:normal;font-size:11px;color:#8d8677;letter-spacing:.14em;margin-top:6px}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:20px}
+.btns button{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;padding:14px 26px;border-radius:14px}
+#play{background:linear-gradient(180deg,#f0c67c,#dca44a);color:#20180a;flex:1;max-width:200px}
+#reset{background:rgba(255,255,255,.06);color:#c9c2b2;border:1px solid rgba(232,220,192,.18)}
+.stats{display:flex;gap:10px;justify-content:center;margin-top:22px}
+.st{background:#101014;border:1px solid rgba(232,220,192,.14);border-radius:14px;padding:10px 18px;min-width:104px}
+.st i{display:block;font-style:normal;font-size:10.5px;color:#8d8677;letter-spacing:.06em}
+.st b{font-size:19px;color:#e8b96a}
+#hint{margin-top:18px;font-size:12px;color:#8d8677;line-height:1.9}
+#credit{text-align:center;font-size:11px;color:rgba(232,220,192,.4);margin-top:20px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>مؤقت <span>المذاكرة</span></h1>
+  <p class="sub">٢٥ دقيقة تركيز وبعدها ٥ دقايق راحة. عدّاد بسيط يساعدك تخلص اللي في إيدك.</p>
+  <div class="modes">
+    <button class="mode on" data-m="25">تركيز ٢٥</button>
+    <button class="mode" data-m="5">راحة ٥</button>
+    <button class="mode" data-m="50">طويل ٥٠</button>
+  </div>
+  <div class="ringwrap">
+    <svg width="250" height="250" viewBox="0 0 250 250">
+      <circle cx="125" cy="125" r="112" fill="none" stroke="#17171d" stroke-width="12"></circle>
+      <circle id="arc" cx="125" cy="125" r="112" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round"></circle>
+      <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d79b"></stop><stop offset="1" stop-color="#dca44a"></stop></linearGradient></defs>
+    </svg>
+    <div class="time"><b id="clock">٢٥:٠٠</b><i id="label">وقت التركيز</i></div>
+  </div>
+  <div class="btns">
+    <button id="play">ابدأ</button>
+    <button id="reset">تصفير</button>
+  </div>
+  <div class="stats">
+    <div class="st"><i>جلسات النهارده</i><b id="sessions">٠</b></div>
+    <div class="st"><i>دقايق تركيز</i><b id="mins">٠</b></div>
+  </div>
+  <div id="hint">المؤقت بيكمل شغال لو سبت الصفحة مفتوحة، والعدادات بتتحفظ على جهازك.</div>
+  <div id="credit">أداة من تصميم محمود أشرف</div>
+</div>
+<script>
+(function(){
+"use strict";
+var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function ar(n){ return String(n).split("").map(function(d){ return AR[+d]||d; }).join(""); }
+function pad(n){ return (n<10?"0":"")+n; }
+var clock=document.getElementById("clock"), label=document.getElementById("label"), arc=document.getElementById("arc");
+var playBtn=document.getElementById("play"), resetBtn=document.getElementById("reset");
+var sesEl=document.getElementById("sessions"), minEl=document.getElementById("mins");
+var total=25*60, left=total, running=false, timer=null, mode=25, focusMin=0, sessions=0;
+try{
+  var d=new Date();
+  var saved=JSON.parse(localStorage.getItem("focus_v1")||"null");
+  if(saved && saved.day===d.toDateString()){ sessions=saved.sessions||0; focusMin=saved.mins||0; }
+}catch(e){}
+function save(){
+  try{ localStorage.setItem("focus_v1", JSON.stringify({day:new Date().toDateString(), sessions:sessions, mins:focusMin})); }catch(e){}
+}
+function paint(){
+  sesEl.textContent=ar(sessions);
+  minEl.textContent=ar(focusMin);
+}
+var actx=null, sndOn=true;
+function tone(f,d,t,v){
+  if(!sndOn) return;
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type=t||"sine"; o.frequency.value=f; g.gain.value=v||0.06;
+    o.connect(g); g.connect(actx.destination);
+    var now=actx.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.0001, now+d);
+    o.start(now); o.stop(now+d+0.02);
+  }catch(e){}
+}
+function render(){
+  var m=Math.floor(left/60), s=left%60;
+  clock.textContent=ar(m)+":"+ar(pad(s));
+  document.title=(running?ar(m)+":"+ar(pad(s))+" · ":"")+"مؤقت مذاكرة — محمود أشرف";
+  var C=2*Math.PI*112;
+  arc.setAttribute("stroke-dasharray", String(C));
+  arc.setAttribute("stroke-dashoffset", String(C*(1-(total?left/total:0))));
+}
+function tick(){
+  left--;
+  if(left<=0){
+    left=0; render(); stop();
+    tone(880,0.18,"triangle",0.07);
+    setTimeout(function(){ tone(1180,0.22,"triangle",0.07); }, 220);
+    if(mode===25||mode===50){ sessions++; focusMin+=mode; save(); paint(); label.textContent="خلصت! خد راحة"; }
+    else { label.textContent="الراحة خلصت"; }
+    return;
+  }
+  render();
+}
+function start(){
+  if(running) return;
+  running=true; playBtn.textContent="وقف";
+  timer=setInterval(tick,1000);
+  tone(660,0.08,"triangle",0.05);
+}
+function stop(){
+  running=false; playBtn.textContent="ابدأ";
+  clearInterval(timer); timer=null;
+}
+function setMode(m){
+  stop(); mode=m; total=m*60; left=total;
+  label.textContent = m===5 ? "وقت الراحة" : "وقت التركيز";
+  document.querySelectorAll(".mode").forEach(function(b){ b.classList.toggle("on", +b.dataset.m===m); });
+  render();
+}
+playBtn.addEventListener("click", function(){ running?stop():start(); });
+resetBtn.addEventListener("click", function(){ stop(); left=total; label.textContent = mode===5?"وقت الراحة":"وقت التركيز"; render(); });
+document.querySelectorAll(".mode").forEach(function(b){ b.addEventListener("click", function(){ setMode(+b.dataset.m); }); });
+paint(); render();
+})();
+</script>
+</body>
+</html>
