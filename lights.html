@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>لعبة الأنوار — محمود أشرف</title>
+<meta name="description" content="لعبة الأنوار: دوس على أي مربع فيتغيّر هو واللي حواليه، واطفّي كل الأنوار في أقل عدد حركات.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;justify-content:center;padding:14px;overflow-x:hidden}
+.wrap{width:100%;max-width:420px;display:flex;flex-direction:column;min-height:calc(100dvh - 28px)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:22px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.7;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.st i{display:block;font-size:10.5px;color:var(--mut);font-style:normal;margin-bottom:3px}
+.st b{font-size:16px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.sizes{display:flex;gap:8px;margin-bottom:12px}
+.sz{flex:1;border:1px solid var(--line);background:linear-gradient(180deg,#17171d,#111115);color:var(--mut);
+  border-radius:12px;padding:9px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
+.sz.on{color:#20180a;background:linear-gradient(180deg,#f0d49a,#d3a95f);border-color:transparent}
+.board{display:grid;gap:8px;padding:12px;border-radius:22px;border:1px solid #34343d;
+  background:linear-gradient(160deg,#141419,#0d0d11);box-shadow:0 0 60px rgba(0,0,0,.5) inset}
+.cell{aspect-ratio:1/1;border-radius:14px;border:1px solid #33333c;cursor:pointer;transition:background .18s,box-shadow .18s,border-color .18s,transform .1s;
+  background:linear-gradient(160deg,#1b1b22,#121216);display:flex;align-items:center;justify-content:center}
+.cell:active{transform:scale(.95)}
+.cell.on{background:radial-gradient(circle at 50% 35%,#ffe9b8,#e6c07a 55%,#b9924a);border-color:#f2d9a4;
+  box-shadow:0 0 26px rgba(230,192,122,.45),0 0 8px rgba(255,235,190,.6) inset}
+.msg{text-align:center;font-size:13.5px;font-weight:700;min-height:22px;margin-top:12px;color:var(--gold);line-height:1.7}
+.btn{width:100%;border:0;border-radius:15px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s;margin-top:10px}
+.btn:active{transform:scale(.985)}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:auto;padding-top:12px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:20px}
+  .board{gap:6px;padding:10px}
+  .cell{border-radius:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">لعبة الأنوار</div></div>
+  <h1>لعبة <span>الأنوار</span></h1>
+  <p class="sub">دوس على أي مربع، هو واللي حواليه بيقلبوا. المطلوب: تطفّي كل الأنوار بأقل حركات.</p>
+
+  <div class="stats">
+    <div class="st"><i>حركات</i><b id="mv">٠</b></div>
+    <div class="st"><i>أنوار شغالة</i><b id="on">٠</b></div>
+    <div class="st"><i>أفضل نتيجة</i><b id="best">—</b></div>
+  </div>
+
+  <div class="sizes">
+    <button class="sz on" data-n="4">٤ × ٤ سهل</button>
+    <button class="sz" data-n="5">٥ × ٥ صعب</button>
+  </div>
+
+  <div class="board" id="board"></div>
+  <div class="msg" id="msg"></div>
+  <button class="btn" id="new">لعبة جديدة</button>
+  <div class="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
+  var boardEl=document.getElementById("board"), mvEl=document.getElementById("mv"),
+      onEl=document.getElementById("on"), bestEl=document.getElementById("best"),
+      msgEl=document.getElementById("msg"), newBtn=document.getElementById("new");
+  var n=4, g=[], moves=0, done=false;
+
+  function bestKey(){return "lights_best_"+n;}
+  function loadBest(){var v=localStorage.getItem(bestKey());return v?+v:0;}
+  function showBest(){var b=loadBest();bestEl.textContent=b?ar(b):"—";}
+
+  function idx(r,c){return r*n+c;}
+  function toggle(r,c){
+    var d=[[0,0],[1,0],[-1,0],[0,1],[0,-1]];
+    for(var k=0;k<5;k++){
+      var rr=r+d[k][0], cc=c+d[k][1];
+      if(rr>=0&&rr<n&&cc>=0&&cc<n) g[idx(rr,cc)]=!g[idx(rr,cc)];
+    }
+  }
+
+  function render(){
+    var on=0;
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++){
+      var el=boardEl.children[idx(r,c)];
+      if(g[idx(r,c)]){el.classList.add("on");on++;}else{el.classList.remove("on");}
+    }
+    mvEl.textContent=ar(moves);
+    onEl.textContent=ar(on);
+    return on;
+  }
+
+  function build(){
+    boardEl.innerHTML="";
+    boardEl.style.gridTemplateColumns="repeat("+n+",1fr)";
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++){
+      var b=document.createElement("button");
+      b.className="cell"; b.type="button";
+      b.setAttribute("aria-label","مربع");
+      b.dataset.r=r; b.dataset.c=c;
+      b.addEventListener("click",tap);
+      boardEl.appendChild(b);
+    }
+  }
+
+  function newGame(){
+    g=new Array(n*n).fill(false);
+    moves=0; done=false; msgEl.textContent="";
+    var taps=n*n+2;
+    for(var i=0;i<taps;i++) toggle(Math.floor(Math.random()*n),Math.floor(Math.random()*n));
+    // never start solved
+    var lit=0; for(var j=0;j<g.length;j++) if(g[j]) lit++;
+    if(lit===0){toggle(0,0);}
+    render(); showBest();
+  }
+
+  function tap(e){
+    if(done) return;
+    var r=+e.currentTarget.dataset.r, c=+e.currentTarget.dataset.c;
+    toggle(r,c); moves++;
+    var on=render();
+    if(on===0){
+      done=true;
+      var b=loadBest();
+      if(!b||moves<b){localStorage.setItem(bestKey(),moves);showBest();}
+      msgEl.textContent="عاش! أطفيت كل الأنوار في "+ar(moves)+" حركة.";
+      if(navigator.vibrate) navigator.vibrate(40);
+    }
+  }
+
+  document.querySelectorAll(".sz").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll(".sz").forEach(function(x){x.classList.remove("on");});
+      btn.classList.add("on");
+      n=+btn.dataset.n;
+      build(); newGame();
+    });
+  });
+  newBtn.addEventListener("click",newGame);
+
+  build(); newGame();
+})();
+</script>
+</body>
+</html>
