@@ -560,6 +560,20 @@ a{color:var(--gold2)}
   .screen.anim,.subj-card,.topic,.feature,.sys-item,.btn,.subj-card:active,.btn:active{animation:none!important;transition:none!important;transform:none!important}
 }
 
+/* إصلاح التمدد الأفقي على الموبايل */
+.subj-grid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:620px){.subj-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.subj-card{min-width:0;max-width:100%}
+.subj-main{overflow:hidden}
+.subj-main small{max-width:100%}
+.topic-grid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:660px){.topic-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.topic{min-width:0;max-width:100%}
+.topic .ts,.topic .tt{overflow-wrap:anywhere}
+.topbar{flex-wrap:nowrap;gap:8px;overflow:hidden}
+.topbar .price-pill{max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.topbar .pill.hide-sm{display:none}}
+
 </style>
 </head>
 <body>
