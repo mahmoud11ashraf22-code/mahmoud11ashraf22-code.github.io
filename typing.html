@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>اختبار سرعة الكتابة — أداة من تصميم محمود أشرف</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0b0b0d;color:#f5efe2;font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:16px 14px 30px}
+h1{margin:0 0 6px;font-size:19px}
+h1 span{color:#e8b96a}
+p.sub{margin:0 0 14px;font-size:12.5px;color:#a9a294;line-height:1.8}
+.card{background:#101014;border:1px solid rgba(232,220,192,.14);border-radius:16px;padding:16px}
+#text{font-size:17px;line-height:2.1;color:#6f6a60;letter-spacing:.01em;min-height:96px}
+#text w{transition:color .1s}
+#text w.ok{color:#8fd6c8}
+#text w.bad{color:#e27878;text-decoration:underline}
+#text w.cur{color:#f5efe2;border-bottom:2px solid #e8b96a}
+#type{width:100%;margin-top:12px;background:#16161c;border:1px solid rgba(232,220,192,.16);border-radius:12px;color:#f5efe2;padding:12px;font-size:15px;font-family:inherit;line-height:1.9;resize:none;min-height:78px}
+#type:focus{outline:none;border-color:rgba(232,185,106,.6)}
+.row{display:flex;gap:10px;margin-top:14px}
+.st{flex:1;background:#0e0e12;border:1px solid rgba(232,220,192,.12);border-radius:12px;padding:10px;text-align:center}
+.st i{display:block;font-style:normal;font-size:10.5px;color:#8d8677}
+.st b{font-size:19px;color:#e8b96a}
+#again{width:100%;margin-top:14px;border:0;cursor:pointer;background:linear-gradient(180deg,#f0c67c,#dca44a);color:#20180a;font-weight:800;font-size:15px;padding:14px;border-radius:14px;font-family:inherit}
+#credit{text-align:center;font-size:11px;color:rgba(232,220,192,.4);margin-top:18px;letter-spacing:.06em}
+#done{display:none;margin-top:14px;padding:14px;border-radius:14px;background:rgba(232,185,106,.12);border:1px solid rgba(232,185,106,.3);font-size:14px;line-height:1.9}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>سرعة <span>الكتابة</span></h1>
+  <p class="sub">اكتب الجملة زي ما هي. العدّاد يبدأ أول ما تكتب، والنتيجة تطلع لما تخلص.</p>
+  <div class="card">
+    <div id="text"></div>
+    <textarea id="type" placeholder="اكتب هنا…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="row">
+      <div class="st"><i>كلمة/دقيقة</i><b id="wpm">٠</b></div>
+      <div class="st"><i>دقة</i><b id="acc">١٠٠٪</b></div>
+      <div class="st"><i>وقت</i><b id="sec">٠</b></div>
+    </div>
+    <div id="done"></div>
+    <button id="again">جملة جديدة</button>
+  </div>
+  <div id="credit">أداة من تصميم محمود أشرف</div>
+</div>
+<script>
+(function(){
+"use strict";
+var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function ar(n){ return String(n).split("").map(function(d){ return AR[+d]||d; }).join(""); }
+var LINES=[
+"المذاكرة اليومية الصغيرة أقوى من مراجعة ليلة الامتحان",
+"الطالب اللي بيسأل أحسن من الطالب اللي بيحفظ وبس",
+"خد بريك خمس دقايق وارجع تاني بتركيز أعلى",
+"كل مشروع صغير بتخلصه بيقرّبك من اللي بعده",
+"اللغة الإنجليزية بتتفتح بالممارسة مش بالكلام عنها",
+"اكتب هدفك على ورقة وعلّقها قدام عينك كل يوم",
+"أسهل طريقة تتعلم حاجة إنك تشرحها لحد تاني",
+"مفيش حاجة اسمها وقت متأخر، فيه بس بداية جديدة",
+"النجاح مش صدفة، هو تفاصيل صغيرة بتتكرر كل يوم"
+];
+var textEl=document.getElementById("text"), input=document.getElementById("type");
+var wpmEl=document.getElementById("wpm"), accEl=document.getElementById("acc"), secEl=document.getElementById("sec"), doneEl=document.getElementById("done");
+var words=[], target="", startAt=0, started=false, finished=false, tick=null;
+function pick(){
+  var i=Math.floor(Math.random()*LINES.length);
+  return LINES[i];
+}
+function setup(){
+  target=pick();
+  words=target.split(/\s+/);
+  textEl.innerHTML="";
+  words.forEach(function(w){
+    var s=document.createElement("w");
+    s.textContent=w+" ";
+    textEl.appendChild(s);
+  });
+  input.value="";
+  started=false; finished=false; startAt=0;
+  clearInterval(tick);
+  wpmEl.textContent="٠"; accEl.textContent="١٠٠٪"; secEl.textContent="٠";
+  doneEl.style.display="none"; doneEl.innerHTML="";
+  paint();
+  input.focus();
+}
+function paint(){
+  var typed=input.value;
+  var tw=typed.trim().length?typed.trim().split(/\s+/):[];
+  var nodes=textEl.querySelectorAll("w");
+  for(var i=0;i<nodes.length;i++){
+    nodes[i].className="";
+    if(i<tw.length-1 || (i===tw.length-1 && typed.slice(-1)===" ")){
+      nodes[i].className = (tw[i]===words[i]) ? "ok" : "bad";
+    } else if(i===tw.length-1 || (tw.length===0 && i===0)){
+      nodes[i].className="cur";
+    }
+  }
+}
+function stats(){
+  var typed=input.value;
+  if(!started) return;
+  var secs=Math.max(1,(Date.now()-startAt)/1000);
+  var typedWords=typed.trim().length?typed.trim().split(/\s+/):[];
+  var correctChars=0, totalChars=0;
+  for(var i=0;i<typedWords.length && i<words.length;i++){
+    var a=typedWords[i], b=words[i];
+    totalChars+=a.length;
+    for(var j=0;j<a.length && j<b.length;j++){ if(a[j]===b[j]) correctChars++; }
+  }
+  var wpm=Math.round((correctChars/5)/(secs/60));
+  var acc=totalChars? Math.round((correctChars/totalChars)*100):100;
+  wpmEl.textContent=ar(wpm);
+  accEl.textContent=ar(acc)+"٪";
+  secEl.textContent=ar(Math.round(secs));
+  return {wpm:wpm, acc:acc, secs:Math.round(secs)};
+}
+input.addEventListener("input", function(){
+  if(!started){ started=true; startAt=Date.now(); tick=setInterval(stats,500); }
+  paint(); stats();
+  if(input.value.trim()===target){ finish(); }
+});
+function finish(){
+  if(finished) return;
+  finished=true;
+  clearInterval(tick);
+  var s=stats()||{wpm:0,acc:100,secs:1};
+  doneEl.style.display="block";
+  doneEl.innerHTML="خلصت في <b>"+ar(s.secs)+"</b> ثانية — سرعتك <b>"+ar(s.wpm)+"</b> كلمة في الدقيقة بدقة <b>"+ar(s.acc)+"٪</b>.";
+  input.blur();
+}
+document.getElementById("again").addEventListener("click", setup);
+setup();
+})();
+</script>
+</body>
+</html>
