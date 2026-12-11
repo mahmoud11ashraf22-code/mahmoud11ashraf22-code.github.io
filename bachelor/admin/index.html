@@ -199,6 +199,25 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
   var API = 'https://mahpay-api.mahmoud11ashraf2.workers.dev';
   var TKEY = 'mahpay_admin_token';
   var state = { token: sessionStorage.getItem(TKEY) || '', status: 'all', q: '', orders: [], timer: null };
+  var PRICES = { single: 30, bundle: 100, count: 4 };
+
+  function loadPrices(){
+    return api('/api/prices').then(function(r){
+      if(r && r.ok){
+        if(+r.single) PRICES.single = +r.single;
+        if(+r.bundle) PRICES.bundle = +r.bundle;
+        if(+r.bundle_count) PRICES.count = +r.bundle_count;
+      }
+    }).catch(function(){});
+  }
+
+  function expectedLabel(amount){
+    if(amount === null || amount === undefined || amount === '') return 'مش محدد';
+    var a = +amount;
+    if(a === PRICES.bundle) return PRICES.bundle + ' ج · باقة ' + PRICES.count + ' بحوث ✓';
+    if(a === PRICES.single) return PRICES.single + ' ج · بحث واحد ✓';
+    return a + ' ج · مختلف عن السعر (' + PRICES.single + ' / ' + PRICES.bundle + ')';
+  }
 
   var $ = function(id){ return document.getElementById(id); };
 
@@ -268,7 +287,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
           '<div><small>المدرسة</small><span>' + esc(o.school || '—') + '</span></div>' +
           '<div><small>المادة</small><span>' + esc(o.subject || '—') + (o.topic ? ' · ' + esc(o.topic) : '') + '</span></div>' +
           '<div><small>رقم عملية التحويل</small><span class="code">' + esc(o.transfer_no || '—') + '</span></div>' +
-          (o.amount ? '<div><small>المبلغ</small><span>' + esc(o.amount) + ' جنيه</span></div>' : '') +
+          '<div><small>المبلغ المحوّل</small><span>' + (o.amount ? esc(o.amount) + ' جنيه' : '—') + '</span></div>' +
+          '<div><small>السعر المتوقع</small><span>' + esc(expectedLabel(o.amount)) + '</span></div>' +
           (o.access_code ? '<div><small>كود التفعيل</small><span class="code">' + esc(o.access_code) + '</span></div>' : '') +
         '</div>' +
         (o.note ? '<div class="note">ملاحظة الطالب: ' + esc(o.note) + '</div>' : '') +
@@ -319,6 +339,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
   }
 
   function enter(){
+    loadPrices();
     $('loginView').classList.add('hidden');
     $('dashView').classList.remove('hidden');
     $('topActions').classList.remove('hidden');
