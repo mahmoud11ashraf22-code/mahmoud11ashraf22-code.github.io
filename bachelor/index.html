@@ -165,7 +165,10 @@ a{color:var(--gold2)}
 .back:hover{background:var(--card2)}
 
 /* ---------- chips ---------- */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 6px 12px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.chips.tight{-webkit-mask-image:none;mask-image:none;padding:2px 0 8px}
 .chips::-webkit-scrollbar{display:none}
 .chips.tight{flex-wrap:wrap;overflow:visible}
 .chip{
@@ -2106,7 +2109,8 @@ window.SUBJECTS.push(
       start: fmtDate(form.start),
       due: fmtDate(form.due),
       pages: +form.pages || 12,
-      team: names.length ? (count === 1 ? names[0] : 'فريق من ' + an(count) + ' طلاب') : 'فريق من ' + an(count) + ' طالب',
+      team: count === 1 ? (names[0] || 'الطالب') : (count === 2 ? 'الطالبان ' + (names.length === 2 ? names.join(' و') : DOTS + ' و' + DOTS) : 'فريق من ' + an(count) + ' طلاب'),
+      teamPhrase: count === 1 ? ('الطالب ' + (names[0] || DOTS)) : (count === 2 ? ('الطالبان ' + (names.length === 2 ? names.join(' و') : DOTS + ' و' + DOTS)) : ('فريق من ' + an(count) + ' طلاب' + (names.length ? ': ' + names.join('، ') : ''))),
       teamList: names.length ? joinAr(names) : ''
     };
   }
@@ -2126,7 +2130,7 @@ window.SUBJECTS.push(
     (t.intro || []).forEach(P);
     P('أُعِدّ هذا البحث ضمن النشاط التعليمي لمادة ' + ctx.subject.name + '، الصف الثاني الثانوي — ' + TEACHER +
       '، بإشراف ' + ctx.teacher + ' في ' + ctx.school + '، الإدارة التعليمية: ' + ctx.admin +
-      '، ويقدّمه ' + ctx.team + (ctx.group ? ' ضمن «' + ctx.group + '»' : '') +
+      '، ويقدّمه ' + ctx.teamPhrase + (ctx.group ? ' ضمن «' + ctx.group + '»' : '') +
       '. وقد بدأ العمل عليه في ' + ctx.start + '، وكان الموعد النهائي للتسليم ' + ctx.due + '.');
     P('اخترنا موضوع «' + t.title + '» لأنه يجمع بين ما ندرسه نظريًا وما نراه في الواقع، ولأنه يسمح لنا بالقراءة والمقارنة ثم الوصول إلى رأي مبني على دليل لا على انطباع. والبحث لا يهدف إلى تجميع معلومات فقط، بل إلى ترتيبها في محاور واضحة، ثم الخروج بنتائج وتوصيات يمكن مناقشتها داخل الفصل.');
 
@@ -2152,8 +2156,13 @@ window.SUBJECTS.push(
 
     /* الإطار المفاهيمي */
     H2('الإطار المفاهيمي', 'frame');
-    P('قبل الدخول في المحاور، من المفيد تحديد المصطلحات الأساسية التي يتكرر ذكرها في البحث، حتى لا يختلف فهمها بين القارئ والكاتب. وهذه المصطلحات هي:');
-    UL((t.keywords || []).map(k => 'مفهوم «' + k + '» كما يستخدمه البحث.'));
+    P('قبل الدخول في المحاور، من المفيد تحديد المصطلحات التي يتكرر ذكرها في البحث، حتى لا يختلف فهمها بين القارئ والكاتب. ويدور هذا البحث حول مفاهيم ' + joinAr(t.keywords || []) + '، وقد حرصنا على استخدام كل مصطلح بمعناه العلمي المعروف في مادة ' + ctx.subject.name + '، لا بمعناه الدارج في الحديث اليومي.');
+    if(t.glossary && t.glossary.length){
+      P('وأهم هذه المصطلحات كما وردت في مصادر البحث:');
+      TAB(['المصطلح', 'معناه في هذا البحث'], t.glossary.map(g => [g.term, g.def]));
+    } else {
+      P('وقد راعينا في كل محور أن يكون المصطلح واضحًا من سياقه، فإن ورد مصطلح جديد شرحناه في موضعه بدل تركه غامضًا. وهذا هو الفرق بين بحث يفهمه القارئ وبحث يبدو صعبًا بلا سبب.');
+    }
 
     /* المحاور */
     (t.sections || []).forEach((s, i) => {
@@ -2805,4 +2814,4 @@ window.SUBJECTS.push(
 
 </script>
 </body>
-</html>
+       </html>
