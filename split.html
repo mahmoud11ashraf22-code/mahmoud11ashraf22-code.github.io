@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>تقسيم الحساب — محمود أشرف</title>
+<meta name="description" content="احسب نصيب كل واحد في الحساب: المبلغ الكلي، عدد الأفراد، ونسبة الخدمة، ويطلعلك نصيب الفرد بالظبط.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;justify-content:center;padding:14px;overflow-x:hidden}
+.wrap{width:100%;max-width:420px;display:flex;flex-direction:column;min-height:calc(100dvh - 28px)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:22px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.7;margin-bottom:14px}
+.card{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:7px}
+input[type=number]{width:100%;background:#0d0d11;border:1px solid #2f2f38;border-radius:13px;color:var(--txt);
+  font-family:inherit;font-size:20px;font-weight:700;padding:13px 14px;font-variant-numeric:tabular-nums;outline:none}
+input[type=number]:focus{border-color:#7d6534;box-shadow:0 0 0 3px rgba(230,192,122,.1)}
+.row{display:flex;gap:10px;align-items:flex-end}
+.row>div{flex:1}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:46px;height:46px;border-radius:13px;border:1px solid #2f2f38;background:#15151a;color:var(--gold);
+  font-size:22px;font-weight:700;font-family:inherit;cursor:pointer;line-height:1}
+.stepper button:active{transform:scale(.96)}
+.stepper b{flex:1;text-align:center;font-size:20px;font-variant-numeric:tabular-nums}
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.tip{border:1px solid #2f2f38;background:#15151a;color:var(--mut);border-radius:12px;padding:11px 4px;
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.tip.on{color:#20180a;background:linear-gradient(180deg,#f0d49a,#d3a95f);border-color:transparent}
+.out{background:linear-gradient(160deg,#1d1a13,#121115);border:1px solid #3c3524;border-radius:20px;padding:18px;text-align:center;margin-top:2px}
+.out i{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-bottom:6px}
+.out .big{font-size:40px;font-weight:800;color:var(--gold);line-height:1.15;font-variant-numeric:tabular-nums;word-break:break-word}
+.out .cur{font-size:15px;color:var(--mut);font-weight:600;margin-inline-start:4px}
+.out .det{font-size:12.5px;color:var(--mut);line-height:1.9;margin-top:10px}
+.out .det b{color:var(--txt);font-variant-numeric:tabular-nums}
+.btn{width:100%;border:0;border-radius:15px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s;margin-top:12px}
+.btn:active{transform:scale(.985)}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:auto;padding-top:12px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:20px}
+  .out .big{font-size:34px}
+  .tips{gap:6px}
+  .tip{font-size:12px;padding:10px 2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">تقسيم الحساب</div></div>
+  <h1>قسّم <span>الحساب</span></h1>
+  <p class="sub">اكتب المبلغ وعدد الأفراد، وحدد نسبة الخدمة لو موجودة، وشوف نصيب كل واحد على طول.</p>
+
+  <div class="card">
+    <label>المبلغ الكلي (جنيه)</label>
+    <input type="number" id="total" inputmode="decimal" placeholder="0" value="300">
+  </div>
+
+  <div class="card">
+    <label>عدد الأفراد</label>
+    <div class="stepper">
+      <button id="minus" type="button">−</button>
+      <b id="ppl">٢</b>
+      <button id="plus" type="button">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label>خدمة / زيادة</label>
+    <div class="tips" id="tips">
+      <button class="tip on" data-p="0" type="button">بدون</button>
+      <button class="tip" data-p="5" type="button">٥٪</button>
+      <button class="tip" data-p="10" type="button">١٠٪</button>
+      <button class="tip" data-p="15" type="button">١٥٪</button>
+    </div>
+  </div>
+
+  <div class="out">
+    <i>نصيب الفرد</i>
+    <div class="big"><span id="each">—</span><span class="cur">جنيه</span></div>
+    <div class="det" id="det"></div>
+  </div>
+
+  <button class="btn" id="reset">من الأول</button>
+  <div class="credit">أداة من تصميم محمود أشرف</div>
+</div>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(s){return String(s).replace(/[0-9]/g,function(d){return AR[+d];});}
+  function money(v){
+    var n=Math.round(v*100)/100;
+    var s=n.toFixed(2).replace(/\.00$/,"");
+    return ar(s);
+  }
+  var totalEl=document.getElementById("total"), pplEl=document.getElementById("ppl"),
+      eachEl=document.getElementById("each"), detEl=document.getElementById("det"),
+      tipsEl=document.getElementById("tips");
+  var ppl=2, pct=0;
+
+  function calc(){
+    var t=parseFloat(totalEl.value);
+    if(!isFinite(t)||t<0) t=0;
+    var tip=t*pct/100;
+    var grand=t+tip;
+    var each=grand/ppl;
+    eachEl.textContent=t>0?money(each):"—";
+    if(t>0){
+      detEl.innerHTML="الإجمالي بعد الخدمة <b>"+money(grand)+"</b> جنيه"+
+        (pct?(" · الخدمة <b>"+money(tip)+"</b> جنيه"):"")+
+        "<br>الحساب الأصلي <b>"+money(t)+"</b> جنيه على <b>"+ar(ppl)+"</b> "+(ppl===2?"فرد":"أفراد");
+    } else {
+      detEl.textContent="اكتب المبلغ الأول.";
+    }
+  }
+
+  totalEl.addEventListener("input",calc);
+  document.getElementById("plus").addEventListener("click",function(){if(ppl<50){ppl++;pplEl.textContent=ar(ppl);calc();}});
+  document.getElementById("minus").addEventListener("click",function(){if(ppl>1){ppl--;pplEl.textContent=ar(ppl);calc();}});
+  tipsEl.addEventListener("click",function(e){
+    var b=e.target.closest(".tip"); if(!b) return;
+    tipsEl.querySelectorAll(".tip").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on"); pct=+b.dataset.p; calc();
+  });
+  document.getElementById("reset").addEventListener("click",function(){
+    totalEl.value=""; ppl=2; pplEl.textContent=ar(ppl); pct=0;
+    tipsEl.querySelectorAll(".tip").forEach(function(x,i){x.classList.toggle("on",i===0);});
+    calc(); totalEl.focus();
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
