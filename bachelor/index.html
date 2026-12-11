@@ -2284,16 +2284,21 @@ window.SUBJECTS.push(
     }, 420);
     setTimeout(() => {
       clearInterval(tick);
-      const ctx = E.makeCtx(picked.subject, picked.topic, state.form);
-      state.project = {
-        ctx,
-        research: E.buildResearch(ctx),
-        slides: E.buildSlides(ctx),
-        papers: E.buildPapers(ctx),
-        site: E.buildSite(ctx)
-      };
-      try{ localStorage.setItem(KEY, JSON.stringify({subjectId: state.subjectId, topicId: state.topicId, form: state.form})); }catch(e){}
-      renderResult();
+      try{
+        const ctx = E.makeCtx(picked.subject, picked.topic, state.form);
+        state.project = {
+          ctx,
+          research: E.buildResearch(ctx),
+          slides: E.buildSlides(ctx),
+          papers: E.buildPapers(ctx),
+          site: E.buildSite(ctx)
+        };
+        try{ localStorage.setItem(KEY, JSON.stringify({subjectId: state.subjectId, topicId: state.topicId, form: state.form})); }catch(e){}
+        renderResult();
+      }catch(err){
+        show('screen-form');
+        toast('حصلت مشكلة غير متوقعة — اضغط «كمّل للدفع وافتح البحث» تاني.');
+      }
     }, 900);
   }
 
@@ -2610,6 +2615,7 @@ window.SUBJECTS.push(
     paintPrices();
     paintPricePill();
     loadPrices();
+    window.addEventListener('error', () => { try{ toast('حصلت مشكلة غير متوقعة — جرّب تحديث الصفحة.'); }catch(e){} });
     window.addEventListener('offline', () => toast('النت فصل — أول ما يرجع كمّل عادي.'));
     window.addEventListener('online', () => toast('النت رجع ✓'));
     document.addEventListener('mahpay:unlocked', function(){
