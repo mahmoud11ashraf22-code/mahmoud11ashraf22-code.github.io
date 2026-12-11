@@ -675,8 +675,8 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       <h1>بحثك كامل،<br><span class="gold">جاهز للطباعة في دقايق.</span></h1>
       <p class="lead">اختار المادة والفكرة، اكتب بيانات المدرسة، واستلم بحث منظم بعدد صفحات تختاره، ورقتين لكل طالب، وعرض تقديمي ١٥ شريحة. المحتوى حقيقي ومتماسك لكل موضوع — مش أسطر فاضية ولا علامة مائية.</p>
       <div class="stats">
-        <div><b data-count="11">٠</b><small>مادة رسمية</small></div>
-        <div><b data-count="110">٠</b><small>موضوع بحثي</small></div>
+        <div><b data-count="0">٠</b><small>مادة</small></div>
+        <div><b data-count="0">٠</b><small>موضوع بحثي</small></div>
         <div><b data-count="15">٠</b><small>شريحة عرض</small></div>
       </div>
       <div class="hero-cta">
@@ -1680,8 +1680,12 @@ window.SUBJECTS.push(
         (badge ? '<span class="tag off">' + esc(badge) + '</span>' : '') + '</span>' +
         '</button>';
     }).join('');
+    const totalTopics = list.reduce((n, s) => n + ((s.topics && s.topics.length) || ((manifestOf(s.id) || {}).topics || []).length), 0);
+    const stats = $$('[data-count]');
+    if(stats[0]) stats[0].dataset.count = String(list.length);
+    if(stats[1]) stats[1].dataset.count = String(totalTopics);
     const c = $('#subjCount');
-    if(c) c.textContent = an(list.length) + ' مواد · ' + an(list.reduce((n, s) => n + ((s.topics && s.topics.length) || ((manifestOf(s.id) || {}).topics || []).length), 0)) + ' موضوع · باقي المواد بنضيفها لما توصلنا قوائم مشروعاتها الرسمية';
+    if(c) c.textContent = an(list.length) + ' مواد · ' + an(totalTopics) + ' موضوع · باقي المواد بنضيفها لما توصلنا قوائم مشروعاتها الرسمية';
   }
 
   function openSubjectScreen(id){
