@@ -240,6 +240,14 @@ body.night #grain{opacity:.32}
   line-height:1.7;padding:8px;backdrop-filter:saturate(.6)}
 
 /* ---------- bottom nav ---------- */
+#hud{position:fixed;left:50%;bottom:86px;transform:translate(-50%,8px);z-index:15;
+  display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;
+  background:linear-gradient(180deg,rgba(255,252,240,.97),rgba(247,231,197,.97));
+  border:1px solid rgba(190,150,80,.5);color:#6b4a12;font-size:11.5px;font-weight:900;
+  box-shadow:0 8px 18px -10px rgba(80,50,10,.85),0 1px 0 #fff inset;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+#hud.on{opacity:1;transform:translate(-50%,0)}
+#hud b{font-variant-numeric:tabular-nums}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 12px 12px;
   max-width:440px;margin:0 auto;pointer-events:none}
 #nav .in{display:flex;gap:6px;padding:6px;border-radius:20px;pointer-events:auto;
@@ -570,6 +578,10 @@ body.sheet-on #toast{bottom:auto;top:18px}
     الترقية</button>
 </div></div>
 
+<div id="hud" class="on">
+  <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#f6c453" stroke="#c98c1c" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="#ffdb85" opacity=".8"/><path d="M12 8v8M9.6 10.2h3.2a1.8 1.8 0 010 3.6H9.6" stroke="#a9700f" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+  <b id="hudTxt">٠ ج/دقيقة</b>
+</div>
 <div id="sheets"></div>
 <div id="toast"></div>
 <div id="fx"></div>
@@ -1029,6 +1041,21 @@ function prodIcon(k,size){
 }
 function productName(k){return PRODUCTS[k]?PRODUCTS[k].name:k;}
 
+function incomePerMin(){
+  var per=0;
+  (state.animals||[]).forEach(function(a){
+    var t=TYPES[a.t];if(!t)return;
+    var cyc=effectiveCycle(a),q=yieldOf(a);
+    per+=(PRODUCTS[t.product].price*q-t.feed)/(cyc/60);
+  });
+  return Math.max(0,per);
+}
+function updateHud(){
+  var h=$("#hud");if(!h)return;
+  var txt=$("#hudTxt");
+  if(txt)txt.textContent=nf(Math.round(incomePerMin()))+" ج/دقيقة";
+  h.classList.toggle("on",openSheetName===null||openSheetName===undefined);
+}
 function refreshTop(){
   $("#coinsTxt").textContent=nf(state.coins);
   $("#lvlTxt").textContent=ar(state.level);
@@ -1039,7 +1066,7 @@ function refreshTop(){
   var hasSomething=false;
   for(var k in state.inv){if(state.inv[k]>0)hasSomething=true;}
   dot.style.display=hasSomething?"block":"none";
-  renderQuestStrip();refreshQuestDot();
+  renderQuestStrip();refreshQuestDot();updateHud();
 }
 function questCounts(){
   var qs=ensureQuests(),done=0,ready=0;
@@ -1342,11 +1369,7 @@ function marketHTML(){
 function barnHTML(){
   var cap=capOf(state.level), n=state.animals.length;
   var cost=upgradeCost(state.level);
-  var perMin=0;
-  state.animals.forEach(function(a){
-    var t=TYPES[a.t];
-    perMin+=(PRODUCTS[t.product].price*t.qty-t.feed)/(t.cycle/60);
-  });
+  var perMin=incomePerMin();
   var html='<div class="capcard">'+
     '<div class="caprow"><b>'+ar(n)+' من '+ar(cap)+'</b><span>حيوانات في الحظيرة</span></div>'+
     '<div class="capbar"><i style="width:'+clamp(n/cap*100,0,100)+'%"></i></div>'+
@@ -1500,6 +1523,7 @@ function openSheet(name){
   else renderBarn();
   w.classList.add("open");
   document.body.classList.add("sheet-on");
+  var hud=$("#hud");if(hud)hud.classList.remove("on");
   $$("#nav .tab").forEach(function(t){t.classList.toggle("on",t.dataset.tab===name);});
   SFX.buy();buzz(6);
 }
@@ -1507,6 +1531,7 @@ function closeSheet(){
   $$(".sheetwrap").forEach(function(w){w.classList.remove("open");});
   openSheetName=null;
   document.body.classList.remove("sheet-on");
+  updateHud();
   $$("#nav .tab").forEach(function(t){t.classList.toggle("on",t.dataset.tab==="farm");});
 }
 
@@ -1565,6 +1590,16 @@ function seedDemo(){
     state.animals.push(a);
   });
 }
+function notifyReturn(){
+  var awayMs=Date.now()-(state.lastSeen||Date.now());
+  var readyN=state.animals.filter(function(a){return animalState(a)==="ready";}).length;
+  if(readyN>0&&awayMs>60000){
+    toast(ar(readyN)+" حيوانات مستنية الحصاد في الحظيرة","good");
+    SFX.ready();
+    return readyN;
+  }
+  return 0;
+}
 /* ---- boot ---- */
 function boot(){
   var r=load();
@@ -1574,6 +1609,7 @@ function boot(){
   setMuteIcon();
   catchUp();
   refreshTop();
+  if(!demoMode)setTimeout(notifyReturn,800);
   requestAnimationFrame(tick);
   $("#mute").addEventListener("click",function(){
     state.muted=!state.muted;setMuteIcon();
@@ -1675,6 +1711,12 @@ function runSelfTest(){
       questAdd(q1.k,1);
       chk("التقدم بيتسجل",q1.prog===1,String(q1.prog));
       chk("المهام بتتحفظ في الحالة",!!state.quests.d);
+      chk("دخل الدقيقة بيحسب",incomePerMin()>0,String(Math.round(incomePerMin())));
+      var hudEl=$("#hudTxt");
+      chk("عداد الدخل اتعرض",!!hudEl&&hudEl.textContent.indexOf("ج/دقيقة")>0,hudEl?hudEl.textContent:"");
+      a0.state="ready";a0.ready=0;
+      state.lastSeen=Date.now()-180000;
+      chk("تنبيه الرجوع",notifyReturn()>0);
       save();
       chk("اتحفظ في المتصفح",!!localStorage.getItem(KEY));
       chk("مفيش أخطاء",ERRORS.length===0,ERRORS.join("|"));
