@@ -2696,7 +2696,7 @@ function s3butterfly(col){
 function s3build(){
   var sc=new THREE.Scene();
   sc.background=new THREE.Color(0xc8e2ea);
-  sc.fog=new THREE.Fog(0xd6e6d6,24,52);
+  sc.fog=new THREE.Fog(0xd6e6d6,30,58);
   var g=new THREE.Group();sc.add(g);
 
   var ground=new THREE.Mesh(new THREE.PlaneGeometry(52,52),new THREE.MeshLambertMaterial({map:s3groundTex()}));
@@ -2808,7 +2808,7 @@ function s3build(){
 
 function s3camera(){
   var host=S3.host, w=host.clientWidth||320, h=host.clientHeight||420, asp=w/h;
-  var minW=13.4, minH=13.6;
+  var minW=12.2, minH=13.2;
   var fw=Math.max(minW,minH*asp), fh=fw/asp;
   var cam=new THREE.OrthographicCamera(-fw/2,fw/2,fh/2,-fh/2,0.1,140);
   cam.position.set(10,12,11);
@@ -2825,7 +2825,7 @@ function s3sync(){
     var n=S3.nodes[a.id];
     if(!n||n.userData.t!==a.t){
       if(n)S3.world.remove(n);
-      n=s3animal(a.t);n.scale.setScalar(1.14);S3.world.add(n);S3.nodes[a.id]=n;
+      n=s3animal(a.t);n.scale.setScalar(1.24);S3.world.add(n);S3.nodes[a.id]=n;
     }
   });
   Object.keys(S3.nodes).forEach(function(id){
@@ -2880,7 +2880,7 @@ function s3loop(ts){
     m.position.y=bob;
     if(a._mode==="show")m.rotation.z=Math.sin(t*6)*0.06;
     else m.rotation.z*=0.9;
-    m.scale.setScalar((a._mode==="sleep"?0.94:1)*1.14);
+    m.scale.setScalar((a._mode==="sleep"?0.94:1)*1.24);
     if(typeof sceneNodes!=="undefined"&&sceneNodes[a.id])s3placeDOM(a,sceneNodes[a.id].el);
   });
   // فراشات ونحل
@@ -2972,4 +2972,4 @@ setTimeout(s3boot,60);
 
 </script>
 </body>
-              </html>
+     </html>
