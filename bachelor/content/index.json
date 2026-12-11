@@ -203,7 +203,7 @@
    "name": "البرمجة والذكاء الاصطناعي",
    "icon": "ب",
    "desc": "أكواد وخوارزميات وتطبيقات ذكاء اصطناعي.",
-   "badge": "suggested",
+   "badge": "guide",
    "order": 10,
    "file": "programming.json",
    "topics": [
