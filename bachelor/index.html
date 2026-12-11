@@ -1682,7 +1682,7 @@ window.SUBJECTS.push(
     g.innerHTML = list.map((s, i) => {
       const m = manifestOf(s.id) || {};
       const count = (s.topics && s.topics.length) ? s.topics.length : ((m.topics || []).length);
-      const badge = s.badge === 'guide' ? 'من دليل المعلم' : ((s.badge === 'official' || OFFICIAL[s.id]) ? 'رسمية' : '');
+      const badge = badgeOf(s);
       return '<button type="button" class="subj-card" data-sub="' + s.id + '" style="--i:' + i + '">' +
         '<span class="subj-ico">' + esc(s.icon || letterOf(s.name)) + '</span>' +
         '<span class="subj-main"><b>' + esc(s.name) + '</b><small>' + esc(s.desc || '') + '</small></span>' +
@@ -1702,7 +1702,7 @@ window.SUBJECTS.push(
     state.subjectId = id; state.topicId = null;
     const s = subjById(id) || {};
     const kick = $('#subjKicker'), tt = $('#subjTitle');
-    if(kick) kick.textContent = s.badge === 'guide' ? 'من دليل المعلم' : ((s.badge === 'official' || OFFICIAL[id]) ? 'قائمة رسمية' : 'أفكار بحثية');
+    if(kick) kick.textContent = badgeOf(s) || 'أفكار بحثية';
     if(tt) tt.textContent = s.name || '';
     renderTopics();
     show('screen-topics');
@@ -1729,6 +1729,12 @@ window.SUBJECTS.push(
   }
 
   /* ================= حركة ================= */
+  const BADGE_TEXT = {guide:'من دليل المعلم', book:'من كراسة الوزارة', official:'القائمة الرسمية'};
+  function badgeOf(s){
+    if(!s) return '';
+    if(s.badge && BADGE_TEXT[s.badge]) return BADGE_TEXT[s.badge];
+    return (s.badge === 'official' || OFFICIAL[s.id]) ? BADGE_TEXT.official : '';
+  }
   const STEP_OF = {'screen-home': 1, 'screen-topics': 2, 'screen-form': 3, 'screen-lock': 3, 'screen-result': 3, 'screen-loading': 3};
   function setStep(n){
     $$('#stepsBar .st').forEach(el => {
@@ -2195,12 +2201,12 @@ window.SUBJECTS.push(
         (t.variables ? '<span class="unit">المتغير المستقل: ' + esc(t.variables.independent) + ' · المتغير التابع: ' + esc(t.variables.dependent) + '</span>' : '') +
         '<span class="ts">' + esc(t.summary) + '</span>' +
         '<span class="tfoot"><span class="tag">' + esc(t.method_type || s.name) + '</span>' +
-          ((s.badge === 'official' || OFFICIAL[s.id]) ? '<span class="tag off">القائمة الرسمية</span>' : '') +
+          (badgeOf(s) ? '<span class="tag off">' + esc(badgeOf(s)) + '</span>' : '') +
           '<span class="pick">✓ مختارة</span></span>' +
       '</button>').join('');
     const note = $('#topicNote');
-    if(note) note.textContent = (s.badge === 'official' || OFFICIAL[s.id])
-      ? 'عناوين وأسئلة المادة دي من القائمة الرسمية للوزارة بالترتيب.'
+    if(note) note.textContent = badgeOf(s)
+      ? 'عناوين وأسئلة المادة دي من ' + badgeOf(s).replace('من ','') + ' بالترتيب.'
       : 'اختر الفكرة اللي تناسبك — كل موضوع جاهز ببحث كامل وأوراق طلاب وعرض تقديمي.';
     const picked = state.topicId && topic(state.topicId);
     $('#pickedTopic').textContent = picked ? picked.topic.title : 'لسه مختارتش';
@@ -2317,7 +2323,7 @@ window.SUBJECTS.push(
   /* ---------- result ---------- */
   function renderResult(){
     const p = state.project, c = p.ctx;
-    $('#resSubject').textContent = c.subject.name + (c.topic.method_type ? ' · أداة البحث: ' + c.topic.method_type : '') + (OFFICIAL[c.subject.id] ? ' · القائمة الرسمية' : '');
+    $('#resSubject').textContent = c.subject.name + (c.topic.method_type ? ' · أداة البحث: ' + c.topic.method_type : '') + (badgeOf(c.subject) ? ' · ' + badgeOf(c.subject) : '');
     $('#resTitle').textContent = c.topic.title;
     const words = p.research.sheets.reduce((a, sh) => a + sh.reduce((x, bl) => x + (bl.w || 0), 0), 0);
     const chips = [
