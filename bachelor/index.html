@@ -1924,6 +1924,7 @@ window.SUBJECTS.push(
     }
     if(!isUnlocked()){ show('screen-lock'); return; }
     startApp();
+    if(!bootFromHash()) show('screen-home');
   }
 
   function startApp(){
@@ -1964,10 +1965,10 @@ window.SUBJECTS.push(
     return true;
   }
 
-  document.addEventListener('DOMContentLoaded', () => { boot(); bootFromHash(); });
+  document.addEventListener('DOMContentLoaded', () => { boot(); });
   window.addEventListener('hashchange', () => { if(readHash()) bootFromHash(); });
 })();
 
 </script>
 </body>
-  </html>
+             </html>
