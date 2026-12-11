@@ -2672,6 +2672,19 @@ function s3sync(){
   });
 }
 
+function s3screen(x,y,z){
+  var v=new THREE.Vector3(x,y,z).project(S3.cam);
+  var W=S3.vw||S3.host.clientWidth||320, H=S3.vh||S3.host.clientHeight||420;
+  return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H,v.z];
+}
+function s3placeDOM(a,el){
+  var m=S3.nodes[a.id];
+  if(!el||!S3.ok||!S3.cam)return;
+  var p=m?s3screen(m.position.x,m.position.y+.9,m.position.z):(function(){var w=s3World(a);return s3screen(w.x,.9,w.z);})();
+  el.style.transform="translate3d("+p[0].toFixed(1)+"px,"+p[1].toFixed(1)+"px,0) translate(-50%,-50%)";
+  el.style.zIndex=String(10+Math.round((1-p[2])*40));
+}
+
 function s3attach(){
   if(!S3.ok||!S3.host)return;
   S3.host.classList.add("s3");
@@ -2685,6 +2698,7 @@ function s3resize(){
   if(!S3.ok)return;
   var w=S3.host.clientWidth||320,h=S3.host.clientHeight||420;
   S3.renderer.setSize(w,h,false);
+  S3.vw=w;S3.vh=h;
   S3.cam=s3camera();
 }
 
@@ -2706,6 +2720,7 @@ function s3loop(ts){
     if(a._mode==="show")m.rotation.z=Math.sin(t*6)*0.06;
     else m.rotation.z*=0.9;
     m.scale.setScalar((a._mode==="sleep"?0.94:1)*1.18);
+    if(typeof sceneNodes!=="undefined"&&sceneNodes[a.id])s3placeDOM(a,sceneNodes[a.id].el);
   });
   // الشمس والقمر
   var hour=(typeof S3.hour==="number")?S3.hour:12;
@@ -2758,12 +2773,7 @@ try{
 var _placeNodeDOM=placeNode;
 placeNode=function(a,n){
   if(S3.ok&&S3.cam){
-    var w=s3World(a), v=new THREE.Vector3(w.x,0.85,w.z).project(S3.cam);
-    var host=S3.host, cv=S3.renderer.domElement;
-    var hc=host.getBoundingClientRect(), rc=cv.getBoundingClientRect();
-    var px=(rc.left-hc.left)+(v.x*.5+.5)*rc.width, py=(rc.top-hc.top)+(-v.y*.5+.5)*rc.height;
-    n.el.style.transform="translate3d("+px.toFixed(1)+"px,"+py.toFixed(1)+"px,0) translate(-50%,-50%)";
-    n.el.style.zIndex=String(10+Math.round((1-v.z)*40));
+    s3placeDOM(a,n.el);
     n.art.style.transform="";
     return;
   }
