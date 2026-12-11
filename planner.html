@@ -203,8 +203,15 @@ h1 span{color:var(--gold)}
     if(!lastText){build();}
     if(!lastText){sumEl.textContent='اعمل الجدول الأول.';return}
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(lastText).then(function(){sumEl.textContent='اتنسخ الجدول، الصقه في أي مكان.'},function(){sumEl.textContent='مش قادر أنسخ، جرّب تحدد النص بنفسك.'});
-    }else{sumEl.textContent='المتصفح مش بيسمح بالنسخ هنا.'}
+      navigator.clipboard.writeText(lastText).then(function(){sumEl.textContent='اتنسخ الجدول، الصقه في أي مكان.'},function(){var ta=document.createElement('textarea');ta.value=lastText;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);sumEl.textContent=ok?'اتنسخ الجدول، الصقه في أي مكان.':'مش قادر أنسخ، جرّب تحدد النص بنفسك.'});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=lastText;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');sumEl.textContent='اتنسخ الجدول، الصقه في أي مكان.'}
+      catch(e){sumEl.textContent='مش قادر أنسخ، جرّب تحدد النص بنفسك.'}
+      document.body.removeChild(ta);
+    }
   });
   addRow('رياضيات',4);
   addRow('فيزياء',3);
