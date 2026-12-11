@@ -1666,6 +1666,7 @@ window.SUBJECTS.push(
           btn.disabled = false; btn.textContent = 'إرسال الطلب';
           if(!r || !r.ok) return payErr($('#orderErr'), (r && r.message) || 'مش قادر أبعت الطلب. جرّب تاني.');
           try{ localStorage.setItem('ms_pay_phone', phone); }catch(e){}
+          payStartWatch();
           const id = r.order && r.order.id;
           const done = $('#orderDone');
           orderForm.hidden = true;
