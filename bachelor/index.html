@@ -617,6 +617,11 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
 .share-link{margin-top:8px;background:none;border:0;padding:0;color:#d9b45b;font-family:inherit;
   font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}
 
+/* faster first paint for long documents */
+.sheet{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.paper{content-visibility:auto;contain-intrinsic-size:auto 800px}
+@media print{.sheet,.paper{content-visibility:visible !important}}
+
 </style>
 </head>
 <body>
