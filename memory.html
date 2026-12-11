@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>لعبة الذاكرة — محمود أشرف</title>
+<meta name="description" content="لعبة ذاكرة بالعربي: اقلب الكروت ولاقي كل زوج متشابه قبل ما الوقت يخلص.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--gold2:#b9924a;--ink:#0b0b0d;--card:#15151a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{
+  font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1b1b22 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;align-items:center;justify-content:center;
+  padding:14px;overflow-x:hidden;
+}
+.wrap{width:100%;max-width:430px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.brand{font-size:12px;letter-spacing:.18em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:22px;letter-spacing:-.2px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.7;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.st i{display:block;font-size:10.5px;color:var(--mut);font-style:normal;letter-spacing:.06em;margin-bottom:3px}
+.st b{font-size:17px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;perspective:900px}
+.tile{position:relative;aspect-ratio:1/1;border-radius:14px;cursor:pointer;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,.8,.3,1);background:transparent;border:0;padding:0}
+.tile .face{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:27px}
+.tile .back{background:linear-gradient(160deg,#22222b,#14141a);border:1px solid #34343d;color:#5c5c69;font-size:20px}
+.tile .front{background:linear-gradient(160deg,#2b2519,#1a1710);border:1px solid var(--gold2);transform:rotateY(180deg)}
+.tile.flip{transform:rotateY(180deg)}
+.tile.done .front{border-color:#4c7a4c;background:linear-gradient(160deg,#1d2a1d,#141a14);box-shadow:0 0 0 1px #3c6b3c inset,0 0 18px rgba(96,180,96,.18)}
+.tile.done{pointer-events:none}
+.tile.shake{animation:sh .34s}
+@keyframes sh{0%,100%{transform:rotateY(180deg) translateX(0)}30%{transform:rotateY(180deg) translateX(-5px)}70%{transform:rotateY(180deg) translateX(5px)}}
+.btn{width:100%;margin-top:14px;border:0;border-radius:15px;padding:15px;font-size:15.5px;font-weight:700;font-family:inherit;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;cursor:pointer;transition:transform .12s,filter .2s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:8px;font-weight:600;font-size:14px}
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.diff button{background:#15151a;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:10px 4px;font-family:inherit;font-size:13px;cursor:pointer}
+.diff button.on{background:linear-gradient(180deg,#2a2418,#1c1810);border-color:var(--gold2);color:var(--gold);font-weight:700}
+.msg{position:fixed;inset:0;background:rgba(6,6,8,.86);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.msg.on{display:flex}
+.card2{width:100%;max-width:340px;background:linear-gradient(180deg,#1a1a21,#101014);border:1px solid var(--gold2);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.card2 h2{font-size:21px;margin-bottom:6px}
+.card2 h2 span{color:var(--gold)}
+.card2 p{font-size:13.5px;color:var(--mut);line-height:1.9;margin-bottom:16px}
+.big{font-size:34px;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:16px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:20px}.board{gap:6px}.tile .face{font-size:23px;border-radius:12px}.tile{border-radius:12px}
+  .wrap{padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><b>محمود</b> أشرف</div>
+    <div class="brand">لعبة الذاكرة</div>
+  </div>
+  <h1>لاقي كل <span>زوج</span></h1>
+  <p class="sub">اقلب كرتين في المرة. لو الاتنين زي بعض بيفضلوا مكشوفين، ولو مختلفين بيرجعوا. خلّص اللوحة كلها قبل ما الوقت يخلص.</p>
+
+  <div class="diff">
+    <button data-lv="4" class="on">سهل ٨ كروت</button>
+    <button data-lv="6">وسط ١٢ كارت</button>
+    <button data-lv="8">صعب ١٦ كارت</button>
+  </div>
+
+  <div class="stats">
+    <div class="st"><i>الوقت</i><b id="tm">٠:٠٠</b></div>
+    <div class="st"><i>المحاولات</i><b id="mv">٠</b></div>
+    <div class="st"><i>الأزواج</i><b id="pr">٠/٤</b></div>
+  </div>
+
+  <div class="board" id="board"></div>
+  <button class="btn" id="again">لعبة جديدة</button>
+  <button class="btn ghost" id="reset">ابدأ من الأول</button>
+  <div class="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+
+<div class="msg" id="msg">
+  <div class="card2">
+    <h2 id="mt">خلصت! <span>برافو</span></h2>
+    <div class="big" id="ms">٠:٠٠</div>
+    <p id="mp"></p>
+    <button class="btn" id="mbtn">العب تاني</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ICONS=['🌙','⭐','🔥','🌿','🍋','🎈','🐝','🧿','🎯','🍇','⚡','🪐','🎵','🦋','🍉','🛡️'];
+  var board=document.getElementById('board'),tmEl=document.getElementById('tm'),mvEl=document.getElementById('mv'),prEl=document.getElementById('pr');
+  var pairs=4, moves=0, found=0, secs=0, timer=null, first=null, lock=false, started=false;
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return AR[+c]||c}).join('')}
+  function clock(s){var m=Math.floor(s/60),r=s%60;return ar(m)+':'+(r<10?'٠':'')+ar(r)}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+  function build(){
+    clearInterval(timer);timer=null;moves=0;found=0;secs=0;first=null;lock=false;started=false;
+    mvEl.textContent='٠';prEl.textContent='٠/'+ar(pairs);tmEl.textContent='٠:٠٠';
+    document.getElementById('msg').classList.remove('on');
+    var pick=shuffle(ICONS.slice()).slice(0,pairs);
+    var deck=shuffle(pick.concat(pick));
+    board.innerHTML='';
+    deck.forEach(function(ic,i){
+      var b=document.createElement('button');
+      b.className='tile';b.type='button';b.setAttribute('aria-label','كارت');
+      b.innerHTML='<div class="face back">✦</div><div class="face front">'+ic+'</div>';
+      b.dataset.ic=ic;
+      b.addEventListener('click',function(){tap(b)});
+      board.appendChild(b);
+    });
+  }
+  function startClock(){
+    if(started)return;started=true;
+    timer=setInterval(function(){secs++;tmEl.textContent=clock(secs)},1000);
+  }
+  function tap(el){
+    if(lock||el.classList.contains('flip')||el.classList.contains('done'))return;
+    startClock();
+    el.classList.add('flip');
+    if(!first){first=el;return}
+    moves++;mvEl.textContent=ar(moves);
+    if(first.dataset.ic===el.dataset.ic){
+      first.classList.add('done');el.classList.add('done');
+      first=null;found++;prEl.textContent=ar(found)+'/'+ar(pairs);
+      if(found===pairs)win();
+    }else{
+      lock=true;var a=first;first=null;
+      a.classList.add('shake');el.classList.add('shake');
+      setTimeout(function(){
+        a.classList.remove('flip','shake');el.classList.remove('flip','shake');lock=false;
+      },560);
+    }
+  }
+  function win(){
+    clearInterval(timer);timer=null;
+    var best=Math.max(1,Math.round(pairs*2/Math.max(1,secs)*60));
+    document.getElementById('ms').textContent=clock(secs);
+    document.getElementById('mp').textContent='خلّصت '+ar(pairs)+' أزواج في '+ar(moves)+' محاولة. كل ما المحاولات تقل والوقت يقل، درجتك تطلع أعلى.';
+    document.getElementById('mt').innerHTML='خلصت! <span>برافو</span>';
+    setTimeout(function(){document.getElementById('msg').classList.add('on')},380);
+  }
+  document.querySelectorAll('.diff button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.diff button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      pairs=+b.dataset.lv;build();
+    });
+  });
+  document.getElementById('again').addEventListener('click',build);
+  document.getElementById('reset').addEventListener('click',build);
+  document.getElementById('mbtn').addEventListener('click',build);
+  build();
+})();
+</script>
+</body>
+</html>
