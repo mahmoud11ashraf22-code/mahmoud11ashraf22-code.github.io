@@ -302,6 +302,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
           '<a class="btn mini" style="text-decoration:none" target="_blank" rel="noopener" href="' + waLink(o.phone, waMsg) + '">واتساب للطالب</a>' +
           '<a class="btn mini" style="text-decoration:none" href="tel:' + esc(o.phone) + '">اتصال</a>' +
           '<button class="btn mini" data-act="note" data-id="' + o.id + '">ملاحظة</button>' +
+          '<button class="btn mini red" data-act="delete" data-id="' + o.id + '">مسح</button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -443,6 +444,15 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
     if(act === 'copy'){
       var code = btn.getAttribute('data-code') || '';
       navigator.clipboard.writeText(code).then(function(){ toast('اتنسخ: ' + code); }, function(){ toast(code); });
+      return;
+    }
+    if(act === 'delete'){
+      if(!confirm('تمسح الطلب #' + id + ' نهائيًا؟ مفيش رجوع بعد كده.')) return;
+      btn.disabled = true;
+      api('/api/admin/delete', { method:'POST', body:{ id:id } }).then(function(r){
+        btn.disabled = false;
+        if(r && r.ok){ toast('اتمسح.'); load(); } else toast('مش حصل.');
+      });
       return;
     }
     if(act === 'note'){
