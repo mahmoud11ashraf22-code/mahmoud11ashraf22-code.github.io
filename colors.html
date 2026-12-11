@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>لعبة الألوان — محمود أشرف</title>
+<meta name="description" content="لعبة الألوان: شوف الترتيب وكرّره. كل دور بيزيد لون، شوف هتوصل لفين.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;justify-content:center;padding:14px;overflow-x:hidden}
+.wrap{width:100%;max-width:420px;display:flex;flex-direction:column;min-height:calc(100dvh - 28px)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:22px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.7;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.st i{display:block;font-size:10.5px;color:var(--mut);font-style:normal;margin-bottom:3px}
+.st b{font-size:16px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.pad{aspect-ratio:1/1;border-radius:20px;border:1px solid #34343d;cursor:pointer;transition:transform .09s,box-shadow .12s,filter .12s;
+  display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:rgba(0,0,0,.35);filter:saturate(.7) brightness(.55)}
+.pad:active{transform:scale(.97)}
+.pad.lit{filter:saturate(1.15) brightness(1.25);box-shadow:0 0 40px rgba(255,255,255,.25) inset,0 0 26px rgba(230,192,122,.3)}
+.p0{background:linear-gradient(160deg,#f0d49a,#c99f52)}
+.p1{background:linear-gradient(160deg,#9ad6f0,#4a86a8)}
+.p2{background:linear-gradient(160deg,#f0a89a,#a8534a)}
+.p3{background:linear-gradient(160deg,#a8f0b0,#4aa85a)}
+.msg{text-align:center;font-size:14px;font-weight:700;min-height:24px;margin-bottom:10px;color:var(--gold);line-height:1.7}
+.btn{width:100%;border:0;border-radius:15px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:auto;padding-top:12px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:20px}
+  .pads{gap:9px}
+  .pad{border-radius:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">لعبة الألوان</div></div>
+  <h1>لعبة <span>الألوان</span></h1>
+  <p class="sub">اللعبة بتنوّر لون لون، وانت بتكرر الترتيب بنفس السكة. كل دور بيزيد لون، لو غلطت تبدأ من جديد.</p>
+
+  <div class="stats">
+    <div class="st"><i>الجولة</i><b id="lvl">١</b></div>
+    <div class="st"><i>أطول سلسلة</i><b id="best">٠</b></div>
+    <div class="st"><i>أعلى جولة</i><b id="top">٠</b></div>
+  </div>
+
+  <div class="pads" id="pads">
+    <div class="pad p0" data-i="0"></div>
+    <div class="pad p1" data-i="1"></div>
+    <div class="pad p2" data-i="2"></div>
+    <div class="pad p3" data-i="3"></div>
+  </div>
+
+  <div class="msg" id="msg">دوس «ابدأ» عشان نلعب</div>
+  <button class="btn" id="start">ابدأ</button>
+  <div class="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
+  var pads=[].slice.call(document.querySelectorAll(".pad"));
+  var lvlEl=document.getElementById("lvl"), bestEl=document.getElementById("best"),
+      topEl=document.getElementById("top"), msgEl=document.getElementById("msg"),
+      startBtn=document.getElementById("start");
+  var seq=[], input=[], playing=false, accepting=false, lvl=1;
+  var best=+(localStorage.getItem("colors_best")||0);
+  var topLvl=+(localStorage.getItem("colors_top")||0);
+  bestEl.textContent=ar(best); topEl.textContent=ar(topLvl);
+
+  var ctx=null;
+  function beep(i,dur){
+    try{
+      ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+      var f=[392,523.25,659.25,783.99][i];
+      var o=ctx.createOscillator(), g=ctx.createGain();
+      o.type="sine"; o.frequency.value=f;
+      g.gain.value=.0001;
+      o.connect(g); g.connect(ctx.destination);
+      var t=ctx.currentTime;
+      g.gain.exponentialRampToValueAtTime(.18,t+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.start(t); o.stop(t+dur+.02);
+    }catch(e){}
+  }
+
+  function light(i,dur){
+    var p=pads[i];
+    p.classList.add("lit");
+    beep(i,dur/1000);
+    if(navigator.vibrate) navigator.vibrate(18);
+    setTimeout(function(){p.classList.remove("lit");},dur);
+  }
+
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+  async function playSeq(){
+    accepting=false;
+    msgEl.textContent="بص كويس…";
+    await sleep(450);
+    for(var i=0;i<seq.length;i++){
+      light(seq[i],420);
+      await sleep(620);
+    }
+    msgEl.textContent="دورك";
+    accepting=true;
+  }
+
+  async function nextRound(){
+    seq.push(Math.floor(Math.random()*4));
+    lvlEl.textContent=ar(seq.length);
+    input=[];
+    await playSeq();
+  }
+
+  function fail(){
+    accepting=false;
+    var len=seq.length-1;
+    if(len>best){best=len;localStorage.setItem("colors_best",best);bestEl.textContent=ar(best);}
+    if(len>topLvl){topLvl=len;localStorage.setItem("colors_top",topLvl);topEl.textContent=ar(topLvl);}
+    msgEl.textContent="غلطت! وصلت لسلسلة "+ar(len)+" لون. دوس ابدأ وجرب تاني.";
+    if(navigator.vibrate) navigator.vibrate([40,60,40]);
+    startBtn.textContent="جرّب تاني";
+    playing=false;
+  }
+
+  pads.forEach(function(p){
+    p.addEventListener("click",async function(){
+      if(!accepting) return;
+      var i=+p.dataset.i;
+      light(i,200);
+      input.push(i);
+      var k=input.length-1;
+      if(input[k]!==seq[k]){ fail(); return; }
+      if(input.length===seq.length){
+        accepting=false;
+        msgEl.textContent="تمام!";
+        await sleep(700);
+        nextRound();
+      }
+    });
+  });
+
+  startBtn.addEventListener("click",function(){
+    if(playing) return;
+    playing=true; seq=[]; input=[]; lvl=1;
+    startBtn.textContent="…";
+    lvlEl.textContent=ar(1);
+    nextRound();
+  });
+})();
+</script>
+</body>
+</html>
