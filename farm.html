@@ -333,7 +333,7 @@ body{
 .upcard .btn{width:auto;padding:10px 14px;border-radius:13px;font-size:12px;white-space:nowrap}
 .herd{display:flex;flex-direction:column;gap:7px}
 .herdrow{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px;
-  padding:4px 10px;min-height:56px;border-radius:14px;background:#fffdf7;border:1px solid rgba(140,105,65,.12)}
+  padding:5px 10px;min-height:64px;border-radius:14px;background:#fffdf7;border:1px solid rgba(140,105,65,.12)}
 .herdrow .bicon{width:48px;height:48px;background:transparent;box-shadow:none;overflow:visible}
 .herdrow .bicon svg{width:50px;height:50px;overflow:visible}
 .herdrow b{font-size:12.5px}
@@ -341,6 +341,55 @@ body{
 #nav .tab{position:relative}
 .tab .dot{top:3px;right:9px;transform:none;left:auto}
 body.sheet-on #toast{bottom:auto;top:18px}
+
+/* ---- per-animal upgrades ---- */
+.card .art{cursor:pointer}
+.lvchip{position:absolute;bottom:5px;right:5px;z-index:2;padding:2px 7px;border-radius:99px;
+  font-size:9.5px;font-weight:900;color:#5a3d05;background:linear-gradient(180deg,#ffe391,#e3a92c);
+  box-shadow:0 3px 8px -4px rgba(120,80,10,.95),0 1px 0 rgba(255,255,255,.6) inset}
+.card.up .art{box-shadow:inset 0 0 0 2px rgba(242,181,58,.55),inset 0 -12px 18px -12px rgba(52,86,26,.65)}
+.card.up .art::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.65) 50%,transparent 58%);
+  transform:translateX(-140%);animation:shine 5.2s ease-in-out infinite}
+@keyframes shine{0%,70%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
+.acard{background:linear-gradient(180deg,#fffefa,#f8efdc);border:1px solid rgba(126,86,44,.2);
+  border-radius:20px;padding:14px;box-shadow:0 12px 24px -18px rgba(52,30,8,.95),0 1px 0 #fff inset;text-align:center}
+.aart{position:relative;width:132px;height:132px;margin:2px auto 6px;border-radius:26px;
+  display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(85% 70% at 50% 88%,rgba(122,196,88,.55),transparent 72%),linear-gradient(180deg,#e8f7d7,#cfe9b3);
+  box-shadow:inset 0 -14px 20px -14px rgba(52,86,26,.6),0 0 0 2px rgba(242,181,58,.35)}
+.aart svg{width:112px;height:112px;overflow:visible;filter:saturate(1.18) contrast(1.06)}
+.aart .lvchip{font-size:11px;padding:3px 9px;bottom:7px;right:7px}
+.ainfo b{display:block;font-size:16px;font-weight:900}
+.ainfo em{font-size:11px;font-style:normal;font-weight:800;color:#8a7358}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.agrid>div{background:#fff;border-radius:13px;padding:8px 4px;box-shadow:inset 0 0 0 1px rgba(126,86,44,.14)}
+.agrid b{display:block;font-size:12.5px;font-weight:900;color:#5b4529}
+.agrid span{font-size:9px;font-weight:800;color:#9c876f}
+.upbox{margin-top:6px;padding:11px;border-radius:16px;
+  background:linear-gradient(120deg,#fff6de,#ffe9b8);border:1px solid rgba(200,150,50,.32)}
+.upbox .uprow{display:flex;justify-content:space-between;align-items:baseline;padding:2px 2px}
+.upbox .uprow b{font-size:12.5px;font-weight:900;color:#5b4529}
+.upbox .uprow span{font-size:10px;font-weight:800;color:#96702a}
+.upbox .btn{margin-top:9px}
+.upbox.done{background:linear-gradient(120deg,#eef6e2,#dff0cc);border-color:rgba(120,160,90,.4)}
+.upbox.done b{display:block;font-size:13px;font-weight:900;color:#3f7a34}
+.upbox.done span{font-size:10.5px;font-weight:800;color:#6d8a52}
+.hinfo{min-width:0}
+.hinfo b{font-size:12.5px;display:block}
+.hinfo b i{font-style:normal;font-size:10.5px;color:#b8860b}
+.hinfo em{font-size:9.5px;font-style:normal;font-weight:800;color:#9c876f}
+.herdrow .hbtn{width:auto;padding:8px 11px;font-size:11px;border-radius:11px;white-space:nowrap}
+.herdrow{grid-template-columns:48px 1fr auto}
+
+.upchip{position:absolute;bottom:5px;left:5px;z-index:2;width:21px;height:21px;border-radius:50%;
+  display:grid;place-items:center;font-size:11px;font-weight:900;color:#5a3d05;
+  background:linear-gradient(180deg,#ffeeb8,#efbc42);
+  box-shadow:0 3px 8px -4px rgba(120,80,10,.95),0 1px 0 rgba(255,255,255,.6) inset;
+  opacity:.6;filter:saturate(.45);transition:opacity .2s,filter .2s}
+.upchip.can{opacity:1;filter:none;animation:upPulse 2.4s ease-in-out infinite}
+@keyframes upPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.grid>.card:last-child:nth-child(odd) .upchip{display:none}
 
 </style>
 </head>
@@ -481,10 +530,13 @@ var PRODUCTS={
 };
 
 var PORDER=["egg","duckEgg","wool","milk","bigEgg"];
-var CAP_BASE=4, CAP_STEP=2, MAX_LEVEL=12;
+var CAP_BASE=4, CAP_STEP=2, MAX_LEVEL=12, MAX_ALVL=5;
 function xpNeed(lvl){return Math.round(60*Math.pow(lvl,1.55));}
 function capOf(lvl){return CAP_BASE+CAP_STEP*(lvl-1);}
 function upgradeCost(lvl){return Math.round((240*Math.pow(1.75,lvl-1))/10)*10;}
+function effectiveCycle(a){var t=TYPES[a.t];return t.cycle*Math.pow(0.87,(a.lvl||1)-1);}
+function yieldOf(a){return 1+Math.floor(((a.lvl||1)-1)/2);}
+function upCost(a){var t=TYPES[a.t];return Math.round(t.cost*0.85*Math.pow(1.8,(a.lvl||1)-1)/10)*10;}
 function fmtTime(ms){
   var s=Math.max(0,Math.ceil(ms/1000));
   if(s<60)return ar(s)+"ث";
@@ -500,7 +552,7 @@ function fresh(){
 }
 function mkAnimal(type){
   var t=TYPES[type];
-  return {id:"a"+(seq++),t:type,fed:0,ready:0,state:"hungry",born:Date.now()};
+  return {id:"a"+(seq++),t:type,fed:0,ready:0,state:"hungry",born:Date.now(),lvl:1,dur:0};
 }
 var demoMode=false;
 function save(){
@@ -526,8 +578,8 @@ function load(){
       if(!TYPES[a.t])return;
       var id=String(a.id||"");
       var m=id.match(/^a(\d+)$/); if(m)seq=Math.max(seq,(+m[1])+1);
-      s.animals.push({id:id||("a"+(seq++)),t:a.t,fed:a.fed||0,ready:a.ready||0,
-        state:a.state==="busy"||a.state==="ready"?a.state:"hungry",born:a.born||Date.now()});
+      s.animals.push({id:id||("a"+(seq++)),t:a.t,fed:a.fed||0,ready:a.ready||0,lvl:clamp(a.lvl||1,1,MAX_ALVL),
+        dur:a.dur||0,state:a.state==="busy"||a.state==="ready"?a.state:"hungry",born:a.born||Date.now()});
     });
     state=s;
     return {fresh:false};
@@ -840,7 +892,8 @@ function feed(a,ev){
   if(animalState(a)!=="hungry"){return false;}
   if(!canAfford(t.feed)){SFX.nope();toast("محتاج "+nf(t.feed)+" جنيه عشان تاكلها","bad");return false;}
   spend(t.feed);
-  a.fed=Date.now();a.ready=Date.now()+t.cycle*1000;a.state="busy";
+  var dur=effectiveCycle(a)*1000;
+  a.fed=Date.now();a.dur=dur;a.ready=Date.now()+dur;a.state="busy";
   SFX.feed();buzz(10);
   var card=document.querySelector('.card[data-id="'+a.id+'"]');
   if(card){
@@ -856,7 +909,7 @@ function feed(a,ev){
 function collect(a){
   var t=TYPES[a.t];
   if(animalState(a)!=="ready")return false;
-  var q=t.qty||1;
+  var q=yieldOf(a);
   state.inv[t.product]=(state.inv[t.product]||0)+q;
   a.state="hungry";a.fed=0;a.ready=0;
   SFX.collect();buzz([12,26,12]);
@@ -866,7 +919,7 @@ function collect(a){
     sparkle(r.left+r.width/2,r.top+r.height/2,16,["#ffd166","#fff","#8ed07a","#f2a33c"]);
     floatText(r.left+r.width/2,r.top+r.height/3,"+"+ar(q)+" "+productName(t.product),"#2e7d32");
   }
-  addXp(t.xp);
+  addXp(t.xp+(q-1)*4);
   updateCard(a);renderSheets();refreshTop();save();
   return true;
 }
@@ -896,6 +949,26 @@ function upgradeBarn(){
   if(b){var r=b.getBoundingClientRect();sparkle(r.left+r.width/2,r.top,18,["#ffd166","#fff","#8ed07a"]);}
   toast("الحظيرة اتوسعت — مكان "+ar(capOf(state.level))+" حيوان","good");
   renderFarm();renderSheets();refreshTop();save();
+  return true;
+}
+
+function upgradeAnimal(a){
+  if(!a)return false;
+  if((a.lvl||1)>=MAX_ALVL){SFX.nope();toast("الحيوان ده وصل أقصى مستوى","bad");return false;}
+  var cost=upCost(a);
+  if(!canAfford(cost)){SFX.nope();toast("محتاج "+nf(cost)+" جنيه للترقية","bad");return false;}
+  spend(cost);
+  a.lvl=(a.lvl||1)+1;
+  SFX.level();buzz([14,30,14]);
+  var card=document.querySelector('.card[data-id="'+a.id+'"]');
+  if(card){
+    var r=card.getBoundingClientRect();
+    sparkle(r.left+r.width/2,r.top+r.height/2,18,["#ffd166","#fff","#f2a33c"]);
+    floatText(r.left+r.width/2,r.top+26,"مستوى "+ar(a.lvl)+" ★","#b8860b");
+  }
+  addXp(12);
+  updateCard(a);renderSheets();refreshTop();save();
+  toast(TYPES[a.t].name+" بقت أسرع — مستوى "+ar(a.lvl),"good");
   return true;
 }
 
@@ -931,10 +1004,15 @@ function buildCard(a,fresh){
   card.className="card"+(fresh?" new":"");card.dataset.id=a.id;card.dataset.t=a.t;
   card.innerHTML=
     '<div class="art">'+artOf(a.t)+'<span class="tmr" style="display:none"></span>'+
-      '<span class="badge" style="display:none">'+prodIcon(t.product,13)+'</span></div>'+
+      '<span class="badge" style="display:none">'+prodIcon(t.product,13)+'</span>'+
+      '<span class="lvchip">★'+ar(a.lvl)+'</span>'+
+      ((a.lvl||1)<MAX_ALVL?'<span class="upchip">⬆</span>':'')+'</div>'+
     '<div class="nm"><b>'+t.name+'</b><em>'+nf(t.feed)+' ج أكل</em></div>'+
     '<div class="bar"><i></i></div>'+
     '<button class="btn"></button>';
+  card.querySelector(".art").addEventListener("click",function(ev){
+    ev.stopPropagation();openAnimal(a.id);
+  });
   card.querySelector("button").addEventListener("click",function(ev){
     ev.stopPropagation();
     var st=animalState(a);
@@ -952,10 +1030,15 @@ function updateCard(a){
   var tmr=card.querySelector(".tmr"), badge=card.querySelector(".badge"),
       bar=card.querySelector(".bar i"), btn=card.querySelector("button");
   card.classList.toggle("ready",st==="ready");
+  card.classList.toggle("up",(a.lvl||1)>1);
+  var lv=card.querySelector(".lvchip");
+  if(lv)lv.textContent="★"+ar(a.lvl||1);
+  var uc=card.querySelector(".upchip");
+  if(uc)uc.classList.toggle("can",state.coins>=upCost(a));
   var art=card.querySelector(".art");
   var svgWrap=art.querySelector("svg");
   if(st==="busy"){
-    var left=a.ready-Date.now(), total=t.cycle*1000;
+    var left=a.ready-Date.now(), total=a.dur||t.cycle*1000;
     var pct=clamp(100-left/total*100,0,100);
     bar.style.width=pct+"%";
     tmr.style.display="block";tmr.textContent=fmtTime(left);
@@ -1047,7 +1130,7 @@ function barnHTML(){
       '<div><b>'+nf(state.coins)+' ج</b><span>الكاش</span></div>'+
     '</div></div>'+
     '<div class="upcard"><div class="upinfo"><b>توسيع الحظيرة</b>'+
-      '<em>+'+(CAP_STEP)+' مكان جديد للحيوانات</em></div>'+
+      '<em>+'+ar(CAP_STEP)+' مكان جديد للحيوانات</em></div>'+
       '<button class="btn gold upbtn" id="doUpgrade"'+(state.level>=MAX_LEVEL?" disabled":"")+'>'+
       (state.level>=MAX_LEVEL?"أقصى حجم":nf(cost)+" ج")+'</button></div>';
   if(state.level>=MAX_LEVEL){
@@ -1055,22 +1138,62 @@ function barnHTML(){
   }else{
     html+='<div class="snote dim">الترقية بتفتح حيوانات جديدة كمان: البقرة مستوى ٢، النعامة مستوى ٣.</div>';
   }
-  html+='<div class="stitle">حيواناتك</div><div class="herd">';
+  html+='<div class="stitle">حيواناتك — طوّر كل واحد لوحده</div><div class="herd">';
   if(!state.animals.length)html+='<div class="snote">لسه مفيش حيوانات.</div>';
-  ORDER.forEach(function(k){
-    var c=state.animals.filter(function(a){return a.t===k}).length;
-    if(!c)return;
-    var t=TYPES[k];
-    html+='<div class="herdrow"><span class="bicon">'+artOf(k)+'</span><b>'+t.name+'</b><span class="hn">× '+ar(c)+'</span></div>';
+  state.animals.forEach(function(a){
+    var t=TYPES[a.t],lvl=a.lvl||1,maxed=lvl>=MAX_ALVL;
+    html+='<div class="herdrow"><span class="bicon">'+artOf(a.t)+'</span>'+
+      '<div class="hinfo"><b>'+t.name+' <i>★'+ar(lvl)+'</i></b><em>'+ar(Math.round(effectiveCycle(a)))+' ث · '+ar(yieldOf(a))+' منتج</em></div>'+
+      '<button class="btn '+(maxed?'ghost':'gold')+' hbtn" data-up="'+a.id+'"'+(maxed?' disabled':'')+'>'+
+      (maxed?'أقصى مستوى':nf(upCost(a))+' ج')+'</button></div>';
   });
   html+='</div>';
   return html;
+}
+function animalHTML(a){
+  var t=TYPES[a.t],lvl=a.lvl||1,maxed=lvl>=MAX_ALVL;
+  var nxt={t:a.t,lvl:Math.min(lvl+1,MAX_ALVL)};
+  var nowC=Math.round(effectiveCycle(a)),nxC=Math.round(effectiveCycle(nxt));
+  var yNow=yieldOf(a),yNext=yieldOf(nxt);
+  var html='<div class="acard">'+
+    '<div class="aart">'+artOf(a.t)+'<span class="lvchip">★'+ar(lvl)+'</span></div>'+
+    '<div class="ainfo"><b>'+t.name+'</b><em>مستوى '+ar(lvl)+' من '+ar(MAX_ALVL)+'</em></div>'+
+    '<div class="agrid">'+
+      '<div><b>'+ar(nowC)+' ث</b><span>الدورة دلوقتي</span></div>'+
+      '<div><b>'+ar(yNow)+'</b><span>منتج كل دورة</span></div>'+
+      '<div><b>'+nf(Math.round((PRODUCTS[t.product].price*yNow-t.feed)/(nowC/60)))+' ج</b><span>دخل/دقيقة</span></div>'+
+    '</div>';
+  if(maxed){
+    html+='<div class="upbox done"><b>وصل لأقصى مستوى ★'+ar(MAX_ALVL)+'</b><span>مفيش ترقية بعد كده</span></div>';
+  }else{
+    html+='<div class="upbox"><div class="uprow"><b>'+ar(nowC)+' ث → '+ar(nxC)+' ث</b><span>الدورة تقصر '+ar(Math.round((1-nxC/nowC)*100))+'٪</span></div>'+
+      (yNext>yNow?'<div class="uprow"><b>'+ar(yNow)+' → '+ar(yNext)+'</b><span>المنتج يزيد</span></div>':'')+
+      '<button class="btn gold" id="doUpAnimal">ترقية بـ '+nf(upCost(a))+' ج</button></div>';
+  }
+  html+='</div>';
+  return html;
+}
+function renderAnimal(){
+  var el=$("#sheetAnimal .sbody");
+  if(!el)return;
+  var a=state.animals.filter(function(x){return x.id===curAnimal})[0]||state.animals[0];
+  if(!a){closeSheet();return;}
+  el.innerHTML=animalHTML(a);
+  var b=$("#doUpAnimal",el);
+  if(b)b.addEventListener("click",function(e){e.stopPropagation();upgradeAnimal(a);renderAnimal();});
+}
+var curAnimal=null;
+function openAnimal(id){
+  var a=state.animals.filter(function(x){return x.id===id})[0];
+  if(!a)return;
+  curAnimal=id;openSheet("animal");
 }
 function renderMarket(){var el=$("#sheetMarket .sbody");if(el)el.innerHTML=marketHTML();bindSheet("#sheetMarket");}
 function renderBarn(){var el=$("#sheetBarn .sbody");if(el)el.innerHTML=barnHTML();bindSheet("#sheetBarn");}
 function renderSheets(){
   if(openSheetName==="market")renderMarket();
   if(openSheetName==="barn")renderBarn();
+  if(openSheetName==="animal")renderAnimal();
 }
 function bindSheet(sel){
   var root=$(sel);if(!root)return;
@@ -1079,6 +1202,12 @@ function bindSheet(sel){
   });
   $$(".buybtn",root).forEach(function(b){
     b.addEventListener("click",function(e){e.stopPropagation();buy(b.dataset.buyBtn);});
+  });
+  $$(".hbtn",root).forEach(function(b){
+    b.addEventListener("click",function(e){e.stopPropagation();
+      var a=state.animals.filter(function(x){return x.id===b.dataset.up})[0];
+      if(a){upgradeAnimal(a);renderBarn();}
+    });
   });
   var up=$("#doUpgrade",root);
   if(up)up.addEventListener("click",function(e){e.stopPropagation();upgradeBarn();});
@@ -1090,14 +1219,17 @@ function buildSheets(){
   var host=$("#sheets");
   host.innerHTML=
     '<div class="sheetwrap" id="sheetMarket">'+sheetShell("market","السوق","")+'</div>'+
-    '<div class="sheetwrap" id="sheetBarn">'+sheetShell("barn","ترقية الحظيرة","")+'</div>';
+    '<div class="sheetwrap" id="sheetBarn">'+sheetShell("barn","ترقية الحظيرة","")+'</div>'+
+    '<div class="sheetwrap" id="sheetAnimal">'+sheetShell("animal","ترقية الحيوان","")+'</div>';
   renderMarket();renderBarn();
 }
 function openSheet(name){
   var w=$("#sheet"+name.charAt(0).toUpperCase()+name.slice(1));
   if(!w)return;
   openSheetName=name;
-  if(name==="market")renderMarket();else renderBarn();
+  if(name==="market")renderMarket();
+  else if(name==="animal")renderAnimal();
+  else renderBarn();
   w.classList.add("open");
   document.body.classList.add("sheet-on");
   $$("#nav .tab").forEach(function(t){t.classList.toggle("on",t.dataset.tab===name);});
@@ -1141,7 +1273,7 @@ function advanceAll(){
 }
 window.FARM={
   get state(){return state;},
-  buy:buy,feed:feed,collect:collect,sell:sellProduct,upgrade:upgradeBarn,
+  buy:buy,feed:feed,collect:collect,sell:sellProduct,upgrade:upgradeBarn,upAnimal:upgradeAnimal,
   save:save,load:function(){return load();},advance:advanceAll,
   render:function(){renderFarm();renderSheets();refreshTop();},
   errors:ERRORS,
@@ -1153,11 +1285,12 @@ function seedDemo(){
   state=fresh();seq=1;
   state.coins=1860;state.level=3;state.xp=95;
   state.inv={egg:7,duckEgg:3,wool:2,milk:4,bigEgg:1};
-  var plan=[["chicken","hungry"],["cow","busy",21000],["sheep","ready"],["duck","ready"],["ostrich","busy",43000]];
+  var plan=[["chicken","hungry",0,1],["cow","busy",21000,2],["sheep","ready",0,3],["duck","ready",0,1],["ostrich","busy",43000,2]];
   plan.forEach(function(p){
     var a=mkAnimal(p[0]);var t=TYPES[p[0]];
-    if(p[1]==="busy"){a.state="busy";a.fed=Date.now()-3000;a.ready=Date.now()+p[2];}
-    else if(p[1]==="ready"){a.state="ready";a.fed=Date.now()-t.cycle*1000-5000;a.ready=Date.now()-5000;}
+    if(p[3])a.lvl=p[3];
+    if(p[1]==="busy"){a.state="busy";a.fed=Date.now()-3000;a.dur=effectiveCycle(a)*1000;a.ready=Date.now()+p[2];}
+    else if(p[1]==="ready"){a.state="ready";a.fed=Date.now()-5000;a.dur=effectiveCycle(a)*1000;a.ready=Date.now()-5000;}
     state.animals.push(a);
   });
 }
@@ -1191,7 +1324,7 @@ function boot(){
     setTimeout(function(){toast("ابدأ بفرخة واحدة… السوق فيه كل حاجة","good");},700);
   }
   var qm=location.search.match(/[?&]open=([a-z]+)/);
-  if(qm){setTimeout(function(){openSheet(qm[1]==="barn"?"barn":"market");},260);}
+  if(qm){setTimeout(function(){openSheet(["market","barn","animal"].indexOf(qm[1])>=0?qm[1]:"market");},260);}
   if(/[?&]selftest/.test(location.search))runSelfTest();
 }
 
@@ -1239,6 +1372,17 @@ function runSelfTest(){
       chk("الحيوان المقفول مبيتباعش",buy("ostrich")===false);
       var s2=state.animals[1];feed(s2);advanceAll();collect(s2);
       chk("دورة تانية شغالة",state.inv.egg===1);
+      var a0=state.animals[0],cycle0=effectiveCycle(a0),y0=yieldOf(a0);
+      state.coins+=3000;refreshTop();
+      var c3=state.coins,costA=upCost(a0);
+      chk("ترقية حيوان",upgradeAnimal(a0)===true);
+      chk("خصم سعر ترقية الحيوان",state.coins===c3-costA,String(state.coins)+" vs "+(c3-costA));
+      chk("مستوى الحيوان زاد",a0.lvl===2,"lvl "+a0.lvl);
+      chk("الدورة قصرت",effectiveCycle(a0)<cycle0,String(cycle0.toFixed(1))+" -> "+effectiveCycle(a0).toFixed(1));
+      chk("المنتج بيزيد من مستوى ٣",yieldOf({t:"chicken",lvl:3})===2);
+      feed(a0);chk("الدورة الجديدة اتسجلت",Math.round(a0.dur)===Math.round(effectiveCycle(a0)*1000));
+      advanceAll();collect(a0);
+      chk("جمع بعد الترقية",state.inv.egg===2,String(state.inv.egg));
       save();
       chk("اتحفظ في المتصفح",!!localStorage.getItem(KEY));
       chk("مفيش أخطاء",ERRORS.length===0,ERRORS.join("|"));
