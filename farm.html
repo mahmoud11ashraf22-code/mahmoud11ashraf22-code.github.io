@@ -240,6 +240,15 @@ body.night #grain{opacity:.32}
   line-height:1.7;padding:8px;backdrop-filter:saturate(.6)}
 
 /* ---------- bottom nav ---------- */
+#feedAll{position:fixed;left:50%;bottom:162px;transform:translate(-50%,10px) scale(.96);z-index:16;
+  display:none;align-items:center;gap:6px;padding:8px 16px;border:0;border-radius:99px;cursor:pointer;
+  font-family:inherit;font-size:12px;font-weight:900;color:#4a2c05;
+  background:linear-gradient(180deg,#ffcf74,#eda334 72%,#e0952a);
+  box-shadow:0 10px 20px -10px rgba(120,70,10,.9),0 1px 0 rgba(255,255,255,.5) inset,0 -2px 0 rgba(0,0,0,.14) inset;
+  transition:opacity .25s,transform .25s}
+#feedAll.on{display:flex;opacity:1;transform:translate(-50%,0) scale(1)}
+#feedAll:active{transform:translate(-50%,0) scale(.96)}
+#feedAll:disabled{opacity:.55;filter:saturate(.5)}
 #collectAll{position:fixed;left:50%;bottom:124px;transform:translate(-50%,10px) scale(.96);z-index:16;
   display:none;align-items:center;gap:6px;padding:8px 18px;border:0;border-radius:99px;cursor:pointer;
   font-family:inherit;font-size:12.5px;font-weight:900;color:#fff;
@@ -588,6 +597,10 @@ body.sheet-on #toast{bottom:auto;top:18px}
     الترقية</button>
 </div></div>
 
+<button id="feedAll" type="button">
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-6 4-11 11-12-1 7-5 11-11 12z"/><path d="M5 19c2-4 5-7 9-9"/></svg>
+  <b id="feedAllTxt">اطعم الكل</b>
+</button>
 <button id="collectAll" type="button">
   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
   <b id="collectAllTxt">اجمع الكل</b>
@@ -1067,6 +1080,31 @@ function incomePerMin(){
 function readyCount(){
   return state.animals.filter(function(a){return animalState(a)==="ready";}).length;
 }
+function hungryList(){
+  return state.animals.filter(function(a){return animalState(a)==="hungry";});
+}
+function feedAllCost(list){
+  return list.reduce(function(sum,a){return sum+TYPES[a.t].feed;},0);
+}
+function updateFeedAll(){
+  var b=$("#feedAll");if(!b)return;
+  var list=hungryList(),cost=feedAllCost(list);
+  var show=list.length>=2&&openSheetName===null;
+  b.classList.toggle("on",show);
+  b.disabled=show&&state.coins<cost;
+  var t=$("#feedAllTxt");
+  if(t)t.textContent=show?("اطعم الكل · "+nf(cost)+" ج"):"اطعم الكل";
+}
+function feedAll(){
+  var list=hungryList();
+  if(!list.length)return 0;
+  var cost=feedAllCost(list);
+  if(state.coins<cost){SFX.nope();toast("محتاج "+nf(cost)+" جنيه لتغذية الكل","bad");return 0;}
+  var n=0;
+  list.forEach(function(a){if(feed(a))n++;});
+  if(n>0)toast("غذّيت "+ar(n)+" حيوانات بـ "+nf(cost)+" ج","good");
+  return n;
+}
 function updateCollectAll(){
   var b=$("#collectAll");if(!b)return;
   var n=readyCount();
@@ -1078,17 +1116,12 @@ function collectAll(){
   var ready=state.animals.filter(function(a){return animalState(a)==="ready";});
   if(!ready.length)return 0;
   var got=0;
-  ready.forEach(function(a,i){
-    setTimeout(function(){
-      var before=state.inv[TYPES[a.t].product]||0;
-      if(collect(a))got+=(state.inv[TYPES[a.t].product]||0)-before;
-      if(i===ready.length-1){
-        SFX.claim();
-        toast("جمعت "+ar(got)+" منتجات من "+ar(ready.length)+" حيوانات","good");
-      }
-    },i*160);
+  ready.forEach(function(a){
+    var before=state.inv[TYPES[a.t].product]||0;
+    if(collect(a))got+=(state.inv[TYPES[a.t].product]||0)-before;
   });
-  return ready.length;
+  if(got>0){SFX.claim();toast("جمعت "+ar(got)+" منتجات من "+ar(ready.length)+" حيوانات","good");}
+  return got;
 }
 function updateHud(){
   var h=$("#hud");if(!h)return;
@@ -1106,7 +1139,7 @@ function refreshTop(){
   var hasSomething=false;
   for(var k in state.inv){if(state.inv[k]>0)hasSomething=true;}
   dot.style.display=hasSomething?"block":"none";
-  renderQuestStrip();refreshQuestDot();updateHud();updateCollectAll();
+  renderQuestStrip();refreshQuestDot();updateHud();updateCollectAll();updateFeedAll();
 }
 function questCounts(){
   var qs=ensureQuests(),done=0,ready=0;
@@ -1565,6 +1598,7 @@ function openSheet(name){
   document.body.classList.add("sheet-on");
   var hud=$("#hud");if(hud)hud.classList.remove("on");
   var ca=$("#collectAll");if(ca)ca.classList.remove("on");
+  var fa=$("#feedAll");if(fa)fa.classList.remove("on");
   $$("#nav .tab").forEach(function(t){t.classList.toggle("on",t.dataset.tab===name);});
   SFX.buy();buzz(6);
 }
@@ -1679,6 +1713,8 @@ function boot(){
   }
   var ca=$("#collectAll");
   if(ca)ca.addEventListener("click",function(e){e.stopPropagation();collectAll();});
+  var fa=$("#feedAll");
+  if(fa)fa.addEventListener("click",function(e){e.stopPropagation();feedAll();});
   var st=$("#qstrip");
   if(st)st.addEventListener("click",function(){openSheet("quest");});
   var qm=location.search.match(/[?&]open=([a-z]+)/);
@@ -1763,7 +1799,14 @@ function runSelfTest(){
       a0.state="ready";state.animals[1].state="ready";
       refreshTop();
       chk("زر اجمع الكل بيظهر",$("#collectAll").classList.contains("on"),readyCount()+" ready");
-      chk("اجمع الكل شغال",collectAll()===2);
+      chk("اجمع الكل شغال",collectAll()>0);
+      state.coins+=500;state.animals.forEach(function(x){x.state="hungry";x.ready=0;});
+      refreshTop();
+      var hc=feedAllCost(hungryList());
+      chk("زر اطعم الكل بيظهر",$("#feedAll").classList.contains("on"),hungryList().length+" hungry");
+      var beforeFeed=state.coins;
+      chk("اطعم الكل شغال",feedAll()>0,String(hc));
+      chk("خصم تغذية الكل",state.coins===beforeFeed-hc,String(state.coins)+" vs "+(beforeFeed-hc));
       save();
       chk("اتحفظ في المتصفح",!!localStorage.getItem(KEY));
       chk("مفيش أخطاء",ERRORS.length===0,ERRORS.join("|"));
