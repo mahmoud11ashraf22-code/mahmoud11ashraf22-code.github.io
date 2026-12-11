@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>سرعة رد الفعل — محمود أشرف</title>
+<meta name="description" content="اختبر سرعة رد فعلك بالملي ثانية: استنى اللون يتغيّر ودوس على طول.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--gold2:#b9924a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;justify-content:center;padding:14px;overflow-x:hidden}
+.wrap{width:100%;max-width:420px;display:flex;flex-direction:column;min-height:calc(100dvh - 28px)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:22px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.7;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.st i{display:block;font-size:10.5px;color:var(--mut);font-style:normal;margin-bottom:3px}
+.st b{font-size:16px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.pad{flex:1;min-height:300px;border-radius:22px;border:1px solid #34343d;background:linear-gradient(160deg,#1b1b22,#101014);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;
+  cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s;user-select:none}
+.pad.wait{background:linear-gradient(160deg,#2a1d1d,#1a1212);border-color:#6b3d3d}
+.pad.go{background:linear-gradient(160deg,#2f4a2f,#1a2a1a);border-color:#5f9a5f;box-shadow:0 0 60px rgba(95,154,95,.25) inset}
+.pad .big{font-size:44px;font-weight:800;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
+.pad .big.green{color:#a9e2a9}
+.pad .t{font-size:15.5px;line-height:1.9;font-weight:700}
+.pad .s{font-size:12.5px;color:var(--mut);line-height:1.8}
+.btn{width:100%;border:0;border-radius:15px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s;margin-top:12px}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600;font-size:14px}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:auto;padding-top:12px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:20px}
+  .pad .big{font-size:38px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">سرعة رد الفعل</div></div>
+  <h1>سرعة <span>رد فعلك</span></h1>
+  <p class="sub">استنى المربع يبقى أخضر وبعدين دوس على طول. لو دست بدري الجولة بتتحسب غلط.</p>
+
+  <div class="stats">
+    <div class="st"><i>آخر محاولة</i><b id="last">—</b></div>
+    <div class="st"><i>المتوسط</i><b id="avg">—</b></div>
+    <div class="st"><i>أفضل</i><b id="best">—</b></div>
+  </div>
+
+  <div class="pad" id="pad">
+    <div class="t" id="t">دوس عشان تبدأ</div>
+    <div class="big" id="big" style="display:none">—</div>
+    <div class="s" id="s">أول ما اللون يتغيّر اضغط بسرعة</div>
+  </div>
+
+  <button class="btn ghost" id="reset" style="margin-top:12px">صفّر المحاولات</button>
+  <div class="credit">أداة من تصميم محمود أشرف</div>
+</div>
+
+<script>
+(function(){
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return AR[+c]||c}).join('')}
+  var pad=document.getElementById('pad'),tEl=document.getElementById('t'),bigEl=document.getElementById('big'),sEl=document.getElementById('s');
+  var lastEl=document.getElementById('last'),avgEl=document.getElementById('avg'),bestEl=document.getElementById('best');
+  var state='idle',t0=0,timer=null,tries=[];
+  function fmt(ms){return ms===null?'—':ar(Math.round(ms))+' مللي'}
+  function refresh(){
+    if(!tries.length){lastEl.textContent='—';avgEl.textContent='—';return}
+    lastEl.textContent=fmt(tries[tries.length-1]);
+    var sum=tries.reduce(function(a,b){return a+b},0);
+    avgEl.textContent=fmt(sum/tries.length);
+    bestEl.textContent=fmt(Math.min.apply(null,tries));
+  }
+  function setPad(cls,title,big,sub){
+    pad.className='pad'+(cls?' '+cls:'');
+    tEl.textContent=title;
+    if(big===null){bigEl.style.display='none'}
+    else{bigEl.style.display='block';bigEl.textContent=big;bigEl.className='big'+(cls==='go'?' green':'')}
+    sEl.textContent=sub||'';
+  }
+  function arm(){
+    state='waiting';
+    setPad('wait','استنى…','','أول ما يبقى أخضر دوس على طول');
+    var delay=1200+Math.random()*2600;
+    timer=setTimeout(function(){
+      state='go';t0=performance.now();
+      setPad('go','دوس دلوقتي!','','');
+      bigEl.style.display='none';
+    },delay);
+  }
+  function tap(){
+    if(state==='idle'||state==='done'){
+      arm();return;
+    }
+    if(state==='waiting'){
+      clearTimeout(timer);timer=null;
+      state='done';
+      setPad('wait','بدري شوية!','','استنى اللون يتغيّر الأول — دوس تجرب تاني');
+      tEl.textContent='بدري شوية!';
+      bigEl.style.display='none';
+      return;
+    }
+    if(state==='go'){
+      var ms=performance.now()-t0;
+      tries.push(ms);
+      state='done';
+      setPad('go','رد فعلك','','دوس تاني لمحاولة جديدة');
+      bigEl.style.display='block';
+      bigEl.textContent=ar(Math.round(ms))+' مللي';
+      bigEl.className='big green';
+      refresh();
+    }
+  }
+  pad.addEventListener('pointerdown',function(e){e.preventDefault();tap()});
+  document.getElementById('reset').addEventListener('click',function(e){
+    e.stopPropagation();
+    tries=[];refresh();state='idle';
+    setPad('','دوس عشان تبدأ',null,'أول ما اللون يتغيّر اضغط بسرعة');
+    bigEl.style.display='none';
+  });
+  setPad('','دوس عشان تبدأ',null,'أول ما اللون يتغيّر اضغط بسرعة');
+})();
+</script>
+</body>
+</html>
