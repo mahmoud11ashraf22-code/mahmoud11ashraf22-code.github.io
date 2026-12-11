@@ -417,7 +417,7 @@ body.sheet-on #toast{bottom:auto;top:18px}
 .farm.s3 .barnart,.farm.s3 .wellart,.farm.s3 .tree,.farm.s3 .pathpt,.farm.s3 .skydeco,
 .farm.s3 .sunbob,.farm.s3 .grassg{display:none}
 .farm.s3 .crtart{display:none}
-.farm.s3 .crt{width:54px;height:54px}
+.farm.s3 .crt{width:46px;height:46px}
 
 /* ---- انتقال ناعم بين الشاشات ---- */
 #stage.anim{animation:stageIn .26s cubic-bezier(.2,.8,.3,1)}
@@ -1655,9 +1655,11 @@ function rnd(a,b){return a+Math.random()*(b-a);}
 
 function ensureRuntime(a){
   if(a._x===undefined){
-    var i=(a._slot||0), col=i%4, row=Math.floor(i/4)%3;
-    a._hx=0.13+col*0.247+rnd(-0.015,0.015);
-    a._hy=0.44+row*0.215+rnd(-0.015,0.015);
+    var i=(a._slot||0);
+    var HOMES=[[0.096,0.339],[0.342,0.274],[0.588,0.177],[0.798,0.306],[0.219,0.694],[0.518,0.790]];
+    var hm=HOMES[i%HOMES.length];
+    a._hx=hm[0]+rnd(-0.012,0.012);
+    a._hy=hm[1]+rnd(-0.012,0.012);
     a._x=a._hx;a._y=a._hy;
     a._mode="graze";a._until=Date.now()+rnd(800,3200);a._dir=Math.random()>.5?1:-1;
     a._tx=a._x;a._ty=a._y;a._spd=rnd(10,17);
@@ -2531,109 +2533,268 @@ function s3fence(){
   return g;
 }
 
+function s3eyes(g,y,z,dx,r){
+  [-1,1].forEach(function(s){
+    var e=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),new THREE.MeshLambertMaterial({color:0x2a2119}));
+    e.position.set(s*dx,y,z);g.add(e);
+    var w=new THREE.Mesh(new THREE.SphereGeometry(r*.4,6,6),new THREE.MeshBasicMaterial({color:0xffffff}));
+    w.position.set(s*dx+r*.4,y+r*.4,z+r*.55);g.add(w);
+  });
+}
+function s3legs4(g,color,dx,dz,h,r){
+  for(var i=0;i<4;i++){
+    var l=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.85,h,6),s3mat(color));
+    l.position.set((i<2?-1:1)*dx,h/2,(i%2?-1:1)*dz);l.castShadow=true;g.add(l);
+  }
+}
+
 function s3animal(t){
   var g=new THREE.Group();
   if(t==="chicken"){
-    var b=s3sph(.42,0xfdfbf2);b.position.y=.52;b.scale.set(1,.92,1.1);g.add(b);
-    var h=s3sph(.22,0xfdfbf2);h.position.set(0,.92,.3);g.add(h);
-    var beak=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,6),s3mat(0xf2a33c));
-    beak.rotation.x=Math.PI/2;beak.position.set(0,.9,.52);g.add(beak);
-    var comb=s3box(.12,.14,.2,0xd23b2a);comb.position.set(0,1.08,.28);g.add(comb);
-    var tail=s3sph(.2,0xefe7d6);tail.position.set(0,.62,-.42);g.add(tail);
-    var l1=s3cyl(.045,.045,.3,0xe08a2a,5);l1.position.set(-.13,.16,.05);g.add(l1);
-    var l2=s3cyl(.045,.045,.3,0xe08a2a,5);l2.position.set(.13,.16,.05);g.add(l2);
-  }else if(t==="duck"){
-    var b=s3sph(.44,0xfbfaf4);b.position.y=.5;b.scale.set(1,.9,1.25);g.add(b);
-    var h=s3sph(.24,0xfbfaf4);h.position.set(0,.86,.34);g.add(h);
-    var beak=new THREE.Mesh(new THREE.BoxGeometry(.22,.09,.26),s3mat(0xf0a32f));
-    beak.position.set(0,.82,.58);g.add(beak);
-    var wing1=s3sph(.2,0xdfe7ef);wing1.position.set(-.3,.52,0);wing1.scale.set(.6,.9,1.2);g.add(wing1);
-    var wing2=wing1.clone();wing2.position.x=.3;g.add(wing2);
-    var l1=s3cyl(.04,.04,.26,0xe08a2a,5);l1.position.set(-.12,.15,0);g.add(l1);
+    var body=new THREE.Mesh(new THREE.SphereGeometry(.42,12,10),s3mat(0xfdfaf0));body.position.set(0,.56,0);body.scale.set(1,.96,1.16);body.castShadow=true;g.add(body);
+    var wl=s3box(.09,.3,.44,0xefe6d2);wl.position.set(-.37,.54,-.02);wl.rotation.z=.14;g.add(wl);
+    var wr=wl.clone();wr.position.x=.37;wr.rotation.z=-.14;g.add(wr);
+    var neck=s3cyl(.12,.16,.24,0xfdfaf0,8);neck.position.set(0,.83,.15);g.add(neck);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),s3mat(0xfdfaf0));head.position.set(0,.99,.22);head.castShadow=true;g.add(head);
+    s3eyes(g,1.02,.35,.082,.048);
+    var beak=new THREE.Mesh(new THREE.ConeGeometry(.08,.21,6),s3mat(0xf3a63a));beak.rotation.x=Math.PI/2;beak.position.set(0,.965,.44);g.add(beak);
+    var comb=new THREE.Mesh(new THREE.SphereGeometry(.075,7,6),s3mat(0xd9382a));comb.scale.set(1,1.7,.75);comb.position.set(0,1.16,.2);g.add(comb);
+    var wat=new THREE.Mesh(new THREE.SphereGeometry(.055,6,6),s3mat(0xd9382a));wat.position.set(0,.88,.4);g.add(wat);
+    for(var f=0;f<3;f++){var tf=s3box(.13,.28,.07,0xf4eedd);tf.position.set((f-1)*.1,.74,-.44);tf.rotation.x=-.55;tf.rotation.z=(f-1)*.22;g.add(tf);}
+    var l1=s3cyl(.036,.036,.3,0xe08a2a,5);l1.position.set(-.12,.15,.02);g.add(l1);
     var l2=l1.clone();l2.position.x=.12;g.add(l2);
+    var ft1=s3box(.13,.05,.18,0xe08a2a);ft1.position.set(-.12,.03,.08);g.add(ft1);
+    var ft2=ft1.clone();ft2.position.x=.12;g.add(ft2);
+  }else if(t==="duck"){
+    var body=new THREE.Mesh(new THREE.SphereGeometry(.46,12,10),s3mat(0xfcfaf3));body.position.set(0,.52,0);body.scale.set(1,.92,1.3);body.castShadow=true;g.add(body);
+    var wl=s3sph(.22,0xd7e6ef);wl.position.set(-.32,.56,-.05);wl.scale.set(.55,.85,1.25);g.add(wl);
+    var wr=wl.clone();wr.position.x=.32;g.add(wr);
+    var neck=s3cyl(.14,.17,.3,0xfcfaf3,8);neck.position.set(0,.82,.22);g.add(neck);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(.21,10,8),s3mat(0xfcfaf3));head.position.set(0,1.0,.28);g.add(head);
+    s3eyes(g,1.03,.4,.084,.05);
+    var beak=s3box(.2,.08,.28,0xf0a32f);beak.position.set(0,.96,.52);g.add(beak);
+    var l1=s3cyl(.04,.04,.26,0xe08a2a,5);l1.position.set(-.13,.14,0);g.add(l1);
+    var l2=l1.clone();l2.position.x=.13;g.add(l2);
+    var ft1=s3box(.16,.05,.2,0xe08a2a);ft1.position.set(-.13,.03,.06);g.add(ft1);
+    var ft2=ft1.clone();ft2.position.x=.13;g.add(ft2);
   }else if(t==="sheep"){
-    var b=s3sph(.52,0xf6f2e6);b.position.y=.62;b.scale.set(1.15,.95,1.3);g.add(b);
-    var h=s3sph(.26,0x4a4038);h.position.set(0,.72,.62);g.add(h);
-    var wool=s3sph(.3,0xfbf8ee);wool.position.set(0,.95,.2);g.add(wool);
-    for(var i=0;i<4;i++){var l=s3cyl(.06,.06,.4,0x4a4038,5);l.position.set(i<2?-.22:.22,.2,i%2?-.25:.2);g.add(l);}
+    var wool=new THREE.Mesh(new THREE.SphereGeometry(.47,12,10),s3mat(0xfffdf3));wool.position.set(0,.76,0);wool.scale.set(1.02,.94,1.26);wool.castShadow=true;g.add(wool);
+    var puffs=[[0,.99,.1,.36],[-.32,.9,-.26,.32],[.34,.92,-.2,.31],[0,.87,.44,.31]];
+    puffs.forEach(function(p){var s=s3sph(p[3],0xfffcf2);s.position.set(p[0],p[1],p[2]);g.add(s);});
+    var head=s3sph(.27,0x4f4239);head.position.set(0,.86,.66);head.scale.set(1,.95,1.05);g.add(head);
+    s3eyes(g,.92,.88,.09,.052);
+    var ear1=s3box(.16,.07,.1,0x3f342c);ear1.position.set(-.26,.95,.6);ear1.rotation.z=.35;g.add(ear1);
+    var ear2=ear1.clone();ear2.position.x=.26;ear2.rotation.z=-.35;g.add(ear2);
+    s3legs4(g,0x4f4239,.24,.34,.46,.06);
   }else if(t==="cow"){
-    var b=s3sph(.56,0xf7f4ee);b.position.y=.78;b.scale.set(1.1,.95,1.45);g.add(b);
-    var patch=s3sph(.26,0x2b2b2b);patch.position.set(.28,.9,.2);patch.scale.set(.7,1,1.2);g.add(patch);
-    var patch2=s3sph(.22,0x2b2b2b);patch2.position.set(-.25,.78,-.35);g.add(patch2);
-    var h=s3sph(.3,0xf7f4ee);h.position.set(0,1.0,.72);g.add(h);
-    var nose=s3sph(.16,0xe8c6b0);nose.position.set(0,.92,.98);g.add(nose);
-    var h1=s3cyl(.05,.05,.2,0xe8dcc0,5);h1.position.set(-.16,1.25,.7);g.add(h1);
-    var h2=h1.clone();h2.position.x=.16;g.add(h2);
-    for(var k=0;k<4;k++){var lg=s3cyl(.08,.08,.55,0xf7f4ee,5);lg.position.set(k<2?-.28:.28,.28,k%2?-.4:.35);g.add(lg);}
+    var body=new THREE.Mesh(new THREE.SphereGeometry(.58,12,10),s3mat(0xf8f5ef));body.position.set(0,.9,0);body.scale.set(1.08,.96,1.42);body.castShadow=true;g.add(body);
+    var p1=s3sph(.3,0x33302c);p1.position.set(.3,1.0,.1);p1.scale.set(.8,1.05,1.3);g.add(p1);
+    var p2=s3sph(.26,0x33302c);p2.position.set(-.28,.9,-.42);p2.scale.set(.95,1,1.15);g.add(p2);
+    var p3=s3sph(.2,0x33302c);p3.position.set(-.2,1.1,.4);g.add(p3);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(.32,12,10),s3mat(0xf8f5ef));head.position.set(0,1.14,.78);g.add(head);
+    var muzzle=s3sph(.2,0xe9bfb0);muzzle.position.set(0,1.03,1.03);muzzle.scale.set(1.15,.85,1);g.add(muzzle);
+    s3eyes(g,1.2,1.0,.105,.058);
+    var h1=new THREE.Mesh(new THREE.ConeGeometry(.055,.22,6),s3mat(0xe8dcbe));h1.position.set(-.17,1.4,.75);h1.rotation.z=.35;g.add(h1);
+    var h2=h1.clone();h2.position.x=.17;h2.rotation.z=-.35;g.add(h2);
+    var e1=s3box(.18,.08,.1,0xd9cbb4);e1.position.set(-.3,1.24,.78);e1.rotation.z=.4;g.add(e1);
+    var e2=e1.clone();e2.position.x=.3;e2.rotation.z=-.4;g.add(e2);
+    var udder=s3sph(.16,0xf0b8ae);udder.position.set(0,.6,-.3);udder.scale.set(1,.7,1);g.add(udder);
+    var tail=s3cyl(.04,.05,.5,0xf8f5ef,5);tail.position.set(0,.85,-.85);tail.rotation.x=.35;g.add(tail);
+    s3legs4(g,0xf1ece2,.3,.44,.62,.08);
   }else if(t==="bee"){
-    var b=s3sph(.34,0xf2b02a);b.position.y=.62;b.scale.set(1,.9,1.3);g.add(b);
-    var s1=new THREE.Mesh(new THREE.TorusGeometry(.3,.07,6,10),s3mat(0x2f2a22));
-    s1.rotation.y=Math.PI/2;s1.position.set(0,.62,.1);g.add(s1);
-    var s2=s1.clone();s2.position.z=-.22;g.add(s2);
-    var h=s3sph(.2,0x2f2a22);h.position.set(0,.7,.44);g.add(h);
-    var w1=new THREE.Mesh(new THREE.CircleGeometry(.22,8),new THREE.MeshBasicMaterial({color:0xdfeaf5,transparent:true,opacity:.65,side:THREE.DoubleSide}));
-    w1.position.set(-.22,.85,-.05);w1.rotation.set(-.5,0,.6);g.add(w1);
-    var w2=w1.clone();w2.position.x=.22;w2.rotation.z=-.6;g.add(w2);
+    var body=new THREE.Mesh(new THREE.SphereGeometry(.36,12,10),s3mat(0xf5b52c));body.position.set(0,.62,0);body.scale.set(1,.92,1.35);body.castShadow=true;g.add(body);
+    [-.12,.16].forEach(function(zz){var bnd=new THREE.Mesh(new THREE.CylinderGeometry(.345,.345,.14,12),s3mat(0x2f2a22));bnd.rotation.x=Math.PI/2;bnd.position.set(0,.62,zz);bnd.scale.set(1,.9,1);g.add(bnd);});
+    var head=s3sph(.23,0x2f2a22);head.position.set(0,.66,.48);g.add(head);
+    s3eyes(g,.7,.64,.095,.06);
+    var a1=s3cyl(.018,.018,.24,0x2f2a22,4);a1.position.set(-.09,.86,.55);a1.rotation.x=-.5;g.add(a1);
+    var a2=a1.clone();a2.position.x=.09;g.add(a2);
+    var wingMat=new THREE.MeshBasicMaterial({color:0xe8f3ff,transparent:true,opacity:.6,side:THREE.DoubleSide});
+    var w1=new THREE.Mesh(new THREE.CircleGeometry(.26,8),wingMat);w1.position.set(-.26,.84,-.06);w1.rotation.set(-.45,.35,.5);g.add(w1);
+    var w2=new THREE.Mesh(new THREE.CircleGeometry(.26,8),wingMat);w2.position.set(.26,.84,-.06);w2.rotation.set(-.45,-.35,-.5);g.add(w2);
+    g.userData.wings=[w1,w2];
+    var st=new THREE.Mesh(new THREE.ConeGeometry(.06,.22,6),s3mat(0x2f2a22));st.position.set(0,.62,-.52);st.rotation.x=-Math.PI/2;g.add(st);
   }else{
-    var b=s3sph(.46,0xe8e2d2);b.position.y=.66;b.scale.set(1,.9,1.3);g.add(b);
-    var h=s3sph(.24,0xdfd8c6);h.position.set(0,.86,.5);g.add(h);
-    var horn1=new THREE.Mesh(new THREE.ConeGeometry(.05,.28,5),s3mat(0xcbb894));
-    horn1.position.set(-.12,1.05,.48);horn1.rotation.z=.4;g.add(horn1);
-    var horn2=horn1.clone();horn2.position.x=.12;horn2.rotation.z=-.4;g.add(horn2);
-    for(var m=0;m<4;m++){var gl=s3cyl(.05,.05,.42,0xd8cfbb,5);gl.position.set(m<2?-.2:.2,.22,m%2?-.3:.25);g.add(gl);}
+    var body=new THREE.Mesh(new THREE.SphereGeometry(.48,12,10),s3mat(0xf0dcae));body.position.set(0,.78,0);body.scale.set(1.02,.94,1.32);body.castShadow=true;g.add(body);
+    var head=s3sph(.26,0xe0c48c);head.position.set(0,.98,.6);head.scale.set(1,1,1.1);g.add(head);
+    s3eyes(g,1.03,.82,.085,.052);
+    var horn1=new THREE.Mesh(new THREE.ConeGeometry(.05,.3,6),s3mat(0xbfae8d));horn1.position.set(-.13,1.2,.55);horn1.rotation.set(-.35,0,.5);g.add(horn1);
+    var horn2=horn1.clone();horn2.position.x=.13;horn2.rotation.set(-.35,0,-.5);g.add(horn2);
+    var beard=s3box(.1,.16,.06,0xe0c48c);beard.position.set(0,.8,.72);g.add(beard);
+    var e1=s3box(.16,.07,.09,0xd2b784);e1.position.set(-.24,1.05,.6);e1.rotation.z=.45;g.add(e1);
+    var e2=e1.clone();e2.position.x=.24;e2.rotation.z=-.45;g.add(e2);
+    var tail=s3cyl(.04,.05,.32,0xf0dcae,5);tail.position.set(0,.94,-.62);tail.rotation.x=-.5;g.add(tail);
+    s3legs4(g,0xd8bd8a,.23,.3,.5,.055);
   }
   g.userData.t=t;
   return g;
 }
 
+/* ---------- أدوات المشهد ---------- */
+function s3hay(x,z,rot){
+  var g=new THREE.Group();
+  var b=s3cyl(.52,.52,1.05,0xe3bb58,12);b.rotation.z=Math.PI/2;b.position.y=.52;g.add(b);
+  [-.32,0,.32].forEach(function(o){var r=new THREE.Mesh(new THREE.TorusGeometry(.53,.04,5,12),s3mat(0xc9a044));r.rotation.y=Math.PI/2;r.position.set(o,.52,0);g.add(r);});
+  g.position.set(x,0,z);g.rotation.y=rot||0;return g;
+}
+function s3trough(x,z){
+  var g=new THREE.Group();
+  var b=s3box(1.5,.42,.7,0x9a6b3c);b.position.y=.21;g.add(b);
+  var wat=new THREE.Mesh(new THREE.PlaneGeometry(1.32,.54),new THREE.MeshLambertMaterial({color:0x67b9d8}));
+  wat.rotation.x=-Math.PI/2;wat.position.y=.435;g.add(wat);
+  var l1=s3box(.1,.18,.1,0x7a5430);l1.position.set(-.65,.09,.28);g.add(l1);
+  var l2=l1.clone();l2.position.x=.65;g.add(l2);
+  var l3=l1.clone();l3.position.z=-.28;g.add(l3);
+  var l4=l3.clone();l4.position.x=-.65;g.add(l4);
+  g.position.set(x,0,z);return g;
+}
+function s3scarecrow(x,z,rot){
+  var g=new THREE.Group();
+  var pole=s3cyl(.07,.07,1.9,0x8a5f33,6);pole.position.y=.95;g.add(pole);
+  var arms=s3box(1.7,.09,.09,0x8a5f33);arms.position.y=1.5;g.add(arms);
+  var shirt=s3box(.6,.66,.32,0x4f8ec4);shirt.position.y=1.35;g.add(shirt);
+  var head=s3sph(.24,0xe8cf9f);head.position.y=1.83;g.add(head);
+  var hat=new THREE.Mesh(new THREE.ConeGeometry(.34,.24,10),s3mat(0xc9a35a));hat.position.y=2.02;g.add(hat);
+  var hatb=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.04,12),s3mat(0xb8914c));hatb.position.y=1.92;g.add(hatb);
+  s3eyes(g,1.86,.2,.08,.03);
+  var straw1=s3box(.2,.34,.08,0xe7c766);straw1.position.set(-.78,1.3,.02);g.add(straw1);
+  var straw2=straw1.clone();straw2.position.x=.78;g.add(straw2);
+  var patch=s3box(.16,.16,.02,0xd9603f);patch.position.set(.12,1.28,.17);g.add(patch);
+  g.position.set(x,0,z);g.rotation.y=rot||0;return g;
+}
+function s3tractor(x,z,rot){
+  var g=new THREE.Group();
+  var body=s3box(1.9,.7,1.1,0xd0453a);body.position.y=.85;g.add(body);
+  var hood=s3box(1.0,.5,.9,0xc23a30);hood.position.set(.75,.95,0);g.add(hood);
+  var cab=s3box(.85,.85,.95,0xe8e2d2);cab.position.set(-.5,1.45,0);g.add(cab);
+  var glass=s3box(.88,.5,.9,0x9fd3e6);glass.position.set(-.5,1.55,0);g.add(glass);
+  var pipe=s3cyl(.06,.06,.5,0x8b8b8b,6);pipe.position.set(1.15,1.35,.2);g.add(pipe);
+  var w1=s3cyl(.52,.52,.24,0x2f2a26,12);w1.rotation.x=Math.PI/2;w1.position.set(-.6,.52,.62);g.add(w1);
+  var w2=w1.clone();w2.position.z=-.62;g.add(w2);
+  var w3=s3cyl(.34,.34,.2,0x2f2a26,12);w3.rotation.x=Math.PI/2;w3.position.set(.95,.34,.58);g.add(w3);
+  var w4=w3.clone();w4.position.z=-.58;g.add(w4);
+  var rim1=s3cyl(.2,.2,.26,0xd8cf9a,10);rim1.rotation.x=Math.PI/2;rim1.position.set(-.6,.52,.62);g.add(rim1);
+  var rim2=rim1.clone();rim2.position.z=-.62;g.add(rim2);
+  g.position.set(x,0,z);g.rotation.y=rot||0;g.scale.setScalar(.95);return g;
+}
+function s3flower(x,z,col){
+  var g=new THREE.Group();
+  var st=s3cyl(.02,.02,.34,0x4f8a3c,4);st.position.y=.17;g.add(st);
+  var c=new THREE.Mesh(new THREE.IcosahedronGeometry(.09,0),s3mat(col));c.position.y=.36;g.add(c);
+  var cc=new THREE.Mesh(new THREE.IcosahedronGeometry(.04,0),s3mat(0xfff3b0));cc.position.y=.42;g.add(cc);
+  g.position.set(x,0,z);return g;
+}
+function s3butterfly(col){
+  var g=new THREE.Group();
+  var mat=new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide});
+  var w1=new THREE.Mesh(new THREE.CircleGeometry(.11,6),mat);w1.position.x=-.1;g.add(w1);
+  var w2=new THREE.Mesh(new THREE.CircleGeometry(.11,6),mat);w2.position.x=.1;g.add(w2);
+  var body=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.16,4),s3mat(0x3a3026));body.rotation.x=Math.PI/2;g.add(body);
+  g.userData.w=[w1,w2];
+  return g;
+}
+
 function s3build(){
   var sc=new THREE.Scene();
-  sc.background=new THREE.Color(0xa9dcf0);
-  sc.fog=new THREE.Fog(0xa9dcf0,20,44);
+  sc.background=new THREE.Color(0xc8e2ea);
+  sc.fog=new THREE.Fog(0xd6e6d6,24,52);
   var g=new THREE.Group();sc.add(g);
 
-  var ground=new THREE.Mesh(new THREE.PlaneGeometry(46,46),new THREE.MeshLambertMaterial({map:s3groundTex()}));
+  var ground=new THREE.Mesh(new THREE.PlaneGeometry(52,52),new THREE.MeshLambertMaterial({map:s3groundTex()}));
   ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;g.add(ground);
 
-  // مساحة ترابية قدام الحظيرة + ممر
-  var dirt=new THREE.Mesh(new THREE.PlaneGeometry(8,5.4),new THREE.MeshLambertMaterial({color:0x9a7a4f}));
+  // بقع عشب بدرجات مختلفة
+  var pc=[0x76b455,0x8cc063,0x69a44e,0x99c96c,0x82ba5b,0x71ad50];
+  for(var pI=0;pI<16;pI++){
+    var pr=1.5+((pI*7)%5)*.55;
+    var pm=new THREE.Mesh(new THREE.CircleGeometry(pr,12),new THREE.MeshLambertMaterial({color:pc[pI%pc.length]}));
+    pm.rotation.x=-Math.PI/2;
+    pm.position.set(((pI*3.7)%19)-9.5,.006+(pI%3)*.0015,((pI*5.3)%17)-8.5);
+    pm.receiveShadow=true;g.add(pm);
+  }
+
+  // مساحة ترابية قدام الحظيرة + ممرات
+  var dirt=new THREE.Mesh(new THREE.PlaneGeometry(8,5.4),new THREE.MeshLambertMaterial({color:0x9d7c50}));
   dirt.rotation.x=-Math.PI/2;dirt.position.set(-3.2,.02,-1.0);dirt.receiveShadow=true;g.add(dirt);
-  var path=new THREE.Mesh(new THREE.PlaneGeometry(1.9,12),new THREE.MeshLambertMaterial({color:0xc9b48a}));
+  var path=new THREE.Mesh(new THREE.PlaneGeometry(1.9,12),new THREE.MeshLambertMaterial({color:0xc7b184}));
   path.rotation.x=-Math.PI/2;path.position.set(.4,.03,0);path.receiveShadow=true;g.add(path);
+  var path2=new THREE.Mesh(new THREE.PlaneGeometry(6.6,1.5),new THREE.MeshLambertMaterial({color:0xc2ab7e}));
+  path2.rotation.x=-Math.PI/2;path2.position.set(-1.6,.028,3.2);path2.receiveShadow=true;g.add(path2);
 
   g.add(s3barn());
   g.add(s3silo());
   g.add(s3fence());
 
+  // شجر جوه السور (الأركان)
   var spots=[[-6.1,-4.9,.95],[6.1,-4.9,.9],[-6.2,4.6,.85],[6.2,4.4,.8]];
   spots.forEach(function(p){g.add(s3tree(p[0],p[1],p[2]));});
 
-  // شوية شجيرات/صخور صغيرة للتفاصيل
-  for(var i=0;i<12;i++){
-    var r=s3sph(.18+Math.random()*.2,0x8fa07a,0);
-    r.position.set((Math.random()-.5)*12,.12,(Math.random()-.5)*9);
-    r.castShadow=true;g.add(r);
+  // شجيرات وصخور
+  for(var i=0;i<14;i++){
+    var bush=s3sph(.2+((i*3)%4)*.09,0x77a75e,0);
+    bush.position.set(((i*4.1)%15)-7.5,.16,((i*6.7)%15)-7.5);
+    bush.scale.set(1,.8,1);bush.castShadow=true;g.add(bush);
+  }
+  for(var r2=0;r2<9;r2++){
+    var rk=s3sph(.16+((r2*5)%3)*.08,0x9a9a92,0);
+    rk.position.set(((r2*5.9)%17)-8.5,.1,((r2*3.3)%16)-8);
+    rk.castShadow=true;g.add(rk);
   }
 
-  // خضار مزروع جوه السور
-  for(var cRow=0;cRow<3;cRow++){
+  // حقل محاصيل بصفوف واضحة
+  for(var cRow=0;cRow<4;cRow++){
+    var soil=s3box(3.6,.08,.62,0x8b6a44);
+    soil.position.set(2.3,.045,2.2+cRow*.78);soil.receiveShadow=true;g.add(soil);
     for(var cCol=0;cCol<6;cCol++){
-      var cab=s3sph(.22,0x6fae4a,0);
-      cab.position.set(-1.2+cCol*.62,.22,-4.2+cRow*.62);
-      cab.scale.set(1,.8,1);cab.castShadow=true;g.add(cab);
+      var cab=s3sph(.2,cCol%2?0x6cae49:0x5f9d3f,0);
+      cab.position.set(.75+cCol*.6,.22,2.2+cRow*.78);
+      cab.scale.set(1,.85,1);cab.castShadow=true;g.add(cab);
+      var leaf=s3sph(.11,0x86c25a,0);leaf.position.set(.75+cCol*.6,.3,2.2+cRow*.78);g.add(leaf);
     }
   }
-  // أشجار بعيدة لتكوين العمق
-  for(var d=0;d<26;d++){
-    var ang2=Math.random()*Math.PI*2, rad=13+Math.random()*13;
-    var tx=Math.cos(ang2)*rad, tz=Math.sin(ang2)*rad;
-    var tt=s3tree(tx,tz,.75+Math.random()*.55);
+
+  // بالات قش + حوض مياه + فزاعة + بيض
+  g.add(s3hay(-5.3,4.3,.35));g.add(s3hay(-4.45,4.95,-.2));g.add(s3hay(5.0,4.55,.6));
+  g.add(s3trough(-1.5,4.5));
+  g.add(s3scarecrow(3.0,-1.5,-.5));
+  [[-.1,-.35],[.25,-.5],[-.3,-.7]].forEach(function(e){
+    var egg=s3sph(.09,0xfdf8ea,1);egg.position.set(-3.6+e[0],.09,-.2+e[1]);egg.scale.set(1,.8,1.15);egg.castShadow=true;g.add(egg);
+  });
+
+  // تراكتور بره السور
+  g.add(s3tractor(-9.4,1.4,.55));
+
+  // زهور بره السور
+  var fcols=[0xe8506e,0xf2c53d,0xd96fd6,0xf07a3a,0xf5f0e2];
+  for(var fi=0;fi<16;fi++){
+    var ang=(fi/16)*Math.PI*2;
+    var fx=Math.cos(ang)*7.6, fz=Math.sin(ang)*6.6;
+    if(fz<-6.2)continue;
+    var cl=new THREE.Group();
+    for(var k=0;k<3;k++){var fl=s3flower((k-1)*.26,(k%2)*.2,fcols[(fi+k)%fcols.length]);cl.add(fl);}
+    cl.position.set(fx,0,fz);g.add(cl);
+  }
+
+  // أشجار بعيدة للعمق
+  for(var d=0;d<20;d++){
+    var ang2=(d/20)*Math.PI*2+.3, rad=13.5+((d*7)%9);
+    var tt=s3tree(Math.cos(ang2)*rad,Math.sin(ang2)*rad,.8+((d*3)%5)*.12);
     g.add(tt);
   }
 
-  var hemi=new THREE.HemisphereLight(0xdff0ff,0x6b9a4f,.85);sc.add(hemi);
-  var amb=new THREE.AmbientLight(0xffffff,.22);sc.add(amb);
-  var sun=new THREE.DirectionalLight(0xfff2d0,1.25);
+  // فراشات
+  S3.bfly=[];
+  var bcols=[0xf2c53d,0xe8506e,0x9ad3f0,0xf07a3a,0xf5f0e2,0xd96fd6];
+  for(var bi=0;bi<6;bi++){
+    var bf=s3butterfly(bcols[bi]);
+    bf.userData.cx=((bi*3.1)%9)-4;bf.userData.cz=((bi*2.7)%8)-3;
+    bf.userData.rx=1.1+bi*.28;bf.userData.rz=.7+bi*.2;
+    bf.userData.cy=1.1+((bi*2)%4)*.22;bf.userData.sp=.5+bi*.08;bf.userData.ph=bi*1.3;
+    S3.bfly.push(bf);g.add(bf);
+  }
+
+  var hemi=new THREE.HemisphereLight(0xfff1d8,0x5b843c,.62);sc.add(hemi);
+  var amb=new THREE.AmbientLight(0xffe8c8,.2);sc.add(amb);
+  var sun=new THREE.DirectionalLight(0xffd9a4,1.5);
   sun.position.set(9,15,7);sun.castShadow=true;
   sun.shadow.mapSize.width=1024;sun.shadow.mapSize.height=1024;
   sun.shadow.camera.left=-14;sun.shadow.camera.right=14;
@@ -2664,7 +2825,7 @@ function s3sync(){
     var n=S3.nodes[a.id];
     if(!n||n.userData.t!==a.t){
       if(n)S3.world.remove(n);
-      n=s3animal(a.t);n.scale.setScalar(1.18);S3.world.add(n);S3.nodes[a.id]=n;
+      n=s3animal(a.t);n.scale.setScalar(1.14);S3.world.add(n);S3.nodes[a.id]=n;
     }
   });
   Object.keys(S3.nodes).forEach(function(id){
@@ -2680,7 +2841,7 @@ function s3screen(x,y,z){
 function s3placeDOM(a,el){
   var m=S3.nodes[a.id];
   if(!el||!S3.ok||!S3.cam)return;
-  var p=m?s3screen(m.position.x,m.position.y+.9,m.position.z):(function(){var w=s3World(a);return s3screen(w.x,.9,w.z);})();
+  var p=m?s3screen(m.position.x,m.position.y+1.05,m.position.z):(function(){var w=s3World(a);return s3screen(w.x,1.05,w.z);})();
   el.style.transform="translate3d("+p[0].toFixed(1)+"px,"+p[1].toFixed(1)+"px,0) translate(-50%,-50%)";
   el.style.zIndex=String(10+Math.round((1-p[2])*40));
 }
@@ -2719,8 +2880,21 @@ function s3loop(ts){
     m.position.y=bob;
     if(a._mode==="show")m.rotation.z=Math.sin(t*6)*0.06;
     else m.rotation.z*=0.9;
-    m.scale.setScalar((a._mode==="sleep"?0.94:1)*1.18);
+    m.scale.setScalar((a._mode==="sleep"?0.94:1)*1.14);
     if(typeof sceneNodes!=="undefined"&&sceneNodes[a.id])s3placeDOM(a,sceneNodes[a.id].el);
+  });
+  // فراشات ونحل
+  if(S3.bfly)for(var bi2=0;bi2<S3.bfly.length;bi2++){
+    var bf=S3.bfly[bi2],u=bf.userData,tt2=t*u.sp+u.ph;
+    bf.position.set(u.cx+Math.cos(tt2)*u.rx,u.cy+Math.sin(tt2*2.2)*.3,u.cz+Math.sin(tt2)*u.rz);
+    bf.rotation.y=-tt2*.9;
+    var fl=Math.sin(t*16+u.ph)*.85;
+    u.w[0].rotation.y=fl;u.w[1].rotation.y=-fl;
+  }
+  state.animals.forEach(function(a){
+    var mm=S3.nodes[a.id];if(!mm||!mm.userData.wings)return;
+    var wg=Math.sin(t*26+a._phase)*.5;
+    mm.userData.wings[0].rotation.y=wg;mm.userData.wings[1].rotation.y=-wg;
   });
   // الشمس والقمر
   var hour=(typeof S3.hour==="number")?S3.hour:12;
@@ -2737,13 +2911,13 @@ function s3sky(h){
   if(h<5||h>=21)c=new THREE.Color(0x101a33);
   else if(h<7)c=new THREE.Color(0xf3b27a);
   else if(h<11)c=new THREE.Color(0xa9dcf0);
-  else if(h<16)c=new THREE.Color(0xbfe4f2);
+  else if(h<16)c=new THREE.Color(0xc8e2ea);
   else if(h<19)c=new THREE.Color(0xf7c08a);
   else c=new THREE.Color(0x2b3a5c);
   S3.scene.background=c;if(S3.scene.fog)S3.scene.fog.color=c;
   var night=h<6||h>=19;
-  S3.sun.intensity=night?.18:(h>17?.7:1.25);
-  S3.sun.color.set(night?0x9fb6e0:0xfff2d0);
+  S3.sun.intensity=night?.18:(h>17?.85:1.5);
+  S3.sun.color.set(night?0x9fb6e0:(h>16?0xffb976:0xffd9a4));
   S3.hemi.intensity=night?.35:.85;
   S3.amb.intensity=night?.16:.22;
   S3.sun.castShadow=!night;
@@ -2798,4 +2972,4 @@ setTimeout(s3boot,60);
 
 </script>
 </body>
-      </html>
+              </html>
