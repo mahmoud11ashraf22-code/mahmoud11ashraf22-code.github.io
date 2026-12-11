@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>حاسبة الدرجات — أداة من تصميم محمود أشرف</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0b0b0d;color:#f5efe2;font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
+#app{max-width:460px;margin:0 auto;padding:16px 14px 30px}
+header{margin-bottom:14px}
+h1{margin:0 0 6px;font-size:20px;letter-spacing:.04em}
+h1 span{color:#e8b96a}
+p.sub{margin:0;font-size:12.5px;color:#a9a294;line-height:1.8}
+.card{background:#101014;border:1px solid rgba(232,220,192,.14);border-radius:16px;padding:14px;margin-top:14px}
+.total{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:104px;height:104px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.ring .pct b{font-size:22px;color:#e8b96a;line-height:1}
+.ring .pct i{font-size:9px;font-style:normal;color:#8d8677;letter-spacing:.08em;margin-top:3px}
+.big{font-size:26px;font-weight:800;margin:0 0 4px}
+.grade{display:inline-block;font-size:13px;padding:5px 14px;border-radius:999px;background:rgba(232,185,106,.14);color:#f0c67c;border:1px solid rgba(232,185,106,.3)}
+.meta{font-size:12px;color:#a9a294;margin-top:8px;line-height:1.9}
+.rows{margin-top:12px}
+.row{display:grid;grid-template-columns:1fr 64px 64px 34px;gap:6px;align-items:center;margin-bottom:8px}
+.row input{width:100%;background:#16161c;border:1px solid rgba(232,220,192,.16);border-radius:10px;color:#f5efe2;padding:11px 10px;font-size:14px;font-family:inherit;text-align:center}
+.row input[type=text]{text-align:right}
+.row input:focus{outline:none;border-color:rgba(232,185,106,.65)}
+.row .del{border:0;background:rgba(255,255,255,.05);color:#c98b8b;border-radius:10px;height:40px;font-size:16px;cursor:pointer}
+.head-row{display:grid;grid-template-columns:1fr 64px 64px 34px;gap:6px;font-size:11px;color:#8d8677;margin-bottom:6px;text-align:center}
+.head-row span:first-child{text-align:right}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btns button{flex:1;border:0;cursor:pointer;border-radius:12px;padding:13px 8px;font-size:14px;font-weight:700;font-family:inherit}
+#add{background:rgba(232,185,106,.16);color:#f0c67c;border:1px solid rgba(232,185,106,.32)}
+#rst{background:rgba(255,255,255,.05);color:#c9c2b2;border:1px solid rgba(232,220,192,.16)}
+#credit{text-align:center;font-size:11px;color:rgba(232,220,192,.4);margin-top:18px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>حاسبة <span>الدرجات</span></h1>
+    <p class="sub">اكتب درجاتك ووزن كل مادة، وتعرف نسبتك وتقديرك على طول — من غير ورق ولا آلة حاسبة.</p>
+  </header>
+
+  <div class="card total">
+    <div class="ring">
+      <svg width="104" height="104" viewBox="0 0 104 104">
+        <circle cx="52" cy="52" r="45" fill="none" stroke="#1d1d24" stroke-width="9"></circle>
+        <circle id="arc" cx="52" cy="52" r="45" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d79b"></stop><stop offset="1" stop-color="#dca44a"></stop></linearGradient></defs>
+      </svg>
+      <div class="pct"><b id="pct">٠٪</b><i>النسبة</i></div>
+    </div>
+    <div>
+      <div class="big" id="gradeTxt">—</div>
+      <div class="grade" id="gradePill">التقدير</div>
+      <div class="meta" id="meta">ضيف المواد وابدأ</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="head-row"><span>المادة</span><span>درجتك</span><span>من</span><span></span></div>
+    <div class="rows" id="rows"></div>
+    <div class="btns">
+      <button id="add">+ ضيف مادة</button>
+      <button id="rst">مسح الكل</button>
+    </div>
+  </div>
+
+  <div id="credit">أداة من تصميم محمود أشرف</div>
+</div>
+<script>
+(function(){
+"use strict";
+var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function ar(n){ return String(n).split("").map(function(d){ return AR[+d]||d; }).join(""); }
+var rowsEl=document.getElementById("rows"), pctEl=document.getElementById("pct"), arcEl=document.getElementById("arc");
+var gradeTxt=document.getElementById("gradeTxt"), gradePill=document.getElementById("gradePill"), metaEl=document.getElementById("meta");
+var DEF=[["لغة عربية",70,80],["رياضيات",55,60],["إنجليزي",48,60],["علوم",40,50]];
+var data=[];
+try{ var saved=JSON.parse(localStorage.getItem("grades_v1")||"null"); if(saved && saved.length) data=saved; }catch(e){}
+if(!data.length) data=DEF.map(function(r){ return {n:r[0], g:r[1], m:r[2]}; });
+function save(){ try{ localStorage.setItem("grades_v1", JSON.stringify(data)); }catch(e){} }
+function gradeOf(p){
+  if(p>=85) return "ممتاز";
+  if(p>=75) return "جيد جدًا";
+  if(p>=65) return "جيد";
+  if(p>=50) return "مقبول";
+  return "راسب";
+}
+function render(){
+  rowsEl.innerHTML="";
+  data.forEach(function(r, i){
+    var d=document.createElement("div");
+    d.className="row";
+    d.innerHTML='<input type="text" value="" aria-label="اسم المادة">' +
+      '<input type="number" inputmode="numeric" min="0" aria-label="درجتك">' +
+      '<input type="number" inputmode="numeric" min="1" aria-label="من">' +
+      '<button class="del" aria-label="حذف">×</button>';
+    var ins=d.querySelectorAll("input");
+    ins[0].value=r.n; ins[1].value=r.g; ins[2].value=r.m;
+    ins[0].addEventListener("input", function(){ data[i].n=ins[0].value; save(); });
+    ins[1].addEventListener("input", function(){ data[i].g=parseFloat(ins[1].value)||0; save(); calc(); });
+    ins[2].addEventListener("input", function(){ data[i].m=parseFloat(ins[2].value)||0; save(); calc(); });
+    d.querySelector(".del").addEventListener("click", function(){ data.splice(i,1); save(); render(); calc(); });
+    rowsEl.appendChild(d);
+  });
+  calc();
+}
+function calc(){
+  var g=0, m=0;
+  data.forEach(function(r){ g+=(+r.g||0); m+=(+r.m||0); });
+  var p = m>0 ? Math.max(0, Math.min(100, (g/m)*100)) : 0;
+  var rounded=Math.round(p);
+  pctEl.textContent=ar(rounded)+"٪";
+  var circ=2*Math.PI*45;
+  arcEl.setAttribute("stroke-dasharray", String(circ));
+  arcEl.setAttribute("stroke-dashoffset", String(circ*(1-p/100)));
+  gradeTxt.textContent = m>0 ? ar(rounded)+"٪ من "+ar(Math.round(m)) : "—";
+  gradePill.textContent = m>0 ? gradeOf(p) : "التقدير";
+  metaEl.textContent = m>0 ? ("مجموع درجاتك "+ar(Math.round(g*10)/10)+" من "+ar(Math.round(m))+" — "+ar(data.length)+" مادة") : "ضيف المواد وابدأ";
+}
+document.getElementById("add").addEventListener("click", function(){
+  data.push({n:"مادة جديدة", g:0, m:50});
+  save(); render();
+  var last=rowsEl.lastElementChild.querySelector("input"); if(last){ last.focus(); last.select(); }
+});
+document.getElementById("rst").addEventListener("click", function(){
+  data=DEF.map(function(r){ return {n:r[0], g:r[1], m:r[2]}; });
+  save(); render();
+});
+render();
+})();
+</script>
+</body>
+</html>
