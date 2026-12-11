@@ -301,6 +301,9 @@ body.night #grain{opacity:.32}
 .card .art svg .hd{transform-box:fill-box;transform-origin:25% 70%;animation:headmove 3.4s ease-in-out infinite}
 @keyframes headmove{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2.2deg)}}
 .card .art.eating svg .hd{animation:peck .32s ease-in-out 4}
+.card .art svg .fl{animation:bob 2.4s ease-in-out infinite}
+.card .art svg .wg{transform-box:fill-box;transform-origin:50% 50%;animation:wingflap .5s ease-in-out infinite alternate}
+@keyframes wingflap{from{transform:scaleY(1)}to{transform:scaleY(.6)}}
 @keyframes peck{0%,100%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(10deg) translateY(4px)}}
 .card .art svg .prod{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
 .card.ready .art svg .prod{opacity:1;transform:scale(1)}
@@ -486,6 +489,19 @@ body.sheet-on #toast{bottom:auto;top:18px}
 .qnum{white-space:nowrap;font-variant-numeric:tabular-nums}
 .qdone{color:#4b8f39;font-weight:900}
 
+/* ---------- seasons ---------- */
+.seasonbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:9px 12px;border-radius:15px;margin-bottom:10px;
+  background:linear-gradient(180deg,#fff9ea,#f7ead0);border:1px solid rgba(190,150,80,.42);
+  box-shadow:0 5px 12px -10px rgba(90,60,20,.9),0 1px 0 #fff inset}
+.seasonbar b{font-size:12.5px;font-weight:900;color:#6b4a12}
+.seasonbar span{font-size:10.5px;font-weight:800;color:#8a7358}
+.seasontag{display:inline-block;font-style:normal;font-size:9px;font-weight:900;color:#7a4a06;
+  padding:2px 6px;border-radius:99px;background:linear-gradient(180deg,#ffe9a8,#f6cf72);
+  vertical-align:middle;margin-inline-start:4px}
+.seasondot{display:inline-block;width:9px;height:9px;border-radius:99px;margin-inline-end:5px;
+  background:linear-gradient(180deg,#8ed07a,#4f9c3d);box-shadow:0 1px 2px rgba(60,90,30,.4)}
+
 </style>
 </head>
 <body>
@@ -632,24 +648,30 @@ var TYPES={
     desc:"صوف كل ٤٠ ثانية"},
   cow:{k:"cow",name:"بقرة",cost:280,cycle:52,feed:18,product:"milk",qty:1,xp:18,lvl:2,
     desc:"لبن كل ٥٢ ثانية"},
+  bee:{k:"bee",name:"نحلة",cost:340,cycle:34,feed:14,product:"honey",qty:1,xp:22,lvl:2,
+    desc:"عسل كل ٣٤ ثانية"},
+  goat:{k:"goat",name:"ماعز",cost:640,cycle:64,feed:24,product:"cheese",qty:1,xp:34,lvl:4,
+    desc:"جبن كل ٦٤ ثانية"},
   ostrich:{k:"ostrich",name:"نعامة",cost:520,cycle:80,feed:28,product:"bigEgg",qty:1,xp:30,lvl:3,
     desc:"بيضة كبيرة كل ٨٠ ثانية"}
 };
-var ORDER=["chicken","duck","sheep","cow","ostrich"];
+var ORDER=["chicken","duck","sheep","bee","cow","ostrich","goat"];
 
 var PRODUCTS={
   egg:{k:"egg",name:"بيض",price:14},
   duckEgg:{k:"duckEgg",name:"بيض بط",price:22},
   wool:{k:"wool",name:"صوف",price:38},
   milk:{k:"milk",name:"لبن",price:52},
-  bigEgg:{k:"bigEgg",name:"بيضة نعامة",price:96}
+  bigEgg:{k:"bigEgg",name:"بيضة نعامة",price:96},
+  honey:{k:"honey",name:"عسل",price:74},
+  cheese:{k:"cheese",name:"جبن",price:132}
 };
 
-var PORDER=["egg","duckEgg","wool","milk","bigEgg"];
-var CAP_BASE=4, CAP_STEP=2, MAX_LEVEL=12, MAX_ALVL=5;
+var PORDER=["egg","duckEgg","wool","honey","milk","bigEgg","cheese"];
+var CAP_BASE=4, CAP_STEP=2, MAX_LEVEL=20, MAX_ALVL=5;
 function xpNeed(lvl){return Math.round(60*Math.pow(lvl,1.55));}
 function capOf(lvl){return CAP_BASE+CAP_STEP*(lvl-1);}
-function upgradeCost(lvl){return Math.round((240*Math.pow(1.75,lvl-1))/10)*10;}
+function upgradeCost(lvl){return Math.round((240*Math.pow(1.68,lvl-1))/10)*10;}
 function effectiveCycle(a){var t=TYPES[a.t];return t.cycle*Math.pow(0.87,(a.lvl||1)-1);}
 function yieldOf(a){return 1+Math.floor(((a.lvl||1)-1)/2);}
 function upCost(a){var t=TYPES[a.t];return Math.round(t.cost*0.85*Math.pow(1.8,(a.lvl||1)-1)/10)*10;}
@@ -657,6 +679,27 @@ function fmtTime(ms){
   var s=Math.max(0,Math.ceil(ms/1000));
   if(s<60)return ar(s)+"ث";
   var m=Math.floor(s/60);return ar(m)+":"+ar(("0"+(s%60)).slice(-2));
+}
+
+/* ===== seasons ===== */
+var SEASONS=[
+  {k:"spring",name:"الربيع",icon:"",grass:["#8ec96e","#79b95e","#6aac52"],bonus:"honey"},
+  {k:"summer",name:"الصيف",icon:"",grass:["#aacf62","#8fbb4e","#7cab45"],bonus:"milk"},
+  {k:"autumn",name:"الخريف",icon:"",grass:["#c8bc6d","#b3a55a","#9f9250"],bonus:"cheese"},
+  {k:"winter",name:"الشتا",icon:"",grass:["#a3c6ae","#8db79b","#7aa78a"],bonus:"wool"}
+];
+var SEASON_DAYS=7;
+function seasonIdx(){
+  var start=(state&&state.created)?state.created:Date.now();
+  var d=Math.floor((Date.now()-start)/(SEASON_DAYS*86400000));
+  return ((d%4)+4)%4;
+}
+function season(){return SEASONS[seasonIdx()];}
+function seasonMult(k){return season().bonus===k?1.5:1;}
+function seasonLeftDays(){
+  var start=(state&&state.created)?state.created:Date.now();
+  var passed=Math.floor((Date.now()-start)/86400000);
+  return SEASON_DAYS-(passed%SEASON_DAYS);
 }
 
 /* ===== daily quests ===== */
@@ -825,7 +868,12 @@ function skyPeriod(h){
 function applySky(h){
   var p=skyPeriod(h);
   var sky=$("#sky");
-  if(sky)sky.style.background=p.sky;
+  var sea=(typeof season==="function"&&state)?season():{grass:["#8ec96e","#79b95e","#6aac52"]};
+  if(sky){
+    var parts=p.sky.replace("linear-gradient(","").replace(")","").split(",");
+    sky.style.background="linear-gradient("+parts[0]+","+parts[1]+","+parts[2]+","+
+      sea.grass[0]+" 106px,"+sea.grass[1]+" 58%,"+sea.grass[2]+" 100%)";
+  }
   var veil=$("#veil");
   if(veil){
     veil.style.background="radial-gradient(140% 70% at 50% 0%,"+p.veil+",transparent 62%)";
@@ -1055,12 +1103,70 @@ ART.ostrich=function(){
   '</g></svg>';
 };
 
+ART.bee=function(){
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+  '<ellipse cx="50" cy="92" rx="17" ry="3.4" fill="rgba(45,60,25,.16)"/>'+
+  '<g class="fl" style="animation-duration:2.4s">'+
+    '<g class="wg" style="animation-duration:1.05s;transform-origin:50px 44px">'+
+      '<ellipse cx="34" cy="40" rx="15" ry="9.5" fill="#eef7ff" opacity=".9" transform="rotate(-22 34 40)" stroke="#cfe2f7" stroke-width="1.5"/>'+
+      '<ellipse cx="66" cy="40" rx="15" ry="9.5" fill="#eef7ff" opacity=".9" transform="rotate(22 66 40)" stroke="#cfe2f7" stroke-width="1.5"/>'+
+    '</g>'+
+    '<path d="M50 78l0 9" stroke="#3a2c14" stroke-width="4" stroke-linecap="round"/>'+
+    '<path d="M50 87l-3.4 6 6.8 0z" fill="#3a2c14"/>'+
+    '<ellipse cx="50" cy="62" rx="22" ry="18.5" fill="#ffcb45"/>'+
+    '<clipPath id="beec"><ellipse cx="50" cy="62" rx="22" ry="18.5"/></clipPath>'+
+    '<g clip-path="url(#beec)">'+
+      '<rect x="26" y="49" width="48" height="7.4" fill="#3d2d15" opacity=".82"/>'+
+      '<rect x="26" y="64" width="48" height="7.4" fill="#3d2d15" opacity=".82"/>'+
+      '<ellipse cx="42" cy="52" rx="12" ry="7" fill="#ffe08a" opacity=".55"/>'+
+    '</g>'+
+    '<circle cx="50" cy="40" r="13.5" fill="#4a3418"/>'+
+    '<circle cx="50" cy="36.5" r="9" fill="#5d4320" opacity=".55"/>'+
+    '<ellipse cx="45" cy="38.5" rx="3.6" ry="4.2" fill="#fff"/>'+
+    '<ellipse cx="55" cy="38.5" rx="3.6" ry="4.2" fill="#fff"/>'+
+    '<circle cx="45.4" cy="39.2" r="1.9" fill="#2a1c08"/>'+
+    '<circle cx="55.4" cy="39.2" r="1.9" fill="#2a1c08"/>'+
+    '<path d="M43 27q-4-8-9-9" stroke="#4a3418" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+    '<path d="M57 27q4-8 9-9" stroke="#4a3418" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+    '<circle cx="33" cy="17.4" r="3" fill="#4a3418"/>'+
+    '<circle cx="67" cy="17.4" r="3" fill="#4a3418"/>'+
+    '<path d="M44 51c3 2 9 2 12 0" stroke="#fff" stroke-width="1.6" opacity=".35" fill="none" stroke-linecap="round"/>'+
+  '</g></svg>';
+};
+
+ART.goat=function(){
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+  '<ellipse cx="50" cy="91" rx="26" ry="4.6" fill="rgba(45,60,25,.18)"/>'+
+  '<g class="br" style="animation-duration:3.6s">'+
+    '<path d="M30 74v14M44 76v12M62 76v12M74 74v14" stroke="#cfc6b3" stroke-width="5" stroke-linecap="round"/>'+
+    '<path d="M27 89h10M41 89h10M59 89h10M71 89h10" stroke="#b9ae99" stroke-width="4" stroke-linecap="round"/>'+
+    '<ellipse cx="50" cy="62" rx="24" ry="18.5" fill="#f7f3e8"/>'+
+    '<path d="M28 58c5 13 14 20 24 20 8 0 14-3 18-8-9 5-21 4-30-2-6-4-9-8-12-10z" fill="#eae2d0"/>'+
+    '<ellipse cx="46" cy="62" rx="12" ry="9" fill="#efe8d8" opacity=".8"/>'+
+    '<path d="M34 60c5-4 12-3 15 1" stroke="#ddd2bb" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+    '<g class="hd">'+
+      '<path d="M74 36c4-9 11-12 14-8 3 4 1 9-3 11" fill="none" stroke="#c9a06a" stroke-width="4" stroke-linecap="round"/>'+
+      '<path d="M80 34c3-6 8-8 10-5" fill="none" stroke="#dcb87f" stroke-width="3" stroke-linecap="round"/>'+
+      '<ellipse cx="72" cy="47" rx="15" ry="14" fill="#fbf8ee"/>'+
+      '<path d="M64 38c-5-3-11-1-12 3 1 4 7 6 12 4z" fill="#f2ecdd" stroke="#e3d9c4" stroke-width="1.3"/>'+
+      '<ellipse cx="84" cy="50" rx="9" ry="7.4" fill="#f2ecdd"/>'+
+      '<ellipse cx="88" cy="50" rx="4.2" ry="3.2" fill="#d8b9a6"/>'+
+      '<circle cx="72" cy="43" r="2.4" fill="#3b2d1c"/>'+
+      '<circle cx="72.8" cy="42.3" r=".9" fill="#fff"/>'+
+      '<path d="M80 57c1 6-1 9-4 10-3-1-4-4-3-8" fill="#f4efe2" stroke="#e3d9c4" stroke-width="1.2"/>'+
+      '<path d="M62 52c-3 1-5 3-5 6" stroke="#e3d9c4" stroke-width="1.4" fill="none" stroke-linecap="round"/>'+
+    '</g>'+
+  '</g></svg>';
+};
+
 function artOf(type){return (ART[type]||ART.chicken)();}
 /* ===== 3. logic + farm view ===== */
 function prodIcon(k,size){
   var s=size||14;
   if(k==="milk")return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24"><path d="M8 3h8l-1 4v13H9V7z" fill="#eef6fa" stroke="#b9cdd8" stroke-width="1.3"/><path d="M8 3h8l-1 4H9z" fill="#fff"/><rect x="7" y="1.6" width="10" height="2.6" rx="1.2" fill="#8fa9b8"/><path d="M9.6 11h4.8M9.6 14h4.8" stroke="#cfe0e8" stroke-width="1.3" stroke-linecap="round"/></svg>';
   if(k==="wool")return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24"><path d="M5 13c-1.6-3 1-6 3.6-5 .6-2.6 4-3.4 5.6-1.4 2.6-1.4 5.4.8 4.6 3.6 2.4.8 2.6 4.4.2 5.2.2 2.6-2.8 4-4.8 2.6-1.6 2-4.8 1.6-5.8-.6-2.6.6-4.6-1.6-3.4-4.4z" fill="#fdfbf3" stroke="#ddd3c0" stroke-width="1.2"/></svg>';
+  if(k==="honey")return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24"><path d="M7 8h10l1.6 11.4a1.6 1.6 0 01-1.6 1.8H7a1.6 1.6 0 01-1.6-1.8z" fill="#f2b02a" stroke="#c98c1c" stroke-width="1.2"/><path d="M7 8h10l.5 3.4H6.5z" fill="#ffcf5c"/><rect x="6" y="4.6" width="12" height="3.6" rx="1.6" fill="#e8dcc2" stroke="#c9b48c" stroke-width="1.1"/><path d="M9 13.6h6M9 16.6h6" stroke="#d99418" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg>';
+  if(k==="cheese")return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24"><path d="M3 15.5L20 8.5a1.6 1.6 0 011.6 1.6v6.3a1.6 1.6 0 01-1.6 1.6H4.6A1.6 1.6 0 013 16.4z" fill="#f7d472" stroke="#d3a63a" stroke-width="1.2"/><path d="M3 15.5L20 8.5v2.6L3.4 17.6z" fill="#ffe9a8"/><circle cx="9" cy="15.4" r="1.5" fill="#e8bb52"/><circle cx="14.6" cy="13.6" r="1.1" fill="#e8bb52"/><circle cx="17.4" cy="16.4" r="1" fill="#e8bb52"/></svg>';
   if(k==="bigEgg")return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="8" ry="9.4" fill="#fffaf0" stroke="#e2d4b8" stroke-width="1.3"/><ellipse cx="9" cy="9.6" rx="2.4" ry="3.2" fill="#fff"/><circle cx="14.4" cy="15" r="1" fill="#eee2c8"/><circle cx="10.6" cy="17" r="1" fill="#eee2c8"/></svg>';
   var fill=k==="duckEgg"?"#f3f7e6":"#fffdf3";
   var edge=k==="duckEgg"?"#d9e0bf":"#e6d9bd";
@@ -1254,14 +1360,15 @@ function sellProduct(k){
   var p=PRODUCTS[k];if(!p)return 0;
   var q=state.inv[k]||0;
   if(q<=0){SFX.nope();toast("مفيش "+p.name+" في المخزن","bad");return 0;}
-  var total=q*p.price;
+  var mult=seasonMult(k);
+  var total=Math.round(q*p.price*mult);
   state.inv[k]=0;state.coins+=total;
   SFX.coin();buzz([10,24,10]);
   addXp(Math.round(q*1.5));questAdd("sell",total);
   bumpCoins();refreshTop();renderSheets();save();
   var row=document.querySelector('.mrow[data-p="'+k+'"]');
   if(row){var r=row.getBoundingClientRect();sparkle(r.left+30,r.top+r.height/2,12,["#ffd166","#fff"]);}
-  toast("بعت "+ar(q)+" "+p.name+" بـ "+nf(total)+" جنيه","good");
+  toast("بعت "+ar(q)+" "+p.name+" بـ "+nf(total)+" جنيه"+(mult>1?" (موسم ×١٫٥)":""),"good");
   return total;
 }
 
@@ -1414,10 +1521,11 @@ function marketHTML(){
   var rows="";
   for(var i=0;i<PORDER.length;i++){
     var k=PORDER[i],p=PRODUCTS[k],q=state.inv[k]||0;
-    var total=q*p.price;
+    var mult=seasonMult(k);
+    var total=Math.round(q*p.price*mult);
     rows+='<div class="mrow'+(q?" has":"")+'" data-p="'+k+'">'+
       '<span class="picon">'+prodIcon(k,26)+'</span>'+
-      '<div class="pinfo"><b>'+p.name+'</b><em>'+nf(p.price)+' ج للواحدة</em></div>'+
+      '<div class="pinfo"><b>'+p.name+(mult>1?' <i class="seasontag">موسم ×١٫٥</i>':'')+'</b><em>'+nf(p.price)+' ج للواحدة</em></div>'+
       '<div class="pqty">× '+ar(q)+'</div>'+
       '<button class="btn gold sellbtn" data-sell="'+k+'"'+(q?"":" disabled")+'>'+(q?'بيع · '+nf(total)+' ج':'مفيش')+'</button>'+
     '</div>';
@@ -1434,7 +1542,10 @@ function marketHTML(){
       (locked?'<span class="lockbadge">مقفول</span>':'')+
     '</div>';
   }
-  return '<div class="snote">بيع اللي جمعته واشتري حيوانات جديدة. كل حيوان بيدّي دخل مختلف.</div>'+
+  var sea=season();
+  return '<div class="seasonbar"><b><i class="seasondot"></i>موسم '+sea.name+'</b>'+
+    '<span>'+PRODUCTS[sea.bonus].name+' سعره +٥٠٪ · فاضل '+ar(seasonLeftDays())+' يوم</span></div>'+
+    '<div class="snote">بيع اللي جمعته واشتري حيوانات جديدة. كل حيوان بيدّي دخل مختلف.</div>'+
     '<div class="stitle">بيع المنتجات</div><div class="mlist">'+rows+'</div>'+
     '<div class="stitle">شراء حيوانات</div><div class="blist">'+buy+'</div>'+
     '<div class="snote dim">مكان الحظيرة: '+ar(state.animals.length)+' من '+ar(capOf(state.level))+'</div>';
@@ -1458,7 +1569,7 @@ function barnHTML(){
   if(state.level>=MAX_LEVEL){
     html+='<div class="snote dim">وصلت لأكبر حظيرة في اللعبة. ركّز على الحيوانات الغالية والنعامة.</div>';
   }else{
-    html+='<div class="snote dim">الترقية بتفتح حيوانات جديدة كمان: البقرة مستوى ٢، النعامة مستوى ٣.</div>';
+    html+='<div class="snote dim">الترقية بتفتح حيوانات جديدة كمان: النحلة مستوى ٢، البقرة ٢، النعامة ٣، والماعز ٤.</div>';
   }
   html+='<div class="stitle">حيواناتك — طوّر كل واحد لوحده</div><div class="herd">';
   if(!state.animals.length)html+='<div class="snote">لسه مفيش حيوانات.</div>';
@@ -1652,8 +1763,8 @@ window.FARM={
 function seedDemo(){
   state=fresh();seq=1;
   state.coins=1860;state.level=3;state.xp=95;
-  state.inv={egg:7,duckEgg:3,wool:2,milk:4,bigEgg:1};
-  var plan=[["chicken","hungry",0,1],["cow","busy",21000,2],["sheep","ready",0,3],["duck","ready",0,1],["ostrich","busy",43000,2]];
+  state.inv={egg:7,duckEgg:3,wool:2,honey:5,milk:4,bigEgg:1,cheese:2};
+  var plan=[["chicken","hungry",0,1],["cow","busy",21000,2],["sheep","ready",0,3],["duck","ready",0,1],["bee","ready",0,2],["goat","busy",30000,1]];
   state.quests=makeQuests();
   if(state.quests.q[0]){state.quests.q[0].prog=state.quests.q[0].goal;state.quests.q[0].done=true;}
   if(state.quests.q[1]){var d1=state.quests.q[1];d1.prog=Math.min(d1.goal-1,Math.max(0,Math.round(d1.goal*0.5)));d1.done=false;}
@@ -1718,7 +1829,16 @@ function boot(){
   var st=$("#qstrip");
   if(st)st.addEventListener("click",function(){openSheet("quest");});
   var qm=location.search.match(/[?&]open=([a-z]+)/);
-  if(qm){setTimeout(function(){openSheet(["market","barn","animal","quest"].indexOf(qm[1])>=0?qm[1]:"market");},260);}
+  if(qm){
+    setTimeout(function(){
+      var nm=qm[1],tm=location.search.match(/[?&]t=([a-z]+)/);
+      if(nm==="animal"&&tm){
+        var pick=state.animals.filter(function(x){return x.t===tm[1];})[0];
+        if(pick){openAnimal(pick.id);return;}
+      }
+      openSheet(["market","barn","animal","quest"].indexOf(nm)>=0?nm:"market");
+    },260);
+  }
   if(/[?&]selftest/.test(location.search))runSelfTest();
 }
 
@@ -1807,6 +1927,17 @@ function runSelfTest(){
       var beforeFeed=state.coins;
       chk("اطعم الكل شغال",feedAll()>0,String(hc));
       chk("خصم تغذية الكل",state.coins===beforeFeed-hc,String(state.coins)+" vs "+(beforeFeed-hc));
+      state.coins+=6000;refreshTop();
+      chk("نحلة متاحة على مستوى ٢",buy("bee")===true,"lvl "+state.level);
+      var beeA=state.animals[state.animals.length-1];
+      feed(beeA);advanceAll();collect(beeA);
+      chk("عسل في المخزن",(state.inv.honey||0)>=1,String(state.inv.honey));
+      var hQ=state.inv.honey;
+      var hTot=sellProduct("honey");
+      var hExp=Math.round(hQ*PRODUCTS.honey.price*seasonMult("honey"));
+      chk("بيع العسل بسعر الموسم",hTot===hExp,String(hTot)+" vs "+hExp);
+      chk("ماعز مقفولة قبل مستوى ٤",buy("goat")===false,"lvl "+state.level);
+      chk("٤ فصول",SEASONS.length===4,season().name);
       save();
       chk("اتحفظ في المتصفح",!!localStorage.getItem(KEY));
       chk("مفيش أخطاء",ERRORS.length===0,ERRORS.join("|"));
