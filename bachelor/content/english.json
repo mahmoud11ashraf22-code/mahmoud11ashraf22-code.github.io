@@ -3,7 +3,7 @@
  "topics": [
   {
    "id": "en1",
-   "title": "أثر مشاهدة المحتوى الإنجليزي على مهارة الاستماع",
+   "title": "History Told Through School Life",
    "summary": "هل تكفي المشاهدة اليومية لتحسين الاستماع، وما الشروط التي تحوّل وقت المشاهدة إلى تدريب حقيقي على المهارة.",
    "method_type": "استبيان",
    "keywords": [
@@ -13,9 +13,11 @@
     "الاستماع النشط"
    ],
    "questions": [
-    "كم ساعة يقضي طالب الثانوي في مشاهدة المحتوى الإنجليزي أسبوعيًا؟",
-    "هل تتحسن مهارة الاستماع بمجرد زيادة ساعات المشاهدة وحدها؟",
-    "ما الشروط التي تجعل المشاهدة مفيدة للاستماع داخل الامتحان؟"
+    "How have learning materials used by Egyptian students changed across generations?",
+    "How have teaching methods developed since their grandparents' school days?",
+    "How has access to schooling changed for different groups of students?",
+    "How have school activities changed?",
+    "How have examinations and methods of assessing learning changed over time?"
    ],
    "intro": [
     "يظن كثير من الطلاب أن الاستماع مهارة تأتي وحدها مع كثرة المشاهدة، فلا تحتاج تدريبًا. والحقيقة أن الاستماع أكثر المهارات إجهادًا للذهن، لأنه يطلب من المستمع أن يلتقط الأصوات ويفكك الكلام المتصل ويتعرف على الكلمات في سرعتها الطبيعية قبل أن يصل إلى المعنى. وقد يقرأ الطالب الفقرة نفسها فيفهمها كاملة ثم يعجز عن متابعتها مسموعة، والفارق بين الحالين أصل البحث.",
@@ -153,11 +155,13 @@
      "publisher": "مطبعة جامعة كامبريدج",
      "year": "٢٠٠٥"
     }
-   ]
+   ],
+   "unit": "Unit 1 – Echoes of the Past (Education Across Generations)",
+   "main_question": "What would a school museum need to show to explain changes in Egyptian students' lives since their grandparents' generation?"
   },
   {
    "id": "en2",
-   "title": "تطبيقات تعلم اللغة وأثرها على حفظ المفردات",
+   "title": "Food as a Historical Archive",
    "summary": "تجربة تقارن الحفظ عبر تطبيق الهاتف مع البطاقات الورقية، وتقيس بقاء الكلمات في الذاكرة بعد التوقف عن المراجعة.",
    "method_type": "تجربة",
    "keywords": [
@@ -167,9 +171,11 @@
     "الاحتفاظ بالمفردات"
    ],
    "questions": [
-    "هل يحفظ الطالب المفردات عبر التطبيق أسرع من البطاقات الورقية؟",
-    "أي الطريقتين تحتفظ بالكلمات بعد أربعة أسابيع من التوقف؟",
-    "ما الذي يفسر الفرق بين سرعة الحفظ وثباته في الذاكرة؟"
+    "How have the dish's main ingredients changed over time?",
+    "What evidence connects the dish's ingredients or preparation to trade and migration?",
+    "How and why has the recipe changed across generations?",
+    "How does sharing the dish reflect changing family practices?",
+    "How reliable are the different stories about the dish's origin?"
    ],
    "intro": [
     "أصبح الهاتف أول ما يفتحه الطالب حين يريد حفظ كلمات جديدة، لأن التطبيق يعده بمراجعة سريعة وتذكير يومي. والسؤال الذي يهمنا ليس هل التطبيق مريح، بل هل تبقى الكلمة في الذاكرة بعد أن يتوقف الطالب عن فتحه أسبوعًا أو شهرًا، أم أن الحفظ يذوب مع أول انقطاع. والتطبيق يقيس حضور الطالب لا ما بقي بعده.",
@@ -307,11 +313,13 @@
      "publisher": "دار وادسورث",
      "year": "٢٠١٢"
     }
-   ]
+   ],
+   "unit": "Unit 1 – Echoes of the Past (Food, Heritage and Historical Evidence)",
+   "main_question": "What can the history of one familiar Egyptian dish change family life?"
   },
   {
    "id": "en3",
-   "title": "الأخطاء الشائعة في الكتابة الإنجليزية وأسبابها",
+   "title": "A School Day That Supports Sleep",
    "summary": "تحليل ثلاثين مقالًا لطلاب الثانوي لتصنيف الأخطاء المتكررة، والبحث في أسبابها بين القواعد والترجمة الحرفية.",
    "method_type": "تحليل مادة معرفية",
    "keywords": [
@@ -321,9 +329,11 @@
     "تصحيح الأخطاء"
    ],
    "questions": [
-    "ما الأخطاء التي تتكرر في كتابة طلاب الثانوي الإنجليزية؟",
-    "هل سببها نقص معرفة القواعد أم نقل مباشر من العربية؟",
-    "أي الأخطاء يسهل علاجه في الحصة وأيها يحتاج تدريبًا طويلًا؟"
+    "What does reliable research suggest about teenagers' sleep needs?",
+    "How does travel time to and from school affect opportunities for sleep?",
+    "How does homework demand influence students' evening routines?",
+    "How do family responsibilities and other evening commitments affect bedtime?",
+    "Which two routine changes are most feasible for students, and why?"
    ],
    "intro": [
     "حين يقرأ المصحح مقال طالب مصري بالإنجليزية يلاحظ أن الأخطاء نفسها تتكرر في الأوراق كلها: أداة تعريف في موضع خاطئ، وفعل لا يطابق فاعله، وحرف جر لا يتوافق مع الكلمة. والملاحظة الثانية أن الطالب يعرف القاعدة إذا سُئل عنها، ثم يخالفها في الكتابة، وهذه المفارقة بين المعرفة والأداء هي أصل البحث الذي نقدمه هنا.",
@@ -461,11 +471,13 @@
      "publisher": "دار لونجمان",
      "year": "٢٠٠٤"
     }
-   ]
+   ],
+   "unit": "Unit 2 – Living Well in a Complex World (Sleep and Healthy Routines)",
+   "main_question": "Which two realistic changes to a teenager's school-day routine could best protect time for sleep?"
   },
   {
    "id": "en4",
-   "title": "الإنجليزية كلغة عمل وبحث في المستقبل المهني",
+   "title": "A Calmer Examination Week",
    "summary": "مقابلات مع خريجين وموظفين تكشف ما تحتاجه الوظائف فعلًا من الإنجليزية، وأين يقصر إعداد المدرسة عنه.",
    "method_type": "مقابلة",
    "keywords": [
@@ -475,9 +487,11 @@
     "مقابلة عمل"
    ],
    "questions": [
-    "ما الاستخدامات الفعلية للإنجليزية في الوظائف التي يقصدها الطلاب؟",
-    "أي مهارة لغوية يحتاجها العمل أكثر: القراءة أم الكتابة أم التحدث؟",
-    "كيف يستعد طالب الثانوي لهذه الحاجة قبل الجامعة؟"
+    "Which revision methods support effective learning during examination week?",
+    "How do the amount and timing of revision affect students' workload?",
+    "How can short breaks be included without reducing useful study time?",
+    "What kinds of support can students access when preparing for examinations?",
+    "How could a revision plan respond to unexpected disruptions?"
    ],
    "intro": [
     "يتعلم الطالب الإنجليزية سنوات، ثم يدخل أول وظيفة فيكتشف أن ما يحتاجه منها شيء آخر: رسالة بريد قصيرة وواضحة، وفهم مستند تقني، ومكالمة قصيرة مع زميل في بلد آخر. واللغة التي درسها كانت للنصوص والاختبارات، أما التي يحتاجها فهي لغة عمل تُنجز بها مهمة، ولا يُسأل فيها عن القاعدة بل عن النتيجة.",
@@ -616,11 +630,13 @@
      "publisher": "مطبعة جامعة كامبريدج",
      "year": "٢٠٠٤"
     }
-   ]
+   ],
+   "unit": "Unit 2 – Living Well in a Complex World (Examination Preparation and Well-being)",
+   "main_question": "What changes to an examination-week plan would reduce pressure while preserving effective preparation?"
   },
   {
    "id": "en5",
-   "title": "أثر القراءة الحرة على الطلاقة اللغوية",
+   "title": "Movement Within a Crowded School",
    "summary": "استبيان يقيس علاقة القراءة غير المقررة بطلاقة الطالب في التحدث، ويفرق بين أثر القراءة وأثر التدريب على الكلام.",
    "method_type": "استبيان",
    "keywords": [
@@ -630,9 +646,11 @@
     "القراءة المكثفة"
    ],
    "questions": [
-    "كم يقرأ طالب الثانوي بالإنجليزية خارج المقرر في الأسبوع؟",
-    "هل يرتبط حجم القراءة الحرة بطلاقة الطالب في التحدث؟",
-    "لماذا لا يقرأ الطلاب إلا ما يفرضه المنهج عليهم؟"
+    "What evidence supports the use of short movement breaks during the school day?",
+    "How does classroom layout affect the types of movement breaks students can do safely?",
+    "When could short activity breaks fit into the timetable without interrupting learning?",
+    "How could movement activities be adapted for students with different physical abilities?",
+    "How could students move into and out of activity breaks quickly and calmly?"
    ],
    "intro": [
     "بين القراءة وحل التدريبات فرق لا يظهر في الدرجات دائمًا. الطالب الذي يحل مئة سؤال على قاعدة واحدة يعرف القاعدة جيدًا، لكنه لا يخرج منها بجملة واحدة يستطيع قولها. أما الطالب الذي يقرأ قصة كاملة فيلتقي بالتركيب نفسه عشرات المرات في سياقات مختلفة، فيألفه قبل أن يعرف اسمه النحوي.",
@@ -769,11 +787,13 @@
      "publisher": "مطبعة جامعة كامبريدج",
      "year": "٢٠١٣"
     }
-   ]
+   ],
+   "unit": "Unit 2 – Living Well in a Complex World (Physical Activity and Inclusion)",
+   "main_question": "What practical design would allow students to include short movement breaks without disrupting lessons?"
   },
   {
    "id": "en6",
-   "title": "الترجمة الآلية وأثرها على تعلم اللغة",
+   "title": "The Reading Escape Room",
    "summary": "استبيان عن استخدام الطلاب الترجمة الآلية في الواجبات، وهل تسهل التعلم أم تمنع تكوّن مهارة التفكير باللغة.",
    "method_type": "استبيان",
    "keywords": [
@@ -783,9 +803,11 @@
     "المراجعة الذاتية"
    ],
    "questions": [
-    "كيف يستخدم طلاب الثانوي الترجمة الآلية في واجباتهم؟",
-    "هل يعيد الطالب قراءة ما تنتجه الأداة أم ينسخه كما هو؟",
-    "ما الذي يفقده الطالب حين تصبح الأداة بديلًا عن المحاولة؟"
+    "How can clues about characters test careful understanding of a text?",
+    "How can events and sequence clues encourage students to follow a text closely?",
+    "How can vocabulary clues require readers to use context?",
+    "How can inference puzzles encourage students to support answers with evidence?",
+    "How can testing the puzzles reveal whether they reward close reading rather than guessing?"
    ],
    "intro": [
     "قبل سنوات كان الطالب يفتح القاموس فيتعب، فيكتب جملة ناقصة لكنها جمله. اليوم يكتب الجملة بالعربية، ويضعها في أداة، ويأخذ الإنجليزية جاهزة. والنتيجة أن الورقة تصل إلى المعلم بلا خطأ تقريبًا، بينما الطالب نفسه لم يجرّب تركيب جملة إنجليزية واحدة في ذلك الواجب، وهنا يبدأ السؤال.",
@@ -922,11 +944,13 @@
      "publisher": "دار نشر كامبريدج",
      "year": "٢٠١٠"
     }
-   ]
+   ],
+   "unit": "Unit 3 – Leisure Time (Reading for Enjoyment and Problem-solving)",
+   "main_question": "Which puzzle sequence could encourage teenagers to read closely rather than guess answers?"
   },
   {
    "id": "en7",
-   "title": "عوائق التحدث داخل الفصل وكيف نتغلب عليها",
+   "title": "The Mini Arts Festival",
    "summary": "مقابلات مع طلاب ومعلمين تكشف لماذا يظل الطالب صامتًا في حصة الإنجليزية بعد سنوات من دراستها، وما يخفف هذا الصمت.",
    "method_type": "مقابلة",
    "keywords": [
@@ -936,9 +960,11 @@
     "التصحيح المؤجل"
    ],
    "questions": [
-    "لماذا يتردد الطالب في التحدث بالإنجليزية داخل الحصة؟",
-    "كم دقيقة يتحدث فيها الطالب فعلًا في حصة كاملة؟",
-    "أي تغيير صغير في إدارة الحصة يزيد كلام الطلاب؟"
+    "How could visual art be displayed so that visitors engage with it?",
+    "How could spoken-word performances be included in the festival?",
+    "How could short drama performances be organized fairly?",
+    "How could music or rhythm activities be presented within available school resources?",
+    "How could crafts be showcased alongside the other creative interests?"
    ],
    "intro": [
     "يدرس الطالب الإنجليزية سنوات، ويحفظ قواعدها، ويجتاز اختباراتها، ثم يصمت حين يُطلب منه أن يقول جملة واحدة أمام زملائه. وهذا الصمت لا يظهر في الدرجات، لأنه لا يُقاس، ولهذا يستمر سنوات بلا علاج. والسؤال الذي بدأنا منه هو: أين يذهب الكلام في حصة تُدرَّس فيها لغة، ولا يُنطق فيها إلا قليلًا.",
@@ -1076,11 +1102,13 @@
      "publisher": "دار نشر بيرسون",
      "year": "٢٠١٠"
     }
-   ]
+   ],
+   "unit": "Unit 3 – Leisure Time (Creative Arts and Expression)",
+   "main_question": "How could a small school festival give equal visibility to five different creative interests?"
   },
   {
    "id": "en8",
-   "title": "الفروق بين الإنجليزية البريطانية والأمريكية في المناهج المصرية",
+   "title": "Choosing What to Share",
    "summary": "تحليل كتاب المادة لمعرفة أي نموذج يُدرَّس، وهل الخلط بين البريطانية والأمريكية مشكلة حقيقية للطالب.",
    "method_type": "تحليل مادة معرفية",
    "keywords": [
@@ -1090,9 +1118,11 @@
     "الاتساق اللغوي"
    ],
    "questions": [
-    "أي نموذج للإنجليزية يُدرَّس في كتاب الصف الثاني الثانوي؟",
-    "ما الفروق العملية بين النموذجين في التهجئة والمفردات؟",
-    "هل يضر الطالب خلط النموذجين أم يضر في الكتابة فقط؟"
+    "How can a student check whether the original source of a claim is credible?",
+    "How can missing context change the meaning of a statement, image or message?",
+    "When should a student seek consent before sharing information about another person?",
+    "What consequences could sharing an inaccurate or private claim have?",
+    "What should a student do to correct a claim already shared in error?"
    ],
    "intro": [
     "يدرس الطالب كلمة تكتب بلون بريطاني، ويسمع في فيديو كلمة تنطق بنطق أمريكي، ويكتب في ورقة امتحان خليطًا من الاثنين، ولا يجد من يخبره أن هناك نموذجين لا نموذجًا واحدًا. وهذا الغموض لا يظهر في الدرجات، لكنه يربك الطالب حين يسأل: أي الكتابتين أصح؟ وهذا الغموض يترك الطالب بلا مرجع حين يسأل: أي الكتابتين أكتب في الامتحان؟",
@@ -1229,11 +1259,13 @@
      "publisher": "مطبعة جامعة كامبريدج",
      "year": "٢٠٢٠"
     }
-   ]
+   ],
+   "unit": "Unit 4 – The Power of Choice (Digital Responsibility and Ethical Decisions)",
+   "main_question": "What checking process should a student use before forwarding a claim that could affect another person's reputation?"
   },
   {
    "id": "en9",
-   "title": "الألعاب التعليمية وأثرها على تعلم القواعد",
+   "title": "Where a School's Electricity Goes",
    "summary": "تجربة تقارن تعلم قاعدة نحوية باللعب مع شرح مباشر وتدريبات، وتقيس الدقة والانتباه والاحتفاظ بعد أسبوعين.",
    "method_type": "تجربة",
    "keywords": [
@@ -1243,9 +1275,11 @@
     "الانتباه"
    ],
    "questions": [
-    "هل يتعلم الطالب القاعدة باللعب أسرع من الشرح المباشر؟",
-    "هل تزيد الألعاب انتباه الطلاب ووقت مشاركتهم في الحصة؟",
-    "أي الطريقتين تحتفظ بالقاعدة بعد أسبوعين من الدرس؟"
+    "How much electricity is used for lighting, and when might use be unnecessary?",
+    "How do cooling systems contribute to electricity consumption during the school day?",
+    "When are computers and other digital devices using electricity unnecessarily?",
+    "How much avoidable use may come from devices left on standby?",
+    "How could changes to schedules reduce electricity use without affecting learning?"
    ],
    "intro": [
     "الألعاب تدخل الحصة عادة في آخر خمس دقائق، حين يكون الدرس قد انتهى والطلاب قد تعبوا. ويستخدمها المعلم لتنشيط الصف لا لتعليم قاعدة جديدة، ولهذا لا نعرف الكثير عن أثرها الحقيقي. والسؤال الذي بدأنا منه: لو علّمنا القاعدة باللعب من أول الدرس، هل يتعلمها الطالب أفضل من الشرح المباشر أم أسوأ؟",
@@ -1382,11 +1416,13 @@
      "publisher": "مطبعة جامعة كامبريدج",
      "year": "٢٠١٤"
     }
-   ]
+   ],
+   "unit": "Unit 5 – The Greenhouse Effect (Energy Use and Environmental Action)",
+   "main_question": "Which three school electricity uses offer the most realistic opportunities for reducing avoidable consumption?"
   },
   {
    "id": "en10",
-   "title": "الذكاء الاصطناعي في تدريس اللغة الإنجليزية بين الفائدة والخطر",
+   "title": "Trees or Shade Structures",
    "summary": "استبيان عن استخدام الطلاب أدوات الذكاء الاصطناعي في تعلم الإنجليزية، وما الذي ينبغي أن يبقى بيد الطالب نفسه.",
    "method_type": "استبيان",
    "keywords": [
@@ -1396,9 +1432,11 @@
     "الكتابة الأصلية"
    ],
    "questions": [
-    "في أي مهام يستخدم الطلاب أدوات الذكاء الاصطناعي في اللغة؟",
-    "هل يثق الطلاب في تصحيح الأداة أكثر من تصحيح المعلم؟",
-    "ما الذي يجب أن يبقى بيد الطالب مهما تطورت الأدوات؟"
+    "How do sunlight and existing shade patterns change across the school courtyard?",
+    "What growing conditions, water and maintenance would suitable trees require?",
+    "Which shade-structure designs could fit the courtyard safely and effectively?",
+    "How do the costs and upkeep of trees and shade structures compare?",
+    "How would each option affect students' ability to access and use shaded spaces?"
    ],
    "intro": [
     "صار الطالب يستطيع أن يطلب من أداة أن تكتب له مقالًا، أو تصحح له فقرة، أو تحاوره بالإنجليزية عن أي موضوع. وهذا يغير معنى تعلم اللغة أكثر مما غيّرته أي أداة سابقة، لأن الأداة لا تعينه على الكتابة فقط، بل تكتب مكانه وتصحح له وتشرح له. والسؤال: ماذا يبقى للطالب أن يتعلمه؟",
@@ -1535,7 +1573,9 @@
      "publisher": "دار نشر كامبريدج",
      "year": "٢٠١٠"
     }
-   ]
+   ],
+   "unit": "Unit 5 – The Greenhouse Effect (Adaptation and Sustainable School Design)",
+   "main_question": "When would trees, shade structures or a combination offer the best response to a hot school courtyard?"
   }
  ]
 }
