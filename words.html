@@ -150,9 +150,10 @@ h1 span{color:var(--gold)}
     hintEl.innerHTML='<b>تلميح:</b> '+w.h;
     draw();
   }
+  function usedIdx(){return picked.map(function(p){return p.idx})}
   function draw(){
     poolEl.innerHTML='';slotsEl.innerHTML='';
-    var slots=[];
+    var ui=usedIdx();
     for(var i=0;i<word.length;i++){
       var d=document.createElement('div');
       d.className='slot';
@@ -161,28 +162,27 @@ h1 span{color:var(--gold)}
         d.addEventListener('click',function(){
           if(locked)return;
           if(picked[idx]===undefined)return;
-          var it=picked[idx];picked.splice(idx,1);
-          it.btn.classList.remove('used');
+          picked.splice(idx,1);
           draw();
         });
       })(i);
       slotsEl.appendChild(d);
-      slots.push(d);
     }
     letters.forEach(function(ch,i){
       var b=document.createElement('button');
       b.type='button';b.className='lt';b.textContent=ch;
+      if(ui.indexOf(i)>=0)b.classList.add('used');
       b.addEventListener('click',function(){
         if(locked||picked.length>=word.length)return;
-        b.classList.add('used');
-        picked.push({ch:ch,btn:b});
+        if(usedIdx().indexOf(i)>=0)return;
+        picked.push({ch:ch,idx:i});
         draw();
         if(picked.length===word.length)autoCheck();
       });
       poolEl.appendChild(b);
     });
   }
-  function autoCheck(){setTimeout(function(){if(picked.length===word.length)check(true)},120)}
+  function autoCheck(){setTimeout(function(){if(picked.length===word.length)check(true)},140)}
   function check(auto){
     if(locked||picked.length!==word.length){if(!auto)toast('لسه الحروف ناقصة',true);return}
     var ans=picked.map(function(p){return p.ch}).join('');
@@ -197,10 +197,7 @@ h1 span{color:var(--gold)}
     }else{
       Array.prototype.forEach.call(slotsEl.children,function(s){s.classList.add('bad')});
       toast('مش الكلمة دي، جرّب تاني',true);
-      setTimeout(function(){
-        picked.forEach(function(p){p.btn.classList.remove('used')});
-        picked=[];draw();
-      },600);
+      setTimeout(function(){picked=[];draw()},620);
     }
   }
   function tick(){
@@ -223,22 +220,22 @@ h1 span{color:var(--gold)}
   document.getElementById('check').addEventListener('click',function(){check(false)});
   document.getElementById('clear').addEventListener('click',function(){
     if(locked)return;
-    picked.forEach(function(p){p.btn.classList.remove('used')});
     picked=[];draw();
   });
   document.getElementById('hintBtn').addEventListener('click',function(){
     if(locked)return;
     if(picked.length>=word.length-1){toast('مفيش حروف تانية تتكشف',true);return}
-    var next=word[picked.length];
-    // find an unused letter equal to next
-    var btns=Array.prototype.slice.call(poolEl.querySelectorAll('.lt:not(.used)'));
-    var target=btns.filter(function(b){return b.textContent===next})[0];
-    if(!target){toast('الحرف مستخدم بالفعل',true);return}
+    var need=word[picked.length];
+    var ui=usedIdx();
+    var idx=-1;
+    for(var i=0;i<letters.length;i++){
+      if(ui.indexOf(i)<0&&letters[i]===need){idx=i;break}
+    }
+    if(idx<0){toast('مفيش حرف مناسب',true);return}
     score=Math.max(0,score-5);scEl.textContent=ar(score);
-    target.classList.add('used');
-    picked.push({ch:next,btn:target});
+    picked.push({ch:letters[idx],idx:idx});
     draw();
-    toast('اتكشف حرف: '+next);
+    toast('اتكشف حرف: '+need);
     if(picked.length===word.length)autoCheck();
   });
   document.getElementById('again').addEventListener('click',start);
