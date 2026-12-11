@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>رتّب الحروف — محمود أشرف</title>
+<meta name="description" content="لعبة كلمات بالعربي: رتّب الحروف واعرف الكلمة من التلميح قبل ما الوقت يخلص.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--gold2:#b9924a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:14px;overflow-x:hidden}
+.wrap{width:100%;max-width:430px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:22px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.7;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.st i{display:block;font-size:10.5px;color:var(--mut);font-style:normal;margin-bottom:3px}
+.st b{font-size:17px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.panel{background:linear-gradient(180deg,#16161c,#0f0f13);border:1px solid var(--line);border-radius:20px;padding:16px}
+.hint{font-size:13px;color:var(--mut);text-align:center;margin-bottom:12px;min-height:19px}
+.hint b{color:var(--gold)}
+.slots{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;min-height:52px;margin-bottom:14px;direction:rtl}
+.slot{width:40px;height:48px;border-radius:11px;border:1px dashed #3a3a44;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--txt);background:#101014;cursor:pointer;transition:.15s}
+.slot.filled{border-style:solid;border-color:var(--gold2);background:linear-gradient(180deg,#2a2418,#1a1710);color:var(--gold)}
+.slot.ok{border-color:#4f8a4f;background:linear-gradient(180deg,#1d2a1d,#141a14);color:#a9e2a9}
+.slot.bad{border-color:#8a4f4f;background:linear-gradient(180deg,#2a1d1d,#1a1414);color:#e2a9a9}
+.pool{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:14px;min-height:48px}
+.lt{width:40px;height:48px;border-radius:11px;border:1px solid #34343d;background:linear-gradient(160deg,#23232c,#15151b);
+  color:var(--txt);font-size:22px;font-weight:700;cursor:pointer;font-family:inherit;transition:.12s}
+.lt:active{transform:scale(.94)}
+.lt.used{opacity:.18;pointer-events:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600;font-size:14px}
+.btn:disabled{opacity:.45}
+.toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-24px);opacity:0;transition:.28s;
+  background:#1c2a1c;border:1px solid #4f8a4f;color:#c8f0c8;padding:10px 18px;border-radius:12px;font-size:13.5px;z-index:30;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#2a1c1c;border-color:#8a4f4f;color:#f0c8c8}
+.msg{position:fixed;inset:0;background:rgba(6,6,8,.86);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.msg.on{display:flex}
+.card2{width:100%;max-width:340px;background:linear-gradient(180deg,#1a1a21,#101014);border:1px solid var(--gold2);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.card2 h2{font-size:21px;margin-bottom:6px}
+.card2 h2 span{color:var(--gold)}
+.card2 p{font-size:13.5px;color:var(--mut);line-height:1.9;margin-bottom:16px}
+.big{font-size:34px;color:var(--gold);font-weight:800;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:16px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:20px}
+  .slot,.lt{width:36px;height:44px;font-size:20px}
+  .pool,.slots{gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">رتّب الحروف</div></div>
+  <h1>رتّب <span>الحروف</span></h1>
+  <p class="sub">كل كلمة حروفها ملخبطة. دوس على الحروف بالترتيب الصح واعرف الكلمة من التلميح قبل ما الوقت يخلص.</p>
+
+  <div class="stats">
+    <div class="st"><i>الوقت</i><b id="tm">١:٠٠</b></div>
+    <div class="st"><i>النقط</i><b id="sc">٠</b></div>
+    <div class="st"><i>الكلمات</i><b id="wd">٠</b></div>
+  </div>
+
+  <div class="panel">
+    <div class="hint" id="hint">التلميح هيظهر هنا</div>
+    <div class="slots" id="slots"></div>
+    <div class="pool" id="pool"></div>
+    <div class="row">
+      <button class="btn" id="check">تحقّق</button>
+      <button class="btn ghost" id="clear">امسح</button>
+    </div>
+    <button class="btn ghost" id="hintBtn" style="width:100%;margin-top:8px">تلميح: اكشف حرف (خصم ٥ نقط)</button>
+  </div>
+  <button class="btn" id="again" style="width:100%;margin-top:12px">لعبة جديدة</button>
+  <div class="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="msg" id="msg">
+  <div class="card2">
+    <h2>خلص <span>الوقت</span></h2>
+    <div class="big" id="ms">٠</div>
+    <p id="mp">جمعت كذا نقطة. جرّب تاني وتقدر توصل أعلى.</p>
+    <button class="btn" id="mbtn">العب تاني</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var WORDS=[
+    {w:'مدرسة',h:'مكان بيتعلّم فيه الطلبة'},
+    {w:'مكتبة',h:'مكان مليان كتب ومراجع'},
+    {w:'حديقة',h:'مساحة خضرا فيها شجر ومقاعد'},
+    {w:'كمبيوتر',h:'جهاز بنشتغل ونلعب عليه'},
+    {w:'تليفون',h:'جهاز بنكلّم بيه وبنبعت رسايل'},
+    {w:'معلم',h:'اللي بيشرح الدرس'},
+    {w:'مستشفى',h:'مكان بيعالج فيه الدكاترة'},
+    {w:'صيدلية',h:'مكان بنشتري منه الدوا'},
+    {w:'مطبخ',h:'مكان فيه الأكل بيتطبخ'},
+    {w:'ساعة',h:'بتحسب الوقت على إيدك'},
+    {w:'قمح',h:'منه بيتعمل العيش'},
+    {w:'نهر',h:'ميّة جارية طويلة'},
+    {w:'جبل',h:'مرتفع عالي من الأرض'},
+    {w:'مطر',h:'بينزل من السما في الشتا'},
+    {w:'شمس',h:'بتطلع في الصبح بتنوّر الدنيا'},
+    {w:'قمر',h:'بيبان في السما بالليل'},
+    {w:'كتاب',h:'بتقرا فيه صفحات كتير'},
+    {w:'بحر',h:'ميّة مالح كبير'},
+    {w:'فرح',h:'عكس الحزن'},
+    {w:'مفتاح',h:'بيفتح الباب'},
+    {w:'طالب',h:'اللي بيروح المدرسة يتعلّم'},
+    {w:'زرافة',h:'حيوان رقبته طويلة'},
+    {w:'عصفور',h:'طير صغير بيطير'},
+    {w:'بطيخ',h:'فاكهة حمرا في الصيف'},
+    {w:'ليمون',h:'فاكهة صفرا حامية'}
+  ];
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return AR[+c]||c}).join('')}
+  function clock(s){var m=Math.floor(s/60),r=s%60;return ar(m)+':'+(r<10?'٠':'')+ar(r)}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+  var poolEl=document.getElementById('pool'),slotsEl=document.getElementById('slots'),hintEl=document.getElementById('hint');
+  var tmEl=document.getElementById('tm'),scEl=document.getElementById('sc'),wdEl=document.getElementById('wd');
+  var toastEl=document.getElementById('toast'),msgEl=document.getElementById('msg');
+  var score=0,solved=0,secs=60,timer=null,word='',letters=[],picked=[],cur=null,locked=false;
+
+  function toast(t,bad){
+    toastEl.textContent=t;toastEl.className='toast on'+(bad?' bad':'');
+    clearTimeout(toastEl._t);toastEl._t=setTimeout(function(){toastEl.className='toast'},1400);
+  }
+  function pickWord(){
+    var w=WORDS[Math.floor(Math.random()*WORDS.length)];
+    if(cur&&w.w===cur.w&&WORDS.length>1)return pickWord();
+    cur=w;word=w.w;
+    letters=shuffle(word.split(''));
+    if(letters.join('')===word&&word.length>2){letters=shuffle(letters)}
+    picked=[];
+    hintEl.innerHTML='<b>تلميح:</b> '+w.h;
+    draw();
+  }
+  function draw(){
+    poolEl.innerHTML='';slotsEl.innerHTML='';
+    var slots=[];
+    for(var i=0;i<word.length;i++){
+      var d=document.createElement('div');
+      d.className='slot';
+      if(picked[i]!==undefined){d.classList.add('filled');d.textContent=picked[i].ch}
+      (function(idx){
+        d.addEventListener('click',function(){
+          if(locked)return;
+          if(picked[idx]===undefined)return;
+          var it=picked[idx];picked.splice(idx,1);
+          it.btn.classList.remove('used');
+          draw();
+        });
+      })(i);
+      slotsEl.appendChild(d);
+      slots.push(d);
+    }
+    letters.forEach(function(ch,i){
+      var b=document.createElement('button');
+      b.type='button';b.className='lt';b.textContent=ch;
+      b.addEventListener('click',function(){
+        if(locked||picked.length>=word.length)return;
+        b.classList.add('used');
+        picked.push({ch:ch,btn:b});
+        draw();
+        if(picked.length===word.length)autoCheck();
+      });
+      poolEl.appendChild(b);
+    });
+  }
+  function autoCheck(){setTimeout(function(){if(picked.length===word.length)check(true)},120)}
+  function check(auto){
+    if(locked||picked.length!==word.length){if(!auto)toast('لسه الحروف ناقصة',true);return}
+    var ans=picked.map(function(p){return p.ch}).join('');
+    if(ans===word){
+      locked=true;
+      var gained=Math.max(2,word.length*2);
+      score+=gained;solved++;
+      scEl.textContent=ar(score);wdEl.textContent=ar(solved);
+      Array.prototype.forEach.call(slotsEl.children,function(s){s.classList.add('ok')});
+      toast('صح! +'+ar(gained)+' نقطة');
+      setTimeout(function(){locked=false;pickWord()},820);
+    }else{
+      Array.prototype.forEach.call(slotsEl.children,function(s){s.classList.add('bad')});
+      toast('مش الكلمة دي، جرّب تاني',true);
+      setTimeout(function(){
+        picked.forEach(function(p){p.btn.classList.remove('used')});
+        picked=[];draw();
+      },600);
+    }
+  }
+  function tick(){
+    secs--;tmEl.textContent=clock(secs);
+    if(secs<=0)end();
+  }
+  function end(){
+    clearInterval(timer);timer=null;locked=true;
+    document.getElementById('ms').textContent=ar(score);
+    document.getElementById('mp').textContent='عرفت '+ar(solved)+' كلمة وجمعت '+ar(score)+' نقطة. كل كلمة أطول بتدي نقط أكتر.';
+    msgEl.classList.add('on');
+  }
+  function start(){
+    clearInterval(timer);msgEl.classList.remove('on');
+    score=0;solved=0;secs=60;locked=false;
+    scEl.textContent='٠';wdEl.textContent='٠';tmEl.textContent=clock(secs);
+    pickWord();
+    timer=setInterval(tick,1000);
+  }
+  document.getElementById('check').addEventListener('click',function(){check(false)});
+  document.getElementById('clear').addEventListener('click',function(){
+    if(locked)return;
+    picked.forEach(function(p){p.btn.classList.remove('used')});
+    picked=[];draw();
+  });
+  document.getElementById('hintBtn').addEventListener('click',function(){
+    if(locked)return;
+    if(picked.length>=word.length-1){toast('مفيش حروف تانية تتكشف',true);return}
+    var next=word[picked.length];
+    // find an unused letter equal to next
+    var btns=Array.prototype.slice.call(poolEl.querySelectorAll('.lt:not(.used)'));
+    var target=btns.filter(function(b){return b.textContent===next})[0];
+    if(!target){toast('الحرف مستخدم بالفعل',true);return}
+    score=Math.max(0,score-5);scEl.textContent=ar(score);
+    target.classList.add('used');
+    picked.push({ch:next,btn:target});
+    draw();
+    toast('اتكشف حرف: '+next);
+    if(picked.length===word.length)autoCheck();
+  });
+  document.getElementById('again').addEventListener('click',start);
+  document.getElementById('mbtn').addEventListener('click',start);
+  start();
+})();
+</script>
+</body>
+</html>
