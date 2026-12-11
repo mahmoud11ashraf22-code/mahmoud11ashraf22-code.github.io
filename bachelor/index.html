@@ -479,6 +479,10 @@ a{color:var(--gold2)}
 .lock-foot{margin:18px 0 0;font-size:11.5px;color:var(--muted);line-height:1.8}
 .lock-ok{color:var(--green)}
 
+/* credit */
+.credit{margin:22px 0 0;text-align:center;font-size:12px;letter-spacing:.3px;color:var(--muted)}
+.credit::before{content:"";display:block;width:36px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.6),transparent);margin:0 auto 10px}
+
 </style>
 </head>
 <body>
@@ -553,6 +557,7 @@ a{color:var(--gold2)}
       <p class="hint">المنصة أداة تنظيم وكتابة، وليست معتمدة من وزارة التربية والتعليم. استخدم أدوات الذكاء الاصطناعي بحدود، وتحقق بنفسك من كل معلومة ومصدر قبل التسليم.</p>
     </div>
 
+    <p class="credit">من تطوير محمود أشرف</p>
     <p class="fineprint">الأداة تساعدك في ترتيب البحث وكتابته. راجع المحتوى مع معلم المادة قبل التسليم، وأضف مصادر مدرستك إن وجدت.</p>
   </section>
 
@@ -923,6 +928,19 @@ window.SUBJECTS.push(
 
 </script>
 <script>
+<script src="content/arabic.js"></script>
+<script src="content/english.js"></script>
+<script src="content/history.js"></script>
+<script src="content/physics.js"></script>
+<script src="content/math.js"></script>
+<script src="content/chemistry.js"></script>
+<script src="content/programming.js"></script>
+<script src="content/accounting.js"></script>
+<script src="content/business.js"></script>
+<script src="content/psych.js"></script>
+<script src="content/lang2.js"></script>
+</script>
+<script>
 /* ================= ENGINE: بيبني البحث والعرض والأوراق من بيانات الموضوع ================= */
 (function(){
   const ARD = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -1242,12 +1260,14 @@ window.SUBJECTS.push(
     const blocks = buildBlocks(ctx, Math.max(6, ctx.pages));
     const target = Math.max(6, ctx.pages);
     let best = null;
-    for(let budget = 90; budget <= 660; budget += 5){
+    for(let budget = 60; budget <= 900; budget += 1){
       const sheets = paginate(blocks, budget);
       const total = sheets.length + 2; // غلاف + محتويات
       const diff = Math.abs(total - target);
-      if(!best || diff < best.diff) best = {sheets, budget, diff, total};
-      if(diff === 0) break;
+      const minW = sheets.reduce((m, sh) => Math.min(m, sh.reduce((a, x) => a + (x.w || 0), 0)), 1e9);
+      const better = !best || diff < best.diff || (diff === best.diff && minW > best.minW);
+      if(better) best = {sheets, budget, diff, total, minW};
+      if(diff === 0 && minW >= 140) break;
     }
     const sheets = best.sheets;
 
@@ -1474,6 +1494,16 @@ window.SUBJECTS.push(
       return !!(o && codeValid(o.h));
     }catch(e){ return false; }
   }
+  /* ================= نقطة فحص الوصول (hook) =================
+     * hasAccess(): الدالة الوحيدة اللي بتقرر هل المستخدم مسموح له يدخل.
+     * حاليًا بترجع isUnlocked() = فحص الكود على الجهاز.
+     * لما يبقى فيه سيرفر: استبدل جسم الدالة بنداء للسيرفر (Cloudflare Worker)
+     * اللي يتحقق من الكود أو رقم الطالب، ويخزّن النتيجة في localStorage.
+     */
+  function hasAccess(){
+    return isUnlocked();
+  }
+
   function unlock(hash){
     try{ localStorage.setItem(LKEY, JSON.stringify({h: hash, d: new Date().toISOString()})); }catch(e){}
   }
@@ -1572,7 +1602,7 @@ window.SUBJECTS.push(
 
   /* ---------- screens ---------- */
   function show(id){
-    if(id !== 'screen-lock' && !isUnlocked()) id = 'screen-lock';
+    if(id !== 'screen-lock' && !hasAccess()) id = 'screen-lock';
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
     window.scrollTo({top: 0, behavior: 'instant' in window ? 'instant' : 'auto'});
   }
@@ -1706,7 +1736,7 @@ window.SUBJECTS.push(
           '<div><b>رقم الفصل:</b> ' + esc(c.classNo) + '</div>' +
           '<div><b>تاريخ بدء المشروع:</b> ' + esc(c.start) + ' — <b>الموعد النهائي للتسليم:</b> ' + esc(c.due) + '</div>' +
         '</div>' +
-        '<div class="page-no">١</div>' +
+        '<div class="page-no">١ — من تطوير محمود أشرف</div>' +
       '</div>';
 
     const toc =
@@ -1715,14 +1745,14 @@ window.SUBJECTS.push(
         '<h2>المحتويات</h2>' +
         '<ul class="toc-list">' + r.toc.map(x => '<li><b>' + esc(x.title) + '</b><span>' + an(x.page) + '</span></li>').join('') + '</ul>' +
         '<p style="margin-top:16px;font-size:12px;color:#6b6355">عدد صفحات هذا البحث ' + an(r.totalPages) + ' صفحة، وعدد كلماته نحو ' + an(Math.round(words / 50) * 50) + ' كلمة (الهدف الموصى به في تعليمات المدارس من ٣٠٠٠ إلى ٥٠٠٠ كلمة). وأوراق الطلاب تأتي بعد البحث في ملف منفصل عند الطباعة، وكل طالب مسؤول عن ورقتيه.</p>' +
-        '<div class="page-no">٢</div>' +
+        '<div class="page-no">٢ — من تطوير محمود أشرف</div>' +
       '</div>';
 
     const sheets = r.sheets.map((sh, si) =>
       '<div class="sheet">' +
         '<div class="head-line"><span>' + esc(c.topic.title) + '</span><span>' + esc(c.subject.name) + ' · ' + esc(c.school) + '</span></div>' +
         sh.map(blockHTML).join('') +
-        '<div class="page-no">' + an(si + 3) + '</div>' +
+        '<div class="page-no">' + an(si + 3) + ' — من تطوير محمود أشرف</div>' +
       '</div>').join('');
 
     $('#researchBody').innerHTML = cover + toc + sheets;
@@ -1764,7 +1794,7 @@ window.SUBJECTS.push(
         ? '<div class="s-kick">' + esc(s.kick) + '</div><h3>' + esc(s.title) + '</h3><div class="s-sub">' + esc(s.sub) + '</div><div class="s-who">' + esc(s.who) + '</div>'
         : '<div class="s-kick">' + esc(s.kick) + '</div><h3>' + esc(s.title) + '</h3><ul>' + (s.bullets || []).map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>';
       return '<div class="' + cls + '" data-slide="' + i + '">' + body +
-        '<div class="s-foot"><span>MAHMOUD STUDY</span><span>شريحة ' + an(i + 1) + ' من ' + an(p.slides.length) + '</span></div></div>';
+        '<div class="s-foot"><span>MAHMOUD STUDY</span><span>من تطوير محمود أشرف</span><span>شريحة ' + an(i + 1) + ' من ' + an(p.slides.length) + '</span></div></div>';
     }).join('');
     $('#slidesBody').innerHTML =
       '<div class="slides-wrap">' +
@@ -1917,12 +1947,12 @@ window.SUBJECTS.push(
   function boot(){
     bindLock();
     const k = (new URLSearchParams(location.search)).get('k');
-    if(!isUnlocked() && k && tryCode(k).ok){
+    if(!hasAccess() && k && tryCode(k).ok){
       startApp();
       if(!bootFromHash()) show('screen-home');
       return;
     }
-    if(!isUnlocked()){ show('screen-lock'); return; }
+    if(!hasAccess()){ show('screen-lock'); return; }
     startApp();
     if(!bootFromHash()) show('screen-home');
   }
@@ -1956,7 +1986,7 @@ window.SUBJECTS.push(
   }
 
   function bootFromHash(){
-    if(!isUnlocked()) return false;
+    if(!hasAccess()) return false;
     const obj = readHash();
     if(!obj) return false;
     if(!applyPayload(obj)) return false;
@@ -1971,4 +2001,4 @@ window.SUBJECTS.push(
 
 </script>
 </body>
-             </html>
+  </html>
