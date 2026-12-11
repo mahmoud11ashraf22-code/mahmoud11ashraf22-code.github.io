@@ -645,9 +645,6 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
         <p class="lock-err" id="orderErr" role="alert" hidden></p>
         <div class="pay-done" id="orderDone" hidden></div>
 
-        </div>
-        <button class="pay-link" id="payExtraBtn" type="button">دفعت خلاص؟ عندي كود أو رقم عملية</button>
-        <div id="payExtra" hidden>
         <div class="pay-unlock">
           <h3>دفعت خلاص؟ افتح المشروع</h3>
           <form id="unlockForm" class="pay-form" novalidate>
@@ -667,7 +664,6 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       <p class="lock-err" id="lockErr" role="alert" hidden></p>
       <button class="btn ghost" id="lockBack" type="button">رجوع للمواضيع</button>
       <p class="lock-foot">الكود بيوصلك بعد تأكيد الدفع، ويفتح المشروع على الجهاز اللي بتستخدمه.</p>
-        </div>
     </div>
   </section>
 
@@ -2032,6 +2028,7 @@ window.SUBJECTS.push(
      * اللي يتحقق من الكود أو رقم الطالب، ويخزّن النتيجة في localStorage.
      */
   function hasAccess(){
+    try{ if(window.MAHPAY && typeof window.MAHPAY.hasAccess === 'function' && window.MAHPAY.hasAccess()) return true; }catch(e){}
     return !!payToken() || isUnlocked();
   }
 
@@ -2219,6 +2216,13 @@ window.SUBJECTS.push(
     if(payAmt && !payAmt.value) payAmt.value = String(PRICES.single);
     const el = $('#lockTopic');
     if(el){ if(picked){ el.textContent = 'هتفتح: ' + picked.topic.title + ' — ' + picked.subject.name; el.hidden = false; } else { el.hidden = true; } }
+    if(window.MAHPAY){
+      try{
+        window.MAHPAY.subject = picked ? picked.subject.name : '';
+        window.MAHPAY.topic = picked ? picked.topic.title : '';
+        if(typeof window.MAHPAY.render === 'function') window.MAHPAY.render();
+      }catch(e){}
+    }
     lockMsg('');
     show('screen-lock');
   }
@@ -2482,14 +2486,7 @@ window.SUBJECTS.push(
     $('#brandBtn').addEventListener('click', () => show('screen-home'));
     const howBtn = $('#howBtn');
     if(howBtn) howBtn.addEventListener('click', () => { const el = $('#howSteps'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); });
-    const peb = $('#payExtraBtn');
-    if(peb) peb.addEventListener('click', () => {
-      const box = $('#payExtra');
-      if(!box) return;
-      box.hidden = !box.hidden;
-      peb.textContent = box.hidden ? 'دفعت خلاص؟ عندي كود أو رقم عملية' : 'إخفاء';
-      if(!box.hidden) box.scrollIntoView({behavior:'smooth', block:'start'});
-    });
+
     $('#backHome').addEventListener('click', () => { if(parseRoute().name !== 'home') location.hash = '#/'; else show('screen-home'); });
     $('#backTopics').addEventListener('click', () => show('screen-topics'));
     $('#toFormBtn').addEventListener('click', openForm);
@@ -2574,6 +2571,9 @@ window.SUBJECTS.push(
     paintPrices();
     paintPricePill();
     loadPrices();
+    document.addEventListener('mahpay:unlocked', function(){
+      if(state.pending){ state.pending = false; generate(); }
+    });
     payVerifySaved();
     bindScroll();
     const k = (new URLSearchParams(location.search)).get('k');
@@ -2638,5 +2638,6 @@ window.SUBJECTS.push(
 })();
 
 </script>
+<script src="mahpay-gate.js"></script>
 </body>
   </html>
