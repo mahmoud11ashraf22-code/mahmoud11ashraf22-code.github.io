@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>طيارة ورق — محمود أشرف</title>
+<meta name="description" content="لعبة طيارة ورق: دوس ترفع الطيارة وعدّي بين العواميد.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--gold2:#b9924a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;justify-content:center;padding:14px;overflow-x:hidden}
+.wrap{width:100%;max-width:430px;display:flex;flex-direction:column;min-height:calc(100dvh - 28px)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:21px;margin-bottom:4px}
+h1 span{color:var(--gold)}
+.sub{font-size:12px;color:var(--mut);line-height:1.7;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.st{background:linear-gradient(180deg,#17171d,#111115);border:1px solid var(--line);border-radius:13px;padding:8px 6px;text-align:center}
+.st i{display:block;font-size:10.5px;color:var(--mut);font-style:normal;margin-bottom:2px}
+.st b{font-size:17px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid #2c2c34;background:#0d0d11;flex:1;min-height:380px}
+canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,8,10,.72);backdrop-filter:blur(4px);text-align:center}
+.overlay.hide{display:none}
+.card2{max-width:300px}
+.card2 h2{font-size:20px;margin-bottom:6px}
+.card2 h2 span{color:var(--gold)}
+.card2 p{font-size:13px;color:var(--mut);line-height:1.9;margin-bottom:14px}
+.big{font-size:34px;color:var(--gold);font-weight:800;margin-bottom:2px;font-variant-numeric:tabular-nums}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:10px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:19px}
+  .stage{min-height:340px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">طيارة ورق</div></div>
+  <h1>طيارة <span>ورق</span></h1>
+  <p class="sub">دوس في أي مكان في الشاشة عشان ترفع الطيارة. عدّي بين العواميد من غير ما تلمسها.</p>
+  <div class="stats">
+    <div class="st"><i>النقط</i><b id="sc">٠</b></div>
+    <div class="st"><i>أفضل نتيجة</i><b id="bs">٠</b></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="overlay" id="ov">
+      <div class="card2">
+        <h2>طيارة <span>ورق</span></h2>
+        <p>دوس على الشاشة ترفع، وسيبها تنزل شوية. عدّي من بين العواميد.</p>
+        <button class="btn" id="go">ابدأ اللعب</button>
+      </div>
+    </div>
+  </div>
+  <div class="credit">لعبة من تصميم محمود أشرف</div>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage'),ov=document.getElementById('ov'),scEl=document.getElementById('sc'),bsEl=document.getElementById('bs');
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return AR[+c]||c}).join('')}
+  var W=0,H=0,dpr=1;
+  var bird, pipes, score, playing, started, last, raf, gap, speed, spawnT, t;
+  var best=parseInt(localStorage.getItem('paperplane-best')||'0',10);
+  bsEl.textContent=ar(best);
+
+  function resize(){
+    var r=stage.getBoundingClientRect();
+    dpr=Math.min(2,window.devicePixelRatio||1);
+    W=r.width;H=r.height;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+  function reset(){
+    bird={x:Math.max(56,W*0.26),y:H*0.45,vy:0,r:11,rot:0};
+    pipes=[];score=0;t=0;spawnT=0;playing=true;started=true;
+    gap=Math.max(120,Math.min(160,H*0.30));
+    speed=Math.max(120,W*0.42);
+    scEl.textContent='٠';
+    last=performance.now();
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  }
+  function addPipe(){
+    var margin=Math.max(38,H*0.09);
+    var g=gap;
+    var top=Math.max(margin*0.6,Math.random()*(H-g-margin*1.2)+margin*0.4);
+    pipes.push({x:W+30,w:Math.max(46,W*0.16),top:top,gap:g,passed:false});
+  }
+  function flap(){
+    if(!playing)return;
+    bird.vy=-Math.min(430,Math.max(330,H*0.85));
+    bird.rot=-0.5;
+  }
+  function die(){
+    playing=false;
+    if(score>best){best=score;localStorage.setItem('paperplane-best',String(best));bsEl.textContent=ar(best)}
+    ov.classList.remove('hide');
+    ov.innerHTML='<div class="card2"><h2>خلصت <span>الجولة</span></h2><div class="big">'+ar(score)+'</div>'+
+      '<p>'+(score>=best&&score>0?'أفضل نتيجة ليك لحد دلوقتي!':'أفضل نتيجة: '+ar(best))+'</p>'+
+      '<button class="btn" id="go">العب تاني</button></div>';
+    document.getElementById('go').addEventListener('click',function(e){e.stopPropagation();ov.classList.add('hide');reset()});
+  }
+  function loop(now){
+    var dt=Math.min(0.033,(now-last)/1000);last=now;
+    if(playing){
+      t+=dt;
+      bird.vy+=Math.min(1500,H*2.2)*dt;
+      bird.y+=bird.vy*dt;
+      bird.rot=Math.min(0.9,bird.rot+2.4*dt);
+      spawnT+=dt;
+      var interval=Math.max(1.15,1.9-t*0.012);
+      if(spawnT>interval){spawnT=0;addPipe()}
+      speed+=dt*4;
+      pipes.forEach(function(p){p.x-=speed*dt});
+      pipes=pipes.filter(function(p){return p.x+p.w>-40});
+      // collisions
+      if(bird.y+bird.r>H-6){bird.y=H-6-bird.r;die()}
+      if(bird.y-bird.r<0){bird.y=bird.r;bird.vy=0}
+      pipes.forEach(function(p){
+        if(bird.x+bird.r>p.x&&bird.x-bird.r<p.x+p.w){
+          if(bird.y-bird.r<p.top||bird.y+bird.r>p.top+p.gap){die()}
+        }
+        if(!p.passed&&p.x+p.w<bird.x-p.r){p.passed=true;score++;scEl.textContent=ar(score)}
+      });
+    }
+    draw();
+    if(playing)raf=requestAnimationFrame(loop);
+  }
+  function draw(){
+    // sky
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#15151c');g.addColorStop(.55,'#101015');g.addColorStop(1,'#0a0a0d');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // soft glow
+    var rg=ctx.createRadialGradient(W*0.75,H*0.12,0,W*0.75,H*0.12,Math.max(W,H)*0.6);
+    rg.addColorStop(0,'rgba(230,192,122,.10)');rg.addColorStop(1,'rgba(230,192,122,0)');
+    ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+    if(!bird)return;
+    // pipes
+    pipes.forEach(function(p){
+      var grd=ctx.createLinearGradient(p.x,0,p.x+p.w,0);
+      grd.addColorStop(0,'#3a3122');grd.addColorStop(.5,'#5a4a2c');grd.addColorStop(1,'#2c2518');
+      ctx.fillStyle=grd;
+      ctx.fillRect(p.x,0,p.w,p.top);
+      ctx.fillRect(p.x,p.top+p.gap,p.w,H-(p.top+p.gap));
+      ctx.strokeStyle='rgba(230,192,122,.45)';ctx.lineWidth=1.5;
+      ctx.strokeRect(p.x+.5,-1,p.w-1,p.top+1);
+      ctx.strokeRect(p.x+.5,p.top+p.gap,p.w-1,H-(p.top+p.gap)+1);
+    });
+    // bird (paper plane)
+    ctx.save();
+    ctx.translate(bird.x,bird.y);
+    ctx.rotate(bird.rot);
+    ctx.beginPath();
+    ctx.moveTo(-12,-9);
+    ctx.lineTo(14,0);
+    ctx.lineTo(-12,9);
+    ctx.lineTo(-6,0);
+    ctx.closePath();
+    var bg=ctx.createLinearGradient(-12,0,14,0);
+    bg.addColorStop(0,'#f0d49a');bg.addColorStop(1,'#c9a45e');
+    ctx.fillStyle=bg;ctx.fill();
+    ctx.strokeStyle='rgba(40,32,12,.65)';ctx.lineWidth=1.2;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(-12,-9);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.stroke();
+    ctx.restore();
+  }
+  function tap(e){
+    if(e)e.preventDefault();
+    if(!started){started=true;ov.classList.add('hide');reset();return}
+    if(playing)flap();
+  }
+  stage.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.btn'))return;
+    tap(e);
+  });
+  document.getElementById('go').addEventListener('click',function(e){
+    e.stopPropagation();ov.classList.add('hide');reset();
+  });
+  window.addEventListener('keydown',function(e){
+    if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!started){started=true;ov.classList.add('hide');reset()}else if(playing)flap()}
+  });
+  window.addEventListener('resize',resize);
+  resize();
+  bird={x:W*0.26,y:H*0.45,vy:0,r:11,rot:0};pipes=[];score=0;playing=false;started=false;
+  draw();
+})();
+</script>
+</body>
+</html>
