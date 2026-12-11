@@ -22,12 +22,33 @@
    ]
   },
   {
+   "id": "english",
+   "name": "اللغة الأجنبية الأولى",
+   "icon": "E",
+   "desc": "قراءة وكتابة وتحليل نصوص باللغة الأولى.",
+   "badge": "official",
+   "order": 2,
+   "file": "english.json",
+   "topics": [
+    "en1",
+    "en2",
+    "en3",
+    "en4",
+    "en5",
+    "en6",
+    "en7",
+    "en8",
+    "en9",
+    "en10"
+   ]
+  },
+  {
    "id": "accounting",
    "name": "المحاسبة",
    "icon": "م",
    "desc": "قوائم مالية وتحليل وتدفقات نقدية.",
    "badge": "suggested",
-   "order": 2,
+   "order": 3,
    "file": "accounting.json",
    "topics": [
     "ac1",
@@ -48,7 +69,7 @@
    "icon": "أ",
    "desc": "دراسات جدوى وتسويق وتنظيم.",
    "badge": "suggested",
-   "order": 3,
+   "order": 4,
    "file": "business.json",
    "topics": [
     "bu1",
@@ -69,7 +90,7 @@
    "icon": "ك",
    "desc": "تفاعلات ومحاليل وروابط على مستوى الجزيء.",
    "badge": "suggested",
-   "order": 4,
+   "order": 5,
    "file": "chemistry.json",
    "topics": [
     "ch1",
@@ -82,27 +103,6 @@
     "ch8",
     "ch9",
     "ch10"
-   ]
-  },
-  {
-   "id": "english",
-   "name": "اللغة الأجنبية الأولى",
-   "icon": "E",
-   "desc": "قراءة وكتابة وتحليل نصوص باللغة الأولى.",
-   "badge": "suggested",
-   "order": 5,
-   "file": "english.json",
-   "topics": [
-    "en1",
-    "en2",
-    "en3",
-    "en4",
-    "en5",
-    "en6",
-    "en7",
-    "en8",
-    "en9",
-    "en10"
    ]
   },
   {
