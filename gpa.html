@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>حاسبة المعدل — محمود أشرف</title>
+<meta name="description" content="حاسبة المعدل التراكمي: دخّل درجاتك والساعات المعتمدة واعرف معدلك وتقديرك على طول.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e6c07a;--gold2:#b9924a;--line:#2a2a31;--txt:#f4efe6;--mut:#9c9488}
+html,body{height:100%}
+body{font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%,#1c1c24 0%,#0b0b0d 55%,#070708 100%);
+  color:var(--txt);min-height:100dvh;display:flex;justify-content:center;padding:16px 14px 28px;overflow-x:hidden}
+.wrap{width:100%;max-width:460px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.brand b{color:var(--gold);font-weight:600}
+h1{font-size:23px;margin-bottom:5px;letter-spacing:-.2px}
+h1 span{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.8;margin-bottom:16px}
+.result{background:linear-gradient(160deg,#231d12,#14110b);border:1px solid var(--gold2);border-radius:20px;padding:18px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+.result:before{content:"";position:absolute;inset:-40% -20% auto;height:120px;background:radial-gradient(50% 100% at 50% 0,rgba(230,192,122,.22),transparent);pointer-events:none}
+.res-lbl{font-size:11.5px;letter-spacing:.14em;color:var(--mut);margin-bottom:6px}
+.res-num{font-size:44px;font-weight:800;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.res-num small{font-size:17px;font-weight:600;color:var(--mut);margin-inline-start:4px}
+.res-grade{margin-top:8px;font-size:14px;color:var(--txt)}
+.res-grade b{color:var(--gold)}
+.res-meta{margin-top:8px;font-size:11.5px;color:var(--mut)}
+.rows{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:1fr 62px 56px 32px;gap:6px;align-items:center}
+.row input{width:100%;background:#14141a;border:1px solid var(--line);border-radius:11px;padding:11px 10px;color:var(--txt);font-family:inherit;font-size:14px;text-align:center}
+.row input.name{text-align:right}
+.row input:focus{outline:0;border-color:var(--gold2);background:#1a1a21}
+.row .del{background:transparent;border:1px solid var(--line);border-radius:10px;color:#8a6a6a;font-size:16px;height:38px;cursor:pointer;font-family:inherit}
+.row .del:active{background:#241818}
+.head{display:grid;grid-template-columns:1fr 62px 56px 32px;gap:6px;font-size:10.5px;color:var(--mut);letter-spacing:.04em;padding:0 2px;margin-bottom:2px}
+.head span{text-align:center}
+.head span:first-child{text-align:right}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,#f0d49a,#d3a95f);color:#20180a;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600;font-size:14px;margin-top:8px}
+.btn.sm{padding:11px;font-size:13.5px;margin-top:0}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.note{font-size:11.5px;color:#6f6a62;line-height:1.8;margin-top:14px;text-align:center}
+.credit{text-align:center;font-size:11px;color:#5f5a52;margin-top:14px;letter-spacing:.04em}
+@media (max-width:360px){
+  h1{font-size:21px}
+  .row,.head{grid-template-columns:1fr 54px 48px 30px;gap:5px}
+  .row input{padding:10px 6px;font-size:13px}
+  .res-num{font-size:38px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><b>محمود</b> أشرف</div><div class="brand">حاسبة المعدل</div></div>
+  <h1>احسب <span>معدلك</span></h1>
+  <p class="sub">دخّل كل مادة ودرجتها وعدد الساعات المعتمدة، والحاسبة تجيبلك المعدل الموزون والتقدير على طول.</p>
+
+  <div class="result">
+    <div class="res-lbl">المعدل الحالي</div>
+    <div class="res-num" id="avg">٠<small>٪</small></div>
+    <div class="res-grade" id="grade">اكتب درجاتك تحت</div>
+    <div class="res-meta" id="meta">٠ مادة · ٠ ساعة</div>
+  </div>
+
+  <div class="head"><span>المادة</span><span>الدرجة</span><span>الساعات</span><span></span></div>
+  <div class="rows" id="rows"></div>
+
+  <div class="tools">
+    <button class="btn ghost sm" id="add">+ مادة جديدة</button>
+    <button class="btn ghost sm" id="reset">امسح الكل</button>
+  </div>
+  <button class="btn" id="save">احسب</button>
+  <div class="note">الدرجة من ١٠٠ والساعات المعتمدة زي اللي في الكشف. الحساب بيتم على جهازك، مفيش حاجة بتتبعت لأي مكان.</div>
+  <div class="credit">أداة من تصميم محمود أشرف</div>
+</div>
+
+<script>
+(function(){
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return AR[+c]||c}).join('')}
+  function arFloat(x){
+    var r=Math.round(x*100)/100;
+    var parts=String(r).split('.');
+    var out=ar(parts[0]);
+    if(parts[1]) out+='.'+ar(parts[1]);
+    return out;
+  }
+  var rowsEl=document.getElementById('rows'),avgEl=document.getElementById('avg'),gradeEl=document.getElementById('grade'),metaEl=document.getElementById('meta');
+  function gradeOf(p){
+    if(p>=90)return 'ممتاز';
+    if(p>=85)return 'جيد جدًا مرتفع';
+    if(p>=80)return 'جيد جدًا';
+    if(p>=75)return 'جيد مرتفع';
+    if(p>=70)return 'جيد';
+    if(p>=65)return 'مقبول مرتفع';
+    if(p>=60)return 'مقبول';
+    if(p>=50)return 'ضعيف';
+    return 'راسب';
+  }
+  function row(name,score,hours){
+    var d=document.createElement('div');
+    d.className='row';
+    d.innerHTML='<input class="name" type="text" placeholder="اسم المادة" value="'+(name||'')+'">'+
+      '<input class="score" type="number" inputmode="decimal" min="0" max="100" placeholder="٠-١٠٠" value="'+(score===undefined?'':score)+'">'+
+      '<input class="hours" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="٣" value="'+(hours===undefined?'':hours)+'">'+
+      '<button class="del" type="button" aria-label="امسح المادة">✕</button>';
+    d.querySelector('.del').addEventListener('click',function(){
+      if(rowsEl.children.length===1){d.querySelector('.name').value='';d.querySelector('.score').value='';d.querySelector('.hours').value='';calc();return}
+      d.remove();calc();
+    });
+    d.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc)});
+    rowsEl.appendChild(d);
+    return d;
+  }
+  function calc(){
+    var totalW=0,totalH=0,count=0,bad=false;
+    Array.prototype.forEach.call(rowsEl.children,function(d){
+      var s=parseFloat(d.querySelector('.score').value);
+      var h=parseFloat(d.querySelector('.hours').value);
+      if(isNaN(s)&&isNaN(h))return;
+      if(isNaN(s)||isNaN(h)){bad=true;return}
+      if(s<0||s>100||h<=0){bad=true;return}
+      totalW+=s*h;totalH+=h;count++;
+    });
+    if(!count){
+      avgEl.innerHTML='٠<small>٪</small>';
+      gradeEl.textContent='اكتب درجاتك تحت';
+      metaEl.textContent='٠ مادة · ٠ ساعة';
+      return;
+    }
+    var p=totalW/totalH;
+    avgEl.innerHTML=arFloat(p)+'<small>٪</small>';
+    gradeEl.innerHTML='التقدير: <b>'+gradeOf(p)+'</b>';
+    metaEl.textContent=ar(count)+' مادة · '+arFloat(totalH)+' ساعة'+(bad?' · فيه خانة ناقصة أو غلط':'');
+  }
+  document.getElementById('add').addEventListener('click',function(){row();calc();rowsEl.lastChild.querySelector('.name').focus()});
+  document.getElementById('reset').addEventListener('click',function(){
+    rowsEl.innerHTML='';row('',undefined,3);calc();
+  });
+  document.getElementById('save').addEventListener('click',function(){
+    calc();
+    document.querySelector('.result').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  // starter rows
+  row('',undefined,3);
+  row('',undefined,3);
+  row('',undefined,2);
+  calc();
+})();
+</script>
+</body>
+</html>
