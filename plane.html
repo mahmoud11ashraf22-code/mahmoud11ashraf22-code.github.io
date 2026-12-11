@@ -150,11 +150,11 @@ canvas{display:block;width:100%;height:100%;touch-action:manipulation}
     // pipes
     pipes.forEach(function(p){
       var grd=ctx.createLinearGradient(p.x,0,p.x+p.w,0);
-      grd.addColorStop(0,'#3a3122');grd.addColorStop(.5,'#5a4a2c');grd.addColorStop(1,'#2c2518');
+      grd.addColorStop(0,'#4c3f27');grd.addColorStop(.45,'#7d6740');grd.addColorStop(1,'#3a3020');
       ctx.fillStyle=grd;
       ctx.fillRect(p.x,0,p.w,p.top);
       ctx.fillRect(p.x,p.top+p.gap,p.w,H-(p.top+p.gap));
-      ctx.strokeStyle='rgba(230,192,122,.45)';ctx.lineWidth=1.5;
+      ctx.strokeStyle='rgba(230,192,122,.65)';ctx.lineWidth=2;
       ctx.strokeRect(p.x+.5,-1,p.w-1,p.top+1);
       ctx.strokeRect(p.x+.5,p.top+p.gap,p.w-1,H-(p.top+p.gap)+1);
     });
@@ -162,6 +162,7 @@ canvas{display:block;width:100%;height:100%;touch-action:manipulation}
     ctx.save();
     ctx.translate(bird.x,bird.y);
     ctx.rotate(bird.rot);
+    ctx.scale(1.15,1.15);
     ctx.beginPath();
     ctx.moveTo(-12,-9);
     ctx.lineTo(14,0);
