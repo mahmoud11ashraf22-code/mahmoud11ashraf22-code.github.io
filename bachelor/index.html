@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090d">
-<title>مشروعي البحثي — MAHMOUD STUDY</title>
+<title>مشروعي البحثي — BAC HERO</title>
 <meta name="description" content="منصة توليد المشروعات البحثية للصف الثاني الثانوي — البكالوريا المصرية: بحث كامل بعدد صفحات تختاره، ورقتان لكل طالب، عرض تقديمي 15 شريحة، ونسخة PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,9 +86,9 @@ a{color:var(--gold2)}
 /* ---------- layout ---------- */
 #main{max-width:760px;margin:0 auto;padding:18px 16px 120px}
 #main:has(.screen.wide.active){max-width:1000px}
-.screen{display:none;animation:fade .35s ease}
+.screen{display:none}
 .screen.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 .gold{color:var(--gold2)}
 .eyebrow,.kicker{
   display:inline-block;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;
@@ -514,6 +514,81 @@ a{color:var(--gold2)}
   .pay-done{text-align:center;padding:12px 4px}
   .pay-done .big-num{display:inline-block;margin:8px 0;padding:8px 16px;border-radius:12px;background:rgba(217,180,91,.14);border:1px solid var(--line);color:var(--gold2);font-weight:900;font-size:18px}
   .pay-done p{color:var(--muted);font-size:12.5px;line-height:1.9;margin:6px 0 14px}
+/* ---------- أقسام المواد ---------- */
+.subjects-sec{margin:26px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sec-head small{font-size:11.5px;color:var(--muted)}
+.subj-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:620px){.subj-grid{grid-template-columns:1fr 1fr}}
+.subj-card{display:flex;align-items:center;gap:12px;width:100%;text-align:right;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line2);border-radius:18px;padding:14px;color:var(--ink);font-family:inherit;transition:transform .12s ease,border-color .18s ease,background .18s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.subj-card:active{transform:scale(.985);background:rgba(217,180,91,.10);border-color:rgba(217,180,91,.45)}
+.subj-ico{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:18px;background:linear-gradient(180deg,rgba(217,180,91,.22),rgba(217,180,91,.06));color:var(--gold2);border:1px solid var(--line)}
+.subj-main{flex:1;min-width:0}
+.subj-main b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.subj-main small{display:block;font-size:11.5px;color:var(--muted);line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subj-side{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.subj-count{font-size:11px;color:var(--gold2);background:rgba(217,180,91,.12);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.price-pill{display:inline-flex;gap:5px;align-items:center;background:linear-gradient(180deg,rgba(217,180,91,.18),rgba(217,180,91,.08));border:1px solid var(--line);color:var(--gold2);font-size:11.5px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.price-pill b{color:#fff;font-weight:800}
+.price{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:#0d0b07;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:999px;padding:3px 10px}
+.btn{transition:transform .1s ease,filter .15s ease,opacity .15s ease;touch-action:manipulation}
+.btn:active{transform:scale(.97);filter:brightness(1.08)}
+.btn[disabled],.btn.busy{opacity:.55;pointer-events:none}
+.subj-card[disabled]{opacity:.6}
+@media (max-width:560px){.price-pill{font-size:10.5px;padding:4px 9px}}
+
+/* ================= حركة وانتقالات ================= */
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.screen.anim{animation:screenIn .26s cubic-bezier(.2,.8,.2,1) backwards}
+.subj-card,.topic{animation:cardIn .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
+.feature,.sys-item{animation:cardIn .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
+.stats{display:flex;gap:8px;margin:16px 0 4px}
+.stats>div{flex:1;background:rgba(255,255,255,.035);border:1px solid var(--line2);border-radius:14px;padding:9px 6px;text-align:center}
+.stats b{display:block;font-size:19px;color:var(--gold2);font-weight:900;line-height:1.2}
+.stats small{font-size:10.5px;color:var(--muted)}
+.steps{position:sticky;top:0;z-index:40;display:flex;justify-content:center;gap:6px;padding:8px 10px;background:rgba(7,9,13,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)}
+.steps .st{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted);padding:4px 9px;border-radius:999px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
+.steps .st i{font-style:normal;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:9px;background:rgba(255,255,255,.06);color:var(--muted)}
+.steps .st.on{color:var(--gold2);border-color:var(--line);background:rgba(217,180,91,.10)}
+.steps .st.on i{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0d0b07;font-weight:800}
+.steps .st.done i{background:rgba(217,180,91,.25);color:var(--gold2)}
+.topbar{transition:background .25s ease,box-shadow .25s ease,backdrop-filter .25s ease}
+.topbar.scrolled{background:rgba(7,9,13,.78);backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media (max-width:560px){.steps{gap:3px;padding:6px}.steps .st{font-size:9.5px;padding:3px 7px}}
+@media (prefers-reduced-motion: reduce){
+  .screen.anim,.subj-card,.topic,.feature,.sys-item,.btn,.subj-card:active,.btn:active{animation:none!important;transition:none!important;transform:none!important}
+}
+
+/* إصلاح التمدد الأفقي على الموبايل */
+.subj-grid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:620px){.subj-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.subj-card{min-width:0;max-width:100%}
+.subj-main{overflow:hidden}
+.subj-main small{max-width:100%}
+.topic-grid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:660px){.topic-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.topic{min-width:0;max-width:100%}
+.topic .ts,.topic .tt{overflow-wrap:anywhere}
+.topbar{flex-wrap:nowrap;gap:8px;overflow:hidden}
+.topbar .price-pill{max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.topbar .pill.hide-sm{display:none}}
+
+
+/* شاشة «قريبًا» */
+.maint{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#121826 0%,#07090d 60%,#05070a 100%);padding:24px}
+.maint[hidden]{display:none}
+.maint-in{text-align:center;max-width:340px}
+.brand-mark.big{width:64px;height:64px;font-size:30px;border-radius:20px;display:grid;place-items:center;margin:0 auto 18px;background:linear-gradient(180deg,rgba(217,180,91,.28),rgba(217,180,91,.08));border:1px solid var(--line);color:var(--gold2);font-weight:900}
+.maint-brand{display:block;font-size:15px;letter-spacing:3px;color:var(--gold2);margin-bottom:10px}
+.maint-line{margin:0;font-size:19px;font-weight:700;color:var(--ink);line-height:1.7}
+.maint-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:22px;animation:pulse2 1.8s ease-in-out infinite}
+@keyframes pulse2{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!important}
+@media (prefers-reduced-motion: reduce){.maint-dot{animation:none;opacity:1}}
+
+.unit{display:block;font-size:11px;color:var(--gold2);opacity:.85;margin:2px 0 4px;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -521,11 +596,17 @@ a{color:var(--gold2)}
 
 <header class="topbar">
   <button class="brand" id="brandBtn" type="button">
-    <span class="brand-mark">م</span>
-    <span class="brand-text"><b>MAHMOUD STUDY</b><small>منصة المشروعات البحثية</small></span>
+    <span class="brand-mark">B</span>
+    <span class="brand-text"><b>BAC HERO</b><small>منصة المشروعات البحثية</small></span>
   </button>
   <span class="pill hide-sm">الصف الثاني الثانوي · بكالوريا ٢٠٢٧</span>
+  <span class="pill price-pill" id="pricePill"></span>
 </header>
+<div class="steps" id="stepsBar" aria-hidden="true">
+  <span class="st" data-st="1"><i>١</i>المادة</span>
+  <span class="st" data-st="2"><i>٢</i>البحث</span>
+  <span class="st" data-st="3"><i>٣</i>ادفع وافتح</span>
+</div>
 
 <main id="main">
 
@@ -535,7 +616,7 @@ a{color:var(--gold2)}
     <div class="lock-box">
       <span class="eyebrow">الخطوة الأخيرة</span>
       <h1>افتح <span class="gold">المشروع كامل</span></h1>
-      <p class="lead">التصفح والمواد والمواضيع مفتوحة للكل. البحث والعرض والـ PDF بيتولدوا بعد تأكيد الدفع، ويظهروا كامل بعد الموافقة.</p>
+      <p class="lead">حوّل المبلغ فودافون كاش، ابعت رقم العملية، ويتفتح البحث كامل.</p>
       <p class="lock-topic" id="lockTopic" hidden></p>
       <!-- MAH PAY: زر/خطوات الدفع تتحط جوه paySlot. الوكيل بتاع MAH PAY يستبدل محتواه، والفحص النهائي بيفضل على hasAccess() -->
       <div class="pay-slot" id="paySlot">
@@ -564,11 +645,14 @@ a{color:var(--gold2)}
         <p class="lock-err" id="orderErr" role="alert" hidden></p>
         <div class="pay-done" id="orderDone" hidden></div>
 
+        </div>
+        <button class="pay-link" id="payExtraBtn" type="button">دفعت خلاص؟ عندي كود أو رقم عملية</button>
+        <div id="payExtra" hidden>
         <div class="pay-unlock">
           <h3>دفعت خلاص؟ افتح المشروع</h3>
           <form id="unlockForm" class="pay-form" novalidate>
             <label>رقم التليفون<input id="unPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx"></label>
-            <label>رقم التحويل أو كود التفعيل (اختياري — لو رقمك اتفعّل خلاص سيبه فاضي)<input id="unCode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="رقم العملية أو BAC-XXXX-XXXX"></label>
+            <label>رقم التحويل أو كود التفعيل<input id="unCode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="رقم العملية أو BAC-XXXX-XXXX"></label>
             <button class="btn primary" type="submit">افتح المشروع</button>
           </form>
           <p class="lock-err" id="unlockErr" role="alert" hidden></p>
@@ -583,6 +667,7 @@ a{color:var(--gold2)}
       <p class="lock-err" id="lockErr" role="alert" hidden></p>
       <button class="btn ghost" id="lockBack" type="button">رجوع للمواضيع</button>
       <p class="lock-foot">الكود بيوصلك بعد تأكيد الدفع، ويفتح المشروع على الجهاز اللي بتستخدمه.</p>
+        </div>
     </div>
   </section>
 
@@ -591,10 +676,14 @@ a{color:var(--gold2)}
     <div class="hero">
       <span class="eyebrow">النشاط التعليمي · المشروع البحثي</span>
       <h1>بحثك كامل،<br><span class="gold">جاهز للطباعة في دقايق.</span></h1>
-      <p class="lead">اختار المادة والفكرة، اكتب بيانات المدرسة، واستلم بحث منظم بعدد صفحات تختاره، ورقتين لكل طالب، وعرض تقديمي ١٥ شريحة. المحتوى حقيقي ومتماسك لكل موضوع — مش أسطر فاضية ولا علامة مائية.</p>
+      <p class="lead">اختار المادة، اختار البحث، واستلم بحث كامل + أوراق الطلاب + عرض ١٥ شريحة + PDF.</p>
+      <div class="stats">
+        <div><b data-count="0">٠</b><small>مادة</small></div>
+        <div><b data-count="0">٠</b><small>موضوع بحثي</small></div>
+        <div><b data-count="15">٠</b><small>شريحة عرض</small></div>
+      </div>
       <div class="hero-cta">
         <button class="btn primary big" id="startBtn" type="button">ابدأ مشروعك الآن</button>
-        <button class="btn ghost" id="howBtn" type="button">إزاي بيشتغل؟</button>
       </div>
       <div class="resume" id="resumeCard" hidden>
         <div class="resume-txt"><small>آخر مشروع</small><b id="resumeTitle"></b></div>
@@ -602,45 +691,25 @@ a{color:var(--gold2)}
       </div>
     </div>
 
-    <div class="features">
-      <div class="feature"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><b>بحث كامل</b><small>مقدمة وأهداف ومنهجية وأقسام ومصادر وخاتمة — بعدد صفحات تختاره.</small></div>
-      <div class="feature"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 3 8l9 5 9-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><b>أوراق الطلاب</b><small>لكل طالب ورقة شرح وورقة مصادر، بأسمائهم، جاهزة للتسليم.</small></div>
-      <div class="feature"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>عرض ١٥ شريحة</b><small>عرض داكن منظم خطوة بخطوة، يفتح على الموبايل واللاب.</small></div>
-      <div class="feature"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg></span><b>PDF بضغطة</b><small>نسخ البحث أو حفظه PDF من المتصفح مباشرة، بدون برامج.</small></div>
-    </div>
-
-    <div class="steps" id="howSteps">
-      <h2 class="sec-title">إزاي بيشتغل؟</h2>
-      <ol class="step-list">
-        <li><span class="n">١</span><div><b>المادة والفكرة</b><small>١١ مادة رسمية و١١٠ فكرة بحثية، كل فكرة بسؤال بحثي وأسئلة فرعية وأداة تنفيذ.</small></div></li>
-        <li><span class="n">٢</span><div><b>بيانات المشروع</b><small>الطلاب، المدرسة، الإدارة، المعلم، المجموعة، تاريخ البدء والتسليم، رقم الفصل.</small></div></li>
-        <li><span class="n">٣</span><div><b>استلم شغلك</b><small>بحث + أوراق الطلاب + عرض تقديمي + نسخة PDF، وكل حاجة قابلة للتعديل بالطباعة.</small></div></li>
-      </ol>
-    </div>
-
-    <div class="syscard" id="sysCard">
-      <h2 class="sec-title">نظام أبحاث البكالوريا</h2>
-      <div class="sys-grid">
-        <div class="sys-item"><b>٦ جلسات + عرض نهائي</b><small>من ٨ ديسمبر ٢٠٢٦ إلى العرض والتسليم في ٢٩ مارس ٢٠٢٧، داخل اليوم الدراسي وضمن نصاب المعلم.</small></div>
-        <div class="sys-item"><b>التقييم ٥ مراحل × ٢٠٪</b><small>المشروع ١٥ درجة من ١٠٠ داخل سجل الأداءات، ودرجته لا تُخصم من الامتحان التحريري، وإنجاز ٦٠٪ شرط لدخول الفرصة الأولى.</small></div>
-        <div class="sys-item"><b>تقييم فردي</b><small>كل طالب مسؤول عن الجزء الذي شارك فيه ويشرحه بنفسه، والغياب عن جلسة يؤثر على الدرجة.</small></div>
-        <div class="sys-item"><b>الأفكار مقترحة</b><small>أفكار المنصة ليست قائمة الوزارة الرسمية؛ الوزارة تنشر ١٠ أفكار لكل مادة داخل دليل المعلم، فاختر فكرتنا أو فكرة معلمك.</small></div>
+    <section class="subjects-sec">
+      <div class="sec-head">
+        <h2 class="sec-title">المواد</h2>
+        <small id="subjCount"></small>
       </div>
-      <p class="hint">المنصة أداة تنظيم وكتابة، وليست معتمدة من وزارة التربية والتعليم. استخدم أدوات الذكاء الاصطناعي بحدود، وتحقق بنفسك من كل معلومة ومصدر قبل التسليم.</p>
-    </div>
+      <div class="subj-grid" id="subjectGrid"></div>
+    </section>
 
     <p class="credit">من تطوير محمود أشرف</p>
-    <p class="fineprint">الأداة تساعدك في ترتيب البحث وكتابته. راجع المحتوى مع معلم المادة قبل التسليم، وأضف مصادر مدرستك إن وجدت.</p>
+    <p class="fineprint">راجع بحثك مع معلم المادة قبل التسليم، وتحقق من كل مصدر بنفسك.</p>
   </section>
 
   <!-- ================= TOPICS ================= -->
   <section class="screen" id="screen-topics">
     <div class="screen-head">
-      <button class="back" id="backHome" type="button" aria-label="رجوع">→</button>
-      <div><small class="kicker">الخطوة ١ من ٢</small><h2>اختر المادة والفكرة</h2></div>
+      <button class="back" id="backHome" type="button" aria-label="رجوع للمواد">→</button>
+      <div><small class="kicker" id="subjKicker">المادة</small><h2 id="subjTitle">المواد</h2></div>
     </div>
-    <div class="chips" id="subjectChips" role="tablist"></div>
-    <p class="tracknote" id="topicNote">الطالب يدرس ٣ مواد إجبارية (العربية · اللغة الأجنبية الأولى · التاريخ المصري) + مادة تخصصية واحدة حسب مساره. والأفكار هنا مقترحة من المنصة وليست قائمة الوزارة الرسمية — اختر فكرتك أو فكرة معلمك.</p>
+    <p class="tracknote" id="topicNote"></p>
     <div class="topic-grid" id="topicGrid"></div>
     <div class="sticky-bar">
       <div class="sticky-info"><small>الفكرة المختارة</small><b id="pickedTopic">لسه مختارتش</b></div>
@@ -652,7 +721,7 @@ a{color:var(--gold2)}
   <section class="screen" id="screen-form">
     <div class="screen-head">
       <button class="back" id="backTopics" type="button" aria-label="رجوع">→</button>
-      <div><small class="kicker">الخطوة ٢ من ٢</small><h2>بيانات المشروع والفريق</h2></div>
+      <div><small class="kicker">الخطوة ٣ من ٣ — آخر خطوة</small><h2>بياناتك والدفع</h2></div>
     </div>
     <div class="picked" id="formPicked"></div>
     <form id="projectForm" autocomplete="off">
@@ -694,7 +763,8 @@ a{color:var(--gold2)}
         <p class="hint">بنوزّع المحتوى والملاحق على عدد الصفحات اللي تختاره، والتوزيع النهائي بيظهر في صفحة المحتويات.</p>
       </div>
 
-      <button class="btn primary big full" id="generateBtn" type="submit">توليد المشروع</button>
+      <p class="paynow" id="formPrice">سعر البحث <b>٣٠ جنيه</b> · ٤ بحوث بـ <b>١٠٠ جنيه</b> — الدفع بعد الضغط على الزرار</p>
+      <button class="btn primary big full" id="generateBtn" type="submit">كمّل للدفع وافتح البحث</button>
     </form>
   </section>
 
@@ -733,6 +803,7 @@ a{color:var(--gold2)}
 
     <div class="actionbar">
       <button class="btn primary" id="pdfBtn" type="button">حفظ PDF</button>
+      <button class="btn ghost" id="wordBtn" type="button">تحميل Word</button>
       <button class="btn ghost" id="copyBtn" type="button">نسخ البحث</button>
       <button class="btn ghost" id="linkBtn" type="button">نسخ اللينك</button>
       <button class="btn ghost" id="newBtn" type="button">مشروع جديد</button>
@@ -741,6 +812,14 @@ a{color:var(--gold2)}
 
 </main>
 
+<div class="maint" id="maint" hidden>
+  <div class="maint-in">
+    <span class="brand-mark big">B</span>
+    <b class="maint-brand">BAC HERO</b>
+    <p class="maint-line">منصة المشروعات البحثية — قريبًا</p>
+    <span class="maint-dot"></span>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1036,11 +1115,11 @@ window.SUBJECTS.push(
 
   /* ---------- سياق المشروع ---------- */
   function makeCtx(subject, topic, form){
-    const names = (form.students || []).filter(n => n && n.trim());
-    const count = Math.max(1, (form.students || []).length);
+    const names = (form.students || []).map(n => String(n == null ? '' : n).trim()).filter(Boolean);
+    const count = Math.max(1, names.length);
     return {
       subject, topic, form, names, count,
-      school: val(form.school, 'مدرسة ' + DOTS),
+      school: val(form.school, DOTS),
       admin: val(form.admin, DOTS),
       teacher: val(form.teacher, 'أ. ' + DOTS),
       group: val(form.group, ''),
@@ -1050,7 +1129,8 @@ window.SUBJECTS.push(
       pages: +form.pages || 12,
       team: count === 1 ? (names[0] || 'الطالب') : (count === 2 ? 'الطالبان ' + (names.length === 2 ? names.join(' و') : DOTS + ' و' + DOTS) : 'فريق من ' + an(count) + ' طلاب'),
       teamPhrase: count === 1 ? ('الطالب ' + (names[0] || DOTS)) : (count === 2 ? ('الطالبان ' + (names.length === 2 ? names.join(' و') : DOTS + ' و' + DOTS)) : ('فريق من ' + an(count) + ' طلاب' + (names.length ? ': ' + names.join('، ') : ''))),
-      teamList: names.length ? joinAr(names) : ''
+      teamList: names.length ? joinAr(names) : '',
+      studentNames: names
     };
   }
 
@@ -1065,6 +1145,8 @@ window.SUBJECTS.push(
     {n:'السادسة', d:'الثلاثاء ١٦ مارس ٢٠٢٧', task:'إعداد العرض النهائي، مراجعة التوثيق، الاستعداد للتسليم', out:'عرض جاهز + توثيق مكتمل'}
   ];
   const FINAL_DAY = 'الاثنين ٢٩ مارس ٢٠٢٧';
+  const ROLES = ['منسّق الفريق وتجميع المسودة', 'الباحث في المصادر والتوثيق', 'المنفّذ للجانب العملي وتحليل النتائج', 'المراجع اللغوي وإعداد العرض', 'المسؤول عن العرض والمناقشة'];
+  const roleOf = i => ROLES[i % ROLES.length];
 
   function scaffoldSections(ctx){
     const t = ctx.topic, subj = ctx.subject.name;
@@ -1180,6 +1262,18 @@ window.SUBJECTS.push(
         'فقرة مكتوبة + شرح شفهي في جلسة العرض'
       ]));
 
+    /* الخطة البحثية */
+    H2('الخطة البحثية', 'plan');
+    P('قبل الكتابة وضعنا خطة مكتوبة تحدد ما نريد الوصول إليه وكيف نصل، وهي نفسها ما راجعناه مع المشرف في الجلسة الثانية ثم عدّلناه بعد ملاحظاته. والخطة ليست ورقة إضافية في البحث، بل هي ما يفسر لماذا اختيرت كل خطوة فيه.');
+    if(t.main_question) P('السؤال الرئيسي للبحث: «' + t.main_question + '»');
+    UL((t.questions || []).map((q, i) => 'السؤال الفرعي ' + an(i + 1) + ': ' + q));
+    TAB(['عنصر الخطة', 'التفصيل'], [
+      ['أداة البحث', t.method_type || 'تحليل مادة معرفية'],
+      ['المصادر المزمعة', (t.sources || []).slice(0, 4).map(s => s.author + ' — ' + s.title).join(' / ')],
+      ['الجلسات', 'ست جلسات إشرافية من ٨ ديسمبر ٢٠٢٦ إلى ١٦ مارس ٢٠٢٧، والعرض النهائي ' + FINAL_DAY],
+      ['المخرج النهائي', 'تقرير بحثي + بحث فردي لكل طالب + عرض تقديمي']
+    ]);
+
     /* الإطار المفاهيمي */
     H2('الإطار المفاهيمي', 'frame');
     P('قبل الدخول في المحاور، من المفيد تحديد المصطلحات التي يتكرر ذكرها في البحث، حتى لا يختلف فهمها بين القارئ والكاتب. ويدور هذا البحث حول مفاهيم ' + joinAr(t.keywords || []) + '، وقد حرصنا على استخدام كل مصطلح بمعناه العلمي المعروف في مادة ' + ctx.subject.name + '، لا بمعناه الدارج في الحديث اليومي.');
@@ -1291,7 +1385,16 @@ window.SUBJECTS.push(
       'المرحلة الرابعة (٢٠٪): إعداد المسودة الأولى وتطويرها حسب ملاحظات المعلم.',
       'المرحلة الخامسة (٢٠٪): المنتج النهائي والعرض أمام الفصل والتسليم والتأمل في التعلم.'
     ]);
+    TAB(['المرحلة', 'الوزن', 'أين تظهر في هذا التقرير'], [
+      ['الأولى: صياغة السؤال البحثي', '٢٠٪', '«الخطة البحثية» و«أهداف البحث وأسئلته»'],
+      ['الثانية: توزيع الأدوار', '٢٠٪', 'جدول الأدوار على الغلاف و«توزيع الأدوار بين أعضاء الفريق»'],
+      ['الثالثة: جمع المصادر والتحليل', '٢٠٪', '«الإطار المفاهيمي» والمحاور و«المصادر والمراجع»'],
+      ['الرابعة: المسودة وتطويرها', '٢٠٪', 'المسودة الحالية بعد ملاحظات المشرف في الجلسة الخامسة'],
+      ['الخامسة: المنتج النهائي والعرض', '٢٠٪', 'التقرير النهائي + أوراق الطلاب + العرض التقديمي']
+    ]);
     P('ودرجة المشروع ١٥ درجة من ١٠٠ داخل سجل الأداءات والتقييمات، ودرجته لا تُخصم من درجة الامتحان التحريري. وإنجاز ٦٠٪ من الأداءات والتقييمات شرط لدخول امتحان الفرصة الأولى. وطلاب الدمج والمكفوفين لا تُحتسب لهم درجة المشروع وتُوزَّع على بقية سجل الأداءات.');
+    H2('إخلاء مسؤولية', 'disc');
+    P('هذا التقرير أُعدّ بمساعدة منصة تنظيم وكتابة، وهي ليست جهة معتمدة من وزارة التربية والتعليم. وعدد الصفحات وحد الكلمات وبنية التقرير قيم افتراضية مبنية على تعليمات متداولة للمدارس، فتراجع مع معلم المادة قبل التسليم، وتُعتمد تعليمات مدرستك عند الاختلاف.');
     return b;
   }
 
@@ -1345,7 +1448,7 @@ window.SUBJECTS.push(
     // أرقام صفحات أقسام المحتويات
     const toc = [];
     sheets.forEach((sh, si) => {
-      sh.forEach(bl => { if(bl.t === 'h2' && bl.id) toc.push({title: bl.x, page: si + 3}); });
+      sh.forEach(bl => { if(bl.t === 'h2' && bl.id) toc.push({id: bl.id, title: bl.x, page: si + 3}); });
     });
     return {sheets, toc, totalPages: sheets.length + 2};
   }
@@ -1397,13 +1500,26 @@ window.SUBJECTS.push(
   function buildPapers(ctx){
     const t = ctx.topic, secs = topicSections(ctx), out = [];
     const n = ctx.count;
+    const qs = (t.questions || []);
+    const share = (function(list, parts){
+      const out = [];
+      for(let i = 0; i < parts; i++){
+        const from = Math.floor(i * list.length / parts);
+        const to = Math.floor((i + 1) * list.length / parts);
+        out.push(list.slice(from, Math.max(to, from + (i < list.length ? 1 : 0))));
+      }
+      return out;
+    })(qs, Math.max(1, n));
     for(let i = 0; i < n; i++){
       const sec = secs[i % secs.length];
       const nextSec = secs[(i+1) % secs.length];
-      const name = (ctx.form.students || [])[i] && (ctx.form.students[i] || '').trim() ? ctx.form.students[i].trim() : DOTS;
+      const mine = share[i] || [];
+      const subQ = mine.length ? mine.join(' / ') : (qs.length ? qs[i % qs.length] : '');
+      const name = (ctx.studentNames || [])[i] || DOTS;
       out.push({
-        kind:'explain', student: name, part: sec.title,
+        kind:'explain', student: name, part: sec.title, role: roleOf(i), question: subQ,
         paragraphs: [
+          subQ ? ('أسئلتي الفرعية في هذا البحث: «' + subQ + '»، ودوري داخل الفريق: ' + roleOf(i) + '.') : '',
           'في هذا الجزء من البحث تناولتُ محور «' + sec.title + '»، وأحاول هنا أن أشرحه بلغتي كما فهمته من المصادر، لا أن أنقل كلامها.',
           (sec.paragraphs || [])[0] || '',
           (sec.paragraphs || [])[1] || '',
@@ -1465,7 +1581,7 @@ window.SUBJECTS.push(
     return L.join('\n');
   }
 
-  window.ENGINE = {makeCtx, buildResearch, buildSlides, buildPapers, buildSite, plainText, an, esc, wc, DOTS, TEACHER, fmtDate};
+  window.ENGINE = {makeCtx, buildResearch, buildSlides, buildPapers, buildSite, plainText, an, esc, wc, DOTS, TEACHER, fmtDate, roleOf, SESSIONS, FINAL_DAY};
 })();
 
 </script>
@@ -1476,7 +1592,169 @@ window.SUBJECTS.push(
   const an = E.an, esc = E.esc, DOTS = E.DOTS;
   const KEY = 'ms_research_project_v1';
   const PAGES = [7, 9, 11, 13, 15, 17];
-  const OFFICIAL = {arabic: true}; // المواد اللي عندها قائمة رسمية منشورة
+  const OFFICIAL = {arabic: true, english: true}; // المواد اللي عندها قائمة رسمية منشورة
+
+  /* ================= داتا ديناميكية: config.json + content/index.json ================= */
+  const CFG = {price: {single: 30, bundle: 100, count: 4}};
+  let MANIFEST = null;
+  const BASE = (window.SUBJECTS || []).slice();
+
+  function loadJson(url){
+    return fetch(url + '?x=' + Date.now(), {cache: 'no-store'}).then(r => { if(!r.ok) throw new Error(url); return r.json(); });
+  }
+  function money(n){ return an(n) + ' جنيه'; }
+  function subjById(id){ return (window.SUBJECTS || []).filter(s => s.id === id)[0] || null; }
+  function manifestOf(id){ return (MANIFEST || []).filter(m => m.id === id)[0]; }
+
+  function paintPricePill(){
+    const el = $('#pricePill');
+    if(el) el.innerHTML = '<b>' + money(CFG.price.single) + '</b> للبحث · <b>' + an(CFG.price.count) + ' بحوث بـ' + an(CFG.price.bundle) + '</b>';
+  }
+  function loadConfig(){
+    return loadJson('config.json').then(c => {
+      if(c && c.price){
+        if(+c.price.single) CFG.price.single = +c.price.single;
+        if(+c.price.bundle) CFG.price.bundle = +c.price.bundle;
+        if(+c.price.count) CFG.price.count = +c.price.count;
+      }
+      if(c && Array.isArray(c.pages) && c.pages.length) window.__PAGES = c.pages;
+      CFG.maintenance = !!(c && c.maintenance);
+      try{
+        PRICES.single = CFG.price.single; PRICES.bundle = CFG.price.bundle; PRICES.count = CFG.price.count;
+      }catch(e){}
+      paintPrices(); paintPricePill();
+    }).catch(() => { paintPricePill(); });
+  }
+
+  function ensureManifest(){
+    if(MANIFEST) return Promise.resolve(MANIFEST);
+    return loadJson('content/index.json').then(d => {
+      MANIFEST = (d.subjects || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+      window.SUBJECTS = MANIFEST.map(m => {
+        const b = BASE.filter(x => x.id === m.id)[0] || {};
+        return Object.assign({}, b, {id: m.id, name: m.name, icon: m.icon, desc: m.desc, badge: m.badge, topics: []});
+      });
+      return MANIFEST;
+    }).catch(() => { MANIFEST = []; return MANIFEST; });
+  }
+
+  function ensureSubject(id){
+    const s = subjById(id);
+    if(s && s.topics && s.topics.length) return Promise.resolve(s);
+    const m = manifestOf(id);
+    if(!m) return Promise.resolve(s);
+    return loadJson('content/' + (m.file || (id + '.json'))).then(d => {
+      const tgt = subjById(id);
+      if(tgt) tgt.topics = (d.topics || []);
+      return tgt;
+    }).catch(() => s);
+  }
+
+  function ensureTopic(topicId){
+    const found = topic(topicId);
+    if(found) return Promise.resolve(found);
+    const m = (MANIFEST || []).filter(x => (x.topics || []).indexOf(topicId) >= 0)[0];
+    if(!m) return Promise.resolve(null);
+    return ensureSubject(m.id).then(() => topic(topicId));
+  }
+
+  /* ================= شاشة المواد ================= */
+  function renderSubjectGrid(){
+    const g = $('#subjectGrid');
+    if(!g) return;
+    const list = (window.SUBJECTS || []).filter(s => !manifestOf(s.id) || manifestOf(s.id).visible !== false);
+    g.innerHTML = list.map((s, i) => {
+      const m = manifestOf(s.id) || {};
+      const count = (s.topics && s.topics.length) ? s.topics.length : ((m.topics || []).length);
+      const badge = s.badge === 'guide' ? 'من دليل المعلم' : ((s.badge === 'official' || OFFICIAL[s.id]) ? 'رسمية' : '');
+      return '<button type="button" class="subj-card" data-sub="' + s.id + '" style="--i:' + i + '">' +
+        '<span class="subj-ico">' + esc(s.icon || letterOf(s.name)) + '</span>' +
+        '<span class="subj-main"><b>' + esc(s.name) + '</b><small>' + esc(s.desc || '') + '</small></span>' +
+        '<span class="subj-side"><span class="subj-count">' + an(count) + ' موضوع</span>' +
+        (badge ? '<span class="tag off">' + esc(badge) + '</span>' : '') + '</span>' +
+        '</button>';
+    }).join('');
+    const totalTopics = list.reduce((n, s) => n + ((s.topics && s.topics.length) || ((manifestOf(s.id) || {}).topics || []).length), 0);
+    const stats = $$('[data-count]');
+    if(stats[0]) stats[0].dataset.count = String(list.length);
+    if(stats[1]) stats[1].dataset.count = String(totalTopics);
+    const c = $('#subjCount');
+    if(c) c.textContent = an(list.length) + ' مواد · ' + an(totalTopics) + ' موضوع · باقي المواد بنضيفها لما توصلنا قوائم مشروعاتها الرسمية';
+  }
+
+  function openSubjectScreen(id){
+    state.subjectId = id; state.topicId = null;
+    const s = subjById(id) || {};
+    const kick = $('#subjKicker'), tt = $('#subjTitle');
+    if(kick) kick.textContent = s.badge === 'guide' ? 'من دليل المعلم' : ((s.badge === 'official' || OFFICIAL[id]) ? 'قائمة رسمية' : 'أفكار بحثية');
+    if(tt) tt.textContent = s.name || '';
+    renderTopics();
+    show('screen-topics');
+  }
+
+  function parseRoute(){
+    const h = location.hash || '';
+    const m = h.match(/^#\/subject\/([a-z0-9_\-]+)/i);
+    if(m) return {name: 'subject', id: m[1]};
+    if(/^#p=/.test(h)) return {name: 'project'};
+    return {name: 'home'};
+  }
+
+  function route(){
+    const r = parseRoute();
+    if(r.name === 'subject'){
+      const mm = manifestOf(r.id);
+      if(!mm || mm.visible === false){ location.hash = '#/'; return Promise.resolve(); }
+      return ensureSubject(r.id).then(() => { openSubjectScreen(r.id); });
+    }
+    if(r.name === 'project') return ensureManifest().then(() => bootFromHash()).then(ok => { if(!ok) show('screen-home'); });
+    show('screen-home');
+    return Promise.resolve();
+  }
+
+  /* ================= حركة ================= */
+  const STEP_OF = {'screen-home': 1, 'screen-topics': 2, 'screen-form': 3, 'screen-lock': 3, 'screen-result': 3, 'screen-loading': 3};
+  function setStep(n){
+    $$('#stepsBar .st').forEach(el => {
+      const v = +el.dataset.st;
+      el.classList.toggle('on', v === n);
+      el.classList.toggle('done', v < n);
+    });
+  }
+  function animateIn(el){
+    if(!el) return;
+    el.classList.remove('anim');
+    void el.offsetWidth;
+    el.classList.add('anim');
+    clearTimeout(el.__animT);
+    el.__animT = setTimeout(() => el.classList.remove('anim'), 340);
+  }
+  function countUp(){
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('[data-count]').forEach(el => {
+      const to = +el.dataset.count || 0;
+      if(reduce){ el.textContent = an(to); return; }
+      const t0 = performance.now(), dur = 780;
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        el.textContent = an(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if(p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+  function bindScroll(){
+    const bar = document.querySelector('.topbar');
+    if(!bar) return;
+    const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, {passive: true});
+    onScroll();
+  }
+  function tap(el){
+    if(!el) return;
+    el.classList.add('busy');
+    setTimeout(() => el.classList.remove('busy'), 420);
+  }
 
   const state = {
     subjectId: (window.SUBJECTS[0] || {}).id,
@@ -1579,11 +1857,14 @@ window.SUBJECTS.push(
   }
   function payClear(){ try{ localStorage.removeItem(PKEY); }catch(e){} }
   function payApi(path, body, method){
+    const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => { try{ ctl.abort(); }catch(e){} }, 15000) : null;
     return fetch(PAY_API + path, {
       method: method || 'POST',
       headers: {'content-type': 'application/json'},
-      body: method === 'GET' ? undefined : JSON.stringify(body || {})
-    }).then(r => r.json());
+      body: method === 'GET' ? undefined : JSON.stringify(body || {}),
+      signal: ctl ? ctl.signal : undefined
+    }).then(r => r.json()).finally(() => { if(timer) clearTimeout(timer); });
   }
   function normPhoneLocal(v){
     let d = String(v || '').replace(/\D/g, '');
@@ -1665,8 +1946,6 @@ window.SUBJECTS.push(
         }).then(r => {
           btn.disabled = false; btn.textContent = 'إرسال الطلب';
           if(!r || !r.ok) return payErr($('#orderErr'), (r && r.message) || 'مش قادر أبعت الطلب. جرّب تاني.');
-          try{ localStorage.setItem('ms_pay_phone', phone); }catch(e){}
-          payStartWatch();
           const id = r.order && r.order.id;
           const done = $('#orderDone');
           orderForm.hidden = true;
@@ -1682,9 +1961,10 @@ window.SUBJECTS.push(
             const u = $('#unlockForm');
             if(u) u.scrollIntoView({behavior:'smooth', block:'center'});
           });
-        }).catch(() => {
+        }).catch((e) => {
           btn.disabled = false; btn.textContent = 'إرسال الطلب';
-          payErr($('#orderErr'), 'مشكلة في الاتصال. جرّب تاني.');
+          const to = e && (e.name === 'AbortError' || String(e).indexOf('abort') >= 0);
+          payErr($('#orderErr'), to ? 'الاتصال بطيء والطلب مابعتش. اتأكد من النت وجرّب تاني — مش هيتحسب مرتين.' : 'مشكلة في الاتصال. جرّب تاني.');
         });
       });
     }
@@ -1698,6 +1978,7 @@ window.SUBJECTS.push(
         const phone = normPhoneLocal($('#unPhone').value);
         const code = ($('#unCode').value || '').trim();
         if(!phone) return payErr($('#unlockErr'), 'رقم التليفون مش صح.');
+        if(code.length < 4) return payErr($('#unlockErr'), 'اكتب رقم عملية التحويل أو كود التفعيل.');
         const btn = unlockForm.querySelector('button[type=submit]');
         btn.disabled = true; btn.textContent = 'بيفتح…';
         payApi('/api/access', {phone: phone, code: code}).then(r => {
@@ -1736,36 +2017,6 @@ window.SUBJECTS.push(
     }
   }
 
-  let payPollT = null;
-  function storedPhone(){ try{ return localStorage.getItem('ms_pay_phone') || ''; }catch(e){ return ''; } }
-  function payUnlockByPhone(phone){
-    return payApi('/api/access', { phone: phone }).then(a => {
-      if(a && a.ok && a.token){
-        paySave(a.token, a.name || '');
-        toast('أهلاً ' + (a.name || '') + ' — اتفتح ✓');
-        afterPayUnlock();
-        return true;
-      }
-      return false;
-    });
-  }
-  function payStopWatch(){
-    if(payPollT){ clearInterval(payPollT); payPollT = null; }
-  }
-  function payStartWatch(){
-    const phone = storedPhone();
-    if(!phone || payPollT) return;
-    const tick = () => {
-      payApi('/api/entitlement?phone=' + encodeURIComponent(phone), null, 'GET').then(r => {
-        if(r && r.ok && r.active){
-          payStopWatch();
-          payUnlockByPhone(phone);
-        }
-      }).catch(() => {});
-    };
-    tick();
-    payPollT = setInterval(tick, 20000);
-  }
   function payVerifySaved(){
     const t = payToken();
     if(!t) return;
@@ -1885,31 +2136,39 @@ window.SUBJECTS.push(
 
   /* ---------- screens ---------- */
   function show(id){
-    if(id !== 'screen-lock') payStopWatch();
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-    window.scrollTo({top: 0, behavior: 'instant' in window ? 'instant' : 'auto'});
+    animateIn(document.getElementById(id));
+    setStep(STEP_OF[id] || 1);
+    window.scrollTo({top: 0, behavior: 'auto'});
   }
 
   /* ---------- topics ---------- */
   function renderChips(){
-    $('#subjectChips').innerHTML = window.SUBJECTS.map(s =>
+    const box = $('#subjectChips');
+    if(!box) return;
+    box.innerHTML = window.SUBJECTS.map(s =>
       '<button type="button" class="chip' + (s.id === state.subjectId ? ' on' : '') + '" data-sub="' + s.id + '">' +
       '<span class="ic">' + esc(letterOf(s.name)) + '</span>' + esc(s.name) + '<small>' + an(s.topics.length) + '</small></button>').join('');
   }
   function renderTopics(){
     const s = subject(state.subjectId);
-    $('#topicGrid').innerHTML = s.topics.map(t =>
-      '<button type="button" class="topic' + (t.id === state.topicId ? ' on' : '') + '" data-topic="' + t.id + '">' +
+    const grid = $('#topicGrid');
+    if(!grid) return;
+    grid.innerHTML = (s.topics || []).map((t, i) =>
+      '<button type="button" class="topic' + (t.id === state.topicId ? ' on' : '') + '" data-topic="' + t.id + '" style="--i:' + i + '">' +
         '<span class="tt">' + esc(t.title) + '</span>' +
+        (t.unit ? '<span class="unit">الوحدة: ' + esc(t.unit) + '</span>' : '') +
+        (t.variables ? '<span class="unit">المتغير المستقل: ' + esc(t.variables.independent) + ' · المتغير التابع: ' + esc(t.variables.dependent) + '</span>' : '') +
         '<span class="ts">' + esc(t.summary) + '</span>' +
         '<span class="tfoot"><span class="tag">' + esc(t.method_type || s.name) + '</span>' +
-          (OFFICIAL[s.id] ? '<span class="tag off">القائمة الرسمية</span>' : '<span class="tag sug">مقترحة</span>') +
+          ((s.badge === 'official' || OFFICIAL[s.id]) ? '<span class="tag off">القائمة الرسمية</span>' : '') +
+          '<span class="price">' + money(CFG.price.single) + '</span>' +
           '<span class="pick">✓ مختارة</span></span>' +
       '</button>').join('');
     const note = $('#topicNote');
-    if(note) note.textContent = OFFICIAL[s.id]
-      ? 'الطالب يدرس ٣ مواد إجبارية (العربية · اللغة الأجنبية الأولى · التاريخ المصري) + مادة تخصصية. عناوين وأسئلة العربي هنا من القائمة الرسمية للوزارة بالترتيب، وباقي المواد أفكار مقترحة.'
-      : 'الطالب يدرس ٣ مواد إجبارية (العربية · اللغة الأجنبية الأولى · التاريخ المصري) + مادة تخصصية. الأفكار هنا مقترحة من المنصة، والقائمة الرسمية للمادة دي مش منشورة — اختر فكرتنا أو فكرة معلمك.';
+    if(note) note.textContent = (s.badge === 'official' || OFFICIAL[s.id])
+      ? 'عناوين وأسئلة المادة دي من القائمة الرسمية للوزارة بالترتيب.'
+      : 'اختر الفكرة اللي تناسبك — كل موضوع جاهز ببحث كامل وأوراق طلاب وعرض تقديمي.';
     const picked = state.topicId && topic(state.topicId);
     $('#pickedTopic').textContent = picked ? picked.topic.title : 'لسه مختارتش';
     $('#toFormBtn').disabled = !picked;
@@ -1958,7 +2217,6 @@ window.SUBJECTS.push(
     const picked = topic(state.topicId);
     const payAmt = $('#ordAmount');
     if(payAmt && !payAmt.value) payAmt.value = String(PRICES.single);
-    payStartWatch();
     const el = $('#lockTopic');
     if(el){ if(picked){ el.textContent = 'هتفتح: ' + picked.topic.title + ' — ' + picked.subject.name; el.hidden = false; } else { el.hidden = true; } }
     lockMsg('');
@@ -1966,6 +2224,7 @@ window.SUBJECTS.push(
   }
 
   function generate(){
+    syncForm();
     const picked = topic(state.topicId);
     if(!picked) return;
     collectForm();
@@ -1993,6 +2252,18 @@ window.SUBJECTS.push(
       try{ localStorage.setItem(KEY, JSON.stringify({subjectId: state.subjectId, topicId: state.topicId, form: state.form})); }catch(e){}
       renderResult();
     }, 2100);
+  }
+
+  function syncForm(){
+    const f = $('#projectForm');
+    if(!f) return;
+    f.querySelectorAll('input').forEach(el => {
+      let v = (el.value || '').trim();
+      if(v && el.placeholder && v === el.placeholder.trim()) v = '';
+      if(el.dataset && el.dataset.name !== undefined && el.dataset.name !== ''){
+        state.form.students[+el.dataset.name] = v;
+      } else if(el.name){ state.form[el.name] = v; }
+    });
   }
 
   /* ---------- result ---------- */
@@ -2033,6 +2304,7 @@ window.SUBJECTS.push(
         '</div>' +
         '<div class="who">' +
           '<div><b>إعداد الطلاب:</b> ' + esc(c.teamList || (c.count === 1 ? DOTS : 'فريق من ' + an(c.count) + ' طلاب')) + '</div>' +
+          '<div><b>أدوار المجموعة:</b> ' + ((c.studentNames && c.studentNames.length) ? c.studentNames.map((n, i) => esc(n) + ' — ' + E.roleOf(i)).join(' · ') : (DOTS + ' — ' + E.roleOf(0))) + '</div>' +
           '<div><b>اسم المعلم / المشرف:</b> ' + esc(c.teacher) + '</div>' +
           (c.group ? '<div><b>اسم المجموعة:</b> ' + esc(c.group) + '</div>' : '') +
           '<div><b>رقم الفصل:</b> ' + esc(c.classNo) + '</div>' +
@@ -2045,8 +2317,8 @@ window.SUBJECTS.push(
       '<div class="sheet">' +
         '<div class="head-line"><span>' + esc(c.topic.title) + '</span><span>' + esc(c.subject.name) + '</span></div>' +
         '<h2>المحتويات</h2>' +
-        '<ul class="toc-list">' + r.toc.map(x => '<li><b>' + esc(x.title) + '</b><span>' + an(x.page) + '</span></li>').join('') + '</ul>' +
-        '<p style="margin-top:16px;font-size:12px;color:#6b6355">عدد صفحات هذا البحث ' + an(r.totalPages) + ' صفحة، وعدد كلماته نحو ' + an(Math.round(words / 50) * 50) + ' كلمة (الهدف الموصى به في تعليمات المدارس من ٣٠٠٠ إلى ٥٠٠٠ كلمة). وأوراق الطلاب تأتي بعد البحث في ملف منفصل عند الطباعة، وكل طالب مسؤول عن ورقتيه.</p>' +
+        '<ul class="toc-list">' + r.toc.map(x => '<li><b>' + esc(x.title) + '</b><span data-toc="' + esc(x.id || '') + '">—</span></li>').join('') + '</ul>' +
+        '<p style="margin-top:16px;font-size:12px;color:#6b6355">عدد صفحات هذا البحث ' + an(r.totalPages) + ' صفحة، وعدد كلماته نحو ' + an(Math.round(words / 50) * 50) + ' كلمة ' + (words < 3000 ? '— أقل من النطاق المتداول (٣٠٠٠–٥٠٠٠ كلمة)، فزد الصفحات أو المحاور. ' : (words > 5000 ? '— أكثر من النطاق المتداول (٣٠٠٠–٥٠٠٠ كلمة)، فقلّل الصفحات. ' : '— داخل النطاق المتداول (٣٠٠٠–٥٠٠٠ كلمة). ')) + 'والقيم افتراضية، راجع تعليمات مدرستك. وأوراق الطلاب تأتي بعد البحث في ملف منفصل عند الطباعة، وكل طالب مسؤول عن ورقتيه.</p>' +
         '<div class="page-no">٢ — من تطوير محمود أشرف</div>' +
       '</div>';
 
@@ -2058,10 +2330,21 @@ window.SUBJECTS.push(
       '</div>').join('');
 
     $('#researchBody').innerHTML = cover + toc + sheets;
+
+    const pageOf = {};
+    const sheetEls = $('#researchBody').children;
+    for(let i = 0; i < sheetEls.length; i++){
+      const h = sheetEls[i].querySelectorAll ? sheetEls[i].querySelectorAll('h2[id]') : [];
+      for(let j = 0; j < h.length; j++){ if(!(h[j].id in pageOf)) pageOf[h[j].id] = i + 1; }
+    }
+    $$('#researchBody .toc-list span[data-toc]').forEach(sp => {
+      const k = sp.getAttribute('data-toc');
+      sp.textContent = (k && pageOf[k]) ? an(pageOf[k]) : '—';
+    });
   }
 
   function blockHTML(bl){
-    if(bl.t === 'h2') return '<h2>' + esc(bl.x) + '</h2>';
+    if(bl.t === 'h2') return '<h2' + (bl.id ? ' id="' + esc(bl.id) + '"' : '') + '>' + esc(bl.x) + '</h2>';
     if(bl.t === 'h3') return '<h3>' + esc(bl.x) + '</h3>';
     if(bl.t === 'p') return '<p>' + esc(bl.x) + '</p>';
     if(bl.t === 'ul') return '<ul>' + bl.x.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
@@ -2096,7 +2379,7 @@ window.SUBJECTS.push(
         ? '<div class="s-kick">' + esc(s.kick) + '</div><h3>' + esc(s.title) + '</h3><div class="s-sub">' + esc(s.sub) + '</div><div class="s-who">' + esc(s.who) + '</div>'
         : '<div class="s-kick">' + esc(s.kick) + '</div><h3>' + esc(s.title) + '</h3><ul>' + (s.bullets || []).map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>';
       return '<div class="' + cls + '" data-slide="' + i + '">' + body +
-        '<div class="s-foot"><span>MAHMOUD STUDY</span><span>من تطوير محمود أشرف</span><span>شريحة ' + an(i + 1) + ' من ' + an(p.slides.length) + '</span></div></div>';
+        '<div class="s-foot"><span>BAC HERO</span><span>من تطوير محمود أشرف</span><span>شريحة ' + an(i + 1) + ' من ' + an(p.slides.length) + '</span></div></div>';
     }).join('');
     $('#slidesBody').innerHTML =
       '<div class="slides-wrap">' +
@@ -2139,6 +2422,26 @@ window.SUBJECTS.push(
   }
 
   /* ---------- print / copy ---------- */
+  function exportWord(){
+    const body = $('#researchBody');
+    if(!body) return;
+    const title = (state.project && state.project.ctx.topic.title) || 'بحث';
+    const html = '<html dir="rtl" lang="ar"><head><meta charset="utf-8">' +
+      '<style>@page{size:A4;margin:2cm} body{font-family:"Times New Roman",Arial,sans-serif;direction:rtl;font-size:13px;line-height:1.9;color:#111}' +
+      'h2{font-size:16px;margin:14px 0 6px} h3{font-size:13.5px;margin:10px 0 4px} p{margin:0 0 8px;text-align:justify}' +
+      'ul{margin:0 0 10px 0;padding-right:18px} li{margin-bottom:4px} table{width:100%;border-collapse:collapse;margin:8px 0}' +
+      'td,th{border:1px solid #888;padding:5px;font-size:11.5px;text-align:right} .page-no{display:none} .sheet{page-break-after:always}</style></head><body>' +
+      body.innerHTML + '</body></html>';
+    const blob = new Blob(['\ufeff' + html], {type: 'application/msword;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = title.replace(/[\\/:*?"<>|]/g, '') + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('اتنزّل ملف Word — تقدر تعدّله وتطبعه على A4');
+  }
+
   function printView(){
     const view = state.view;
     const style = document.createElement('style');
@@ -2171,15 +2474,29 @@ window.SUBJECTS.push(
 
   /* ---------- events ---------- */
   function bind(){
-    $('#startBtn').addEventListener('click', () => { renderChips(); renderTopics(); show('screen-topics'); });
+    $('#startBtn').addEventListener('click', () => {
+      const g = $('#subjectGrid');
+      if(g) g.scrollIntoView({behavior: 'smooth', block: 'start'});
+      setStep(1);
+    });
     $('#brandBtn').addEventListener('click', () => show('screen-home'));
-    $('#howBtn').addEventListener('click', () => { const el = $('#howSteps'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); });
-    $('#backHome').addEventListener('click', () => show('screen-home'));
+    const howBtn = $('#howBtn');
+    if(howBtn) howBtn.addEventListener('click', () => { const el = $('#howSteps'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); });
+    const peb = $('#payExtraBtn');
+    if(peb) peb.addEventListener('click', () => {
+      const box = $('#payExtra');
+      if(!box) return;
+      box.hidden = !box.hidden;
+      peb.textContent = box.hidden ? 'دفعت خلاص؟ عندي كود أو رقم عملية' : 'إخفاء';
+      if(!box.hidden) box.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    $('#backHome').addEventListener('click', () => { if(parseRoute().name !== 'home') location.hash = '#/'; else show('screen-home'); });
     $('#backTopics').addEventListener('click', () => show('screen-topics'));
     $('#toFormBtn').addEventListener('click', openForm);
     $('#newProject').addEventListener('click', newProject);
     $('#newBtn').addEventListener('click', newProject);
     $('#pdfBtn').addEventListener('click', printView);
+    const wb = $('#wordBtn'); if(wb) wb.addEventListener('click', exportWord);
     $('#copyBtn').addEventListener('click', copyResearch);
     $('#linkBtn').addEventListener('click', () => {
       const url = projectLink();
@@ -2192,7 +2509,12 @@ window.SUBJECTS.push(
 
     document.addEventListener('click', (e) => {
       const sub = e.target.closest('[data-sub]');
-      if(sub){ state.subjectId = sub.dataset.sub; state.topicId = null; renderChips(); renderTopics(); return; }
+      if(sub){
+        if(sub.classList.contains('busy')) return;
+        sub.classList.add('busy');
+        location.hash = '#/subject/' + sub.dataset.sub;
+        return;
+      }
       const tp = e.target.closest('[data-topic]');
       if(tp){ state.topicId = tp.dataset.topic; renderTopics(); return; }
       const pg = e.target.closest('[data-pages]');
@@ -2250,21 +2572,24 @@ window.SUBJECTS.push(
     bindLock();
     bindPay();
     paintPrices();
+    paintPricePill();
     loadPrices();
     payVerifySaved();
-    if(!payToken() && storedPhone()){
-      payApi('/api/entitlement?phone=' + encodeURIComponent(storedPhone()), null, 'GET').then(r => {
-        if(r && r.ok && r.active) payUnlockByPhone(storedPhone());
-      }).catch(() => {});
-    }
+    bindScroll();
     const k = (new URLSearchParams(location.search)).get('k');
-    if(!hasAccess() && k && tryCode(k).ok){
+    Promise.all([loadConfig(), ensureManifest()]).then(() => {
+      if(CFG.maintenance && location.pathname.indexOf('/admin') === -1){
+        const m = $('#maint');
+        if(m) m.hidden = false;
+        document.body.classList.add('maint-on');
+        return;
+      }
+      renderSubjectGrid();
+      countUp();
+      if(!hasAccess() && k && tryCode(k).ok){ startApp(); return route(); }
       startApp();
-      if(!bootFromHash()) show('screen-home');
-      return;
-    }
-    startApp();
-    if(!bootFromHash()) show('screen-home');
+      return route();
+    });
   }
 
   function startApp(){
@@ -2297,15 +2622,19 @@ window.SUBJECTS.push(
 
   function bootFromHash(){
     const obj = readHash();
-    if(!obj) return false;
-    if(!applyPayload(obj)) return false;
-    renderChips(); renderTopics(); fillForm();
-    generate();
-    return true;
+    if(!obj) return Promise.resolve(false);
+    return ensureTopic(obj.t || obj.topicId).then(() => {
+      if(!applyPayload(obj)) return false;
+      renderChips(); renderTopics(); fillForm();
+      generate();
+      return true;
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => { boot(); });
-  window.addEventListener('hashchange', () => { if(readHash()) bootFromHash(); });
+  window.addEventListener('hashchange', () => {
+    if(parseRoute().name === 'project') bootFromHash(); else route();
+  });
 })();
 
 </script>
