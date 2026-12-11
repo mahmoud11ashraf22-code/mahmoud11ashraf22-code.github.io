@@ -154,6 +154,28 @@
    "visible": false
   },
   {
+   "id": "french",
+   "name": "اللغة الفرنسية",
+   "icon": "ف",
+   "desc": "قائمة مشروعات الوزارة في اللغة الفرنسية.",
+   "badge": "book",
+   "order": 7,
+   "file": "french.json",
+   "topics": [
+    "fr1",
+    "fr2",
+    "fr3",
+    "fr4",
+    "fr5",
+    "fr6",
+    "fr7",
+    "fr8",
+    "fr9",
+    "fr10"
+   ],
+   "visible": false
+  },
+  {
    "id": "math",
    "name": "الرياضيات",
    "icon": "ر",
