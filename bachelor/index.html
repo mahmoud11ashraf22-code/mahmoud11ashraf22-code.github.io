@@ -1284,6 +1284,17 @@ window.SUBJECTS.push(
         'فقرة مكتوبة + شرح شفهي في جلسة العرض'
       ]));
 
+    /* الزوايا الرسمية: توزيع الزوايا على الطلاب (للمواد اللي كتيّبها بيحدد زوايا) */
+    if(Array.isArray(t.angles) && t.angles.length){
+      H2('توزيع الزوايا على الطلاب', 'angles');
+      P('كل طالب في المجموعة مسؤول عن زاوية محددة من زوايا الموضوع، ويعرضها بنفسه. هذا هو التوزيع كما ورد في المصدر:');
+      UL(t.angles.map(a => (a.student || '') + ': ' + (a.angle || '')));
+      if(Array.isArray(t.notes) && t.notes.length){
+        P('ملاحظات على تنفيذ الزوايا:');
+        UL(t.notes.map(n => String(n)));
+      }
+    }
+
     /* الخطة البحثية */
     H2('الخطة البحثية', 'plan');
     P('قبل الكتابة وضعنا خطة مكتوبة تحدد ما نريد الوصول إليه وكيف نصل، وهي نفسها ما راجعناه مع المشرف في الجلسة الثانية ثم عدّلناه بعد ملاحظاته. والخطة ليست ورقة إضافية في البحث، بل هي ما يفسر لماذا اختيرت كل خطوة فيه.');
@@ -1536,12 +1547,13 @@ window.SUBJECTS.push(
       const sec = secs[i % secs.length];
       const nextSec = secs[(i+1) % secs.length];
       const mine = share[i] || [];
-      const subQ = mine.length ? mine.join(' / ') : (qs.length ? qs[i % qs.length] : '');
+      const ang = (Array.isArray(t.angles) && t.angles[i]) ? String(t.angles[i].angle || '') : '';
+      const subQ = ang ? ang : (mine.length ? mine.join(' / ') : (qs.length ? qs[i % qs.length] : ''));
       const name = (ctx.studentNames || [])[i] || DOTS;
       out.push({
         kind:'explain', student: name, part: sec.title, role: roleOf(i), question: subQ,
         paragraphs: [
-          subQ ? ('أسئلتي الفرعية في هذا البحث: «' + subQ + '»، ودوري داخل الفريق: ' + roleOf(i) + '.') : '',
+          subQ ? (ang ? ('زاويتي في هذا البحث: «' + subQ + '»، ودوري داخل الفريق: ' + roleOf(i) + '.') : ('أسئلتي الفرعية في هذا البحث: «' + subQ + '»، ودوري داخل الفريق: ' + roleOf(i) + '.')) : '',
           'في هذا الجزء من البحث تناولتُ محور «' + sec.title + '»، وأحاول هنا أن أشرحه بلغتي كما فهمته من المصادر، لا أن أنقل كلامها.',
           (sec.paragraphs || [])[0] || '',
           (sec.paragraphs || [])[1] || '',
