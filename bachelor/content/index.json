@@ -202,9 +202,9 @@
    "id": "physics",
    "name": "الفيزياء",
    "icon": "ف",
-   "desc": "طاقة وحركة وكهرباء بتجارب وأرقام.",
-   "badge": "suggested",
-   "order": 9,
+   "desc": "متغيرات وأدوات البحث في مشروعات الفيزياء — من الورقة الرسمية.",
+   "badge": "book",
+   "order": 8,
    "file": "physics.json",
    "topics": [
     "ph1",
@@ -212,13 +212,9 @@
     "ph3",
     "ph4",
     "ph5",
-    "ph6",
-    "ph7",
-    "ph8",
-    "ph9",
-    "ph10"
+    "ph6"
    ],
-   "visible": false
+   "visible": true
   },
   {
    "id": "programming",
