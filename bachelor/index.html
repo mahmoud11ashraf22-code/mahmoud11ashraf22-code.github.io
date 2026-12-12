@@ -1126,6 +1126,20 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       }
     }
 
+    /* الإطار الرسمي: موضوعات المنهج ونواتج التعلم */
+    if((Array.isArray(t.curriculum_topics) && t.curriculum_topics.length) || t.learning_outcomes){
+      H2('موضوعات المنهج ونواتج التعلم', 'curriculum');
+      P('المشروع ده مرتبط بموضوعات محددة من منهج المادة، وله نواتج تعلّم محددة في الإطار الرسمي للمشروع. وهذا نصّها:');
+      if(Array.isArray(t.curriculum_topics) && t.curriculum_topics.length){
+        P('موضوعات المنهج:');
+        UL(t.curriculum_topics.map(x => String(x)));
+      }
+      if(t.learning_outcomes){
+        P('نواتج التعلم:');
+        P(String(t.learning_outcomes));
+      }
+    }
+
     /* الخطة البحثية */
     H2('الخطة البحثية', 'plan');
     P('قبل الكتابة وضعنا خطة مكتوبة تحدد ما نريد الوصول إليه وكيف نصل، وهي نفسها ما راجعناه مع المشرف في الجلسة الثانية ثم عدّلناه بعد ملاحظاته. والخطة ليست ورقة إضافية في البحث، بل هي ما يفسر لماذا اختيرت كل خطوة فيه.');
@@ -2013,6 +2027,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
         '<span class="ts">' + esc(t.summary) + '</span>' +
         '<span class="tfoot"><span class="tag">' + esc(t.method_type || s.name) + '</span>' +
           (badgeOf(s) ? '<span class="tag off">' + esc(badgeOf(s)) + '</span>' : '') +
+          (t.n_angles ? '<span class="tag off">' + an(t.n_angles) + ' زوايا</span>' : '') +
           '<span class="pick">' + (open ? '✓ مفتوح على حسابك' : (ME ? '🔒 ' + money(PRICES.single) : '🔒 مقفول')) + '</span></span>' +
       '</button>';
     }).join('');
