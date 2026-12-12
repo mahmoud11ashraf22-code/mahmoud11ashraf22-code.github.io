@@ -1743,6 +1743,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     applyMe(r);
     toast('أهلاً ' + (r.name || '') + ' ✓');
     loadCatalog(true).then(() => { renderChips(); renderTopics(); renderMy(); });
+    if(/^#\/auth/.test(location.hash || '')) location.hash = '#/';
     if(state.pending){ state.pending = false; setTimeout(generate, 60); return; }
     route();
   }
