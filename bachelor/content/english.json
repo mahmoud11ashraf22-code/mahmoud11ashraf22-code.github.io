@@ -4,7 +4,7 @@
   {
    "id": "en1",
    "title": "History Told Through School Life",
-   "unit": "Unit 3 – Echoes of the Past",
+   "unit": "Unit 3 – Echoes of the Past (Education Across Generations)",
    "main_question": "What would a school museum need to show to explain changes in Egyptian students' lives since their grandparents' generation?",
    "summary": "ما يجب أن يعرضه متحف مدرسي ليوضح تحول حياة الطلاب عبر ثلاثة أجيال، من الأدوات إلى التقييم.",
    "method_type": "مقابلة",
@@ -181,12 +181,15 @@
      "publisher": "Routledge",
      "year": "٢٠٠٩"
     }
-   ]
+   ],
+   "driving_question": "What would a school museum need to show to explain changes in Egyptian students' lives since their grandparents' generation?",
+   "questions_source": "official",
+   "learning_outcome": "Students will be able to compare school experiences across generations; gather historical and oral evidence; identify continuity and change; interpret differing experiences; and design an informative school museum display."
   },
   {
    "id": "en2",
    "title": "Food as a Historical Archive",
-   "unit": "Unit 3 – Echoes of the Past",
+   "unit": "Unit 3 – Echoes of the Past (Food, Heritage and Historical Evidence)",
    "main_question": "What can the history of one familiar Egyptian dish change family life?",
    "summary": "كيف تحكي وصفة طبق واحد تاريخ التجارة والهجرة، وما مدى موثوقية الحكايات التي تُروى عنه.",
    "method_type": "تحليل نصوص",
@@ -363,12 +366,15 @@
      "publisher": "Oxford University Press",
      "year": "٢٠١٤"
     }
-   ]
+   ],
+   "driving_question": "What can the history of one familiar Egyptian dish change family life?",
+   "questions_source": "official",
+   "learning_outcome": "Students will be able to investigate a dish's history; trace cultural influences; compare family accounts and historical sources; evaluate competing origin claims; and communicate how food reflects social change."
   },
   {
    "id": "en3",
    "title": "A School Day That Supports Sleep",
-   "unit": "Unit 1 – Living Well in a Complex World",
+   "unit": "Unit 1 – Living Well in a Complex World (Sleep and Healthy Routines)",
    "main_question": "Which two realistic changes to a teenager's school-day routine could best protect time for sleep?",
    "summary": "أي تغييرين واقعيين في يوم الطالب الدراسي يستطيعان حماية وقت نومه، ومن يقدر على تنفيذهما.",
    "method_type": "استبيان",
@@ -382,7 +388,7 @@
    "questions": [
     "What does reliable research suggest about teenagers' sleep needs?",
     "How does travel time to and from school affect opportunities for sleep?",
-    "How does homework demand influence students' evening routines?",
+    "How do homework demand influence students' evening routines?",
     "How do family responsibilities and other evening commitments affect bedtime?",
     "Which two routine changes are most feasible for students, and why?"
    ],
@@ -523,12 +529,15 @@
      "publisher": "SAGE",
      "year": "٢٠١٣"
     }
-   ]
+   ],
+   "driving_question": "Which two realistic changes to a teenager's school-day routine could best protect time for sleep?",
+   "questions_source": "official",
+   "learning_outcome": "Students will be able to interpret sleep research; examine competing time demands; compare proposed changes; assess feasibility; and justify two evidence-informed adjustments to a school-day routine."
   },
   {
    "id": "en4",
    "title": "A Calmer Examination Week",
-   "unit": "Unit 1 – Living Well in a Complex World",
+   "unit": "Unit 1 – Living Well in a Complex World (Examination Preparation and Well-being)",
    "main_question": "What changes to an examination-week plan would reduce pressure while preserving effective preparation?",
    "summary": "كيف تُعدّل خطة أسبوع الامتحانات لتخفيف الضغط دون أن تقل جودة المراجعة، ومن يشارك في وضعها.",
    "method_type": "استبيان",
@@ -687,12 +696,15 @@
      "publisher": "Jossey-Bass",
      "year": "٢٠٠٩"
     }
-   ]
+   ],
+   "driving_question": "What changes to an examination-week plan would reduce pressure while preserving effective preparation?",
+   "questions_source": "official",
+   "learning_outcome": "Students will be able to evaluate study methods; analyze workload and well-being; compare support options; plan manageable breaks; and create a flexible, evidence-informed examination-week schedule."
   },
   {
    "id": "en5",
    "title": "Movement Within a Crowded School",
-   "unit": "Unit 1 – Living Well in a Complex World",
+   "unit": "Unit 1 – Living Well in a Complex World (Physical Activity and Inclusion)",
    "main_question": "What practical design would allow students to include short movement breaks without disrupting lessons?",
    "summary": "تصميم عملي لفترات حركة قصيرة داخل فصل مزدحم، بلا إزعاج للدرس ولا استثناء لأي طالب.",
    "method_type": "تجربة",
@@ -848,12 +860,15 @@
      "publisher": "Jossey-Bass",
      "year": "٢٠١٠"
     }
-   ]
+   ],
+   "driving_question": "What practical design would allow students to include short movement breaks without disrupting lessons?",
+   "questions_source": "official",
+   "learning_outcome": "Students will be able to interpret evidence on movement; assess classroom constraints; design inclusive activity options; evaluate timing and transitions; and propose a practical movement-break plan."
   },
   {
    "id": "en6",
    "title": "The Reading Escape Room",
-   "unit": "Unit 2 – Leisure Time",
+   "unit": "Unit 2 – Leisure Time (Reading for Enjoyment and Problem-solving)",
    "main_question": "Which puzzle sequence could encourage teenagers to read closely rather than guess answers?",
    "summary": "أي ترتيب للألغاز يجعل الطالب يقرأ النص بدقة بدل أن يخمّن الجواب من أول سطر.",
    "method_type": "تجربة",
@@ -1002,12 +1017,15 @@
      "publisher": "Jossey-Bass",
      "year": "٢٠٠٩"
     }
-   ]
+   ],
+   "driving_question": "Which puzzle sequence could encourage teenagers to read closely rather than guess answers?",
+   "questions_source": "official",
+   "learning_outcome": "Students will be able to analyze texts for relevant clues; create character, sequence, vocabulary and inference puzzles; test question quality; revise unclear tasks; and design an engaging reading experience."
   },
   {
    "id": "en7",
    "title": "The Mini Arts Festival",
-   "unit": "Unit 2 – Leisure Time",
+   "unit": "Unit 2 – Leisure Time (Creative Arts and Expression)",
    "main_question": "How could a small school festival give equal visibility to five different creative interests?",
    "summary": "كيف يمنح مهرجان مدرسي صغير خمسة أنواع من الإبداع ظهورًا متساويًا، لا مسرحًا لنوع واحد.",
    "method_type": "استبيان",
@@ -1161,12 +1179,15 @@
      "publisher": "Capstone",
      "year": "٢٠١١"
     }
-   ]
+   ],
+   "driving_question": "How could a small school festival give equal visibility to five different creative interests?",
+   "questions_source": "official",
+   "learning_outcome": "Students will be able to plan diverse creative activities; compare presentation needs; allocate space and time fairly; justify inclusive festival choices; and develop a balanced program for a school audience."
   },
   {
    "id": "en8",
    "title": "Choosing What to Share",
-   "unit": "Unit 4 – The Power of Choice",
+   "unit": "Unit 4 – The Power of Choice (Digital Responsibility and Ethical Decisions)",
    "main_question": "What checking process should a student use before forwarding a claim that could affect another person's reputation?",
    "summary": "خطوات فحص عملية قبل إعادة نشر ادعاء قد يضر بسمعة شخص، وما يجب فعله بعد الخطأ.",
    "method_type": "تحليل نصوص",
@@ -1181,7 +1202,7 @@
     "How can a student check whether the original source of a claim is credible?",
     "How can missing context change the meaning of a statement, image or message?",
     "When should a student seek consent before sharing information about another person?",
-    "What consequences could sharing an inaccurate or private claim have?",
+    "What consequences could share an inaccurate or private claim have?",
     "What should a student do to correct a claim already shared in error?"
    ],
    "intro": [
@@ -1315,12 +1336,15 @@
      "publisher": "Corwin",
      "year": "٢٠١١"
     }
-   ]
+   ],
+   "driving_question": "What checking process should a student use before forwarding a claim that could affect another person's reputation?",
+   "questions_source": "official",
+   "learning_outcome": "Students will be able to evaluate source credibility and context; recognize privacy and consent issues; anticipate consequences; compare response choices; and develop a responsible online-sharing checklist."
   },
   {
    "id": "en9",
    "title": "Where a School's Electricity Goes",
-   "unit": "Unit 5 – The Greenhouse Effect",
+   "unit": "Unit 5 – The Greenhouse Effect (Energy Use and Environmental Action)",
    "main_question": "Which three school electricity uses offer the most realistic opportunities for reducing avoidable consumption?",
    "summary": "أي ثلاثة استخدامات للكهرباء في المدرسة يمكن تقليلها فعلًا، ومتى يكون الاستخدام بلا داعٍ أصلًا.",
    "method_type": "تجربة",
@@ -1470,12 +1494,15 @@
      "publisher": "UIT Cambridge",
      "year": "٢٠٠٩"
     }
-   ]
+   ],
+   "driving_question": "Which three school electricity uses offer the most realistic opportunities for reducing avoidable consumption?",
+   "questions_source": "official",
+   "learning_outcome": "Students will be able to identify major electricity uses; collect and interpret usage evidence; compare practical reduction measures; assess effects on learning; and recommend three measurable energy-saving actions."
   },
   {
    "id": "en10",
    "title": "Trees or Shade Structures",
-   "unit": "Unit 5 – The Greenhouse Effect",
+   "unit": "Unit 5 – The Greenhouse Effect (Adaptation and Sustainable School Design)",
    "main_question": "When would trees, shade structures or a combination offer the best response to a hot school courtyard?",
    "summary": "أي حل أنسب لفناء مدرسي حار: الأشجار أم مظلات التظليل أم مزيج منهما، ومتى يكون كل خيار.",
    "method_type": "تحليل مادة معرفية",
@@ -1624,7 +1651,10 @@
      "publisher": "International Society of Arboriculture",
      "year": "٢٠٠٨"
     }
-   ]
+   ],
+   "driving_question": "When would trees, shade structures or a combination offer the best response to a hot school courtyard?",
+   "questions_source": "official",
+   "learning_outcome": "Students will be able to investigate courtyard conditions; compare natural and built shade options; evaluate costs, maintenance and accessibility; and justify an appropriate school shading proposal."
   }
  ]
 }
