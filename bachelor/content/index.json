@@ -107,7 +107,7 @@
     "hi8",
     "hi9"
    ],
-   "visible": false
+   "visible": true
   },
   {
    "id": "accounting",
@@ -129,7 +129,7 @@
     "ac9",
     "ac10"
    ],
-   "visible": false
+   "visible": true
   },
   {
    "id": "lang2",
@@ -173,7 +173,7 @@
     "fr9",
     "fr10"
    ],
-   "visible": false
+   "visible": true
   },
   {
    "id": "math",
