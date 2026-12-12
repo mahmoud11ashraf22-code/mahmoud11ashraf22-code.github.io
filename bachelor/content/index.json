@@ -1,0 +1,264 @@
+{
+ "subjects": [
+  {
+   "id": "arabic",
+   "name": "اللغة العربية",
+   "icon": "ع",
+   "desc": "نصوص وبلاغة ولغة، والقائمة الرسمية للوزارة في هذه المادة.",
+   "badge": "official",
+   "order": 1,
+   "file": "arabic.json",
+   "topics": [
+    "ar1",
+    "ar2",
+    "ar3",
+    "ar4",
+    "ar5",
+    "ar6",
+    "ar7",
+    "ar8",
+    "ar9",
+    "ar10"
+   ],
+   "visible": true
+  },
+  {
+   "id": "english",
+   "name": "اللغة الأجنبية الأولى",
+   "icon": "E",
+   "desc": "قراءة وكتابة وتحليل نصوص باللغة الأولى — القائمة الرسمية للوزارة.",
+   "badge": "official",
+   "order": 2,
+   "file": "english.json",
+   "topics": [
+    "en1",
+    "en2",
+    "en3",
+    "en4",
+    "en5",
+    "en6",
+    "en7",
+    "en8",
+    "en9",
+    "en10"
+   ],
+   "visible": true
+  },
+  {
+   "id": "business",
+   "name": "إدارة الأعمال",
+   "icon": "أ",
+   "desc": "دراسات جدوى وتسويق وتنظيم.",
+   "badge": "suggested",
+   "order": 4,
+   "file": "business.json",
+   "topics": [
+    "bu1",
+    "bu2",
+    "bu3",
+    "bu4",
+    "bu5",
+    "bu6",
+    "bu7",
+    "bu8",
+    "bu9",
+    "bu10"
+   ],
+   "visible": false
+  },
+  {
+   "id": "chemistry",
+   "name": "الكيمياء",
+   "icon": "ك",
+   "desc": "تفاعلات ومحاليل وروابط على مستوى الجزيء.",
+   "badge": "suggested",
+   "order": 5,
+   "file": "chemistry.json",
+   "topics": [
+    "ch1",
+    "ch2",
+    "ch3",
+    "ch4",
+    "ch5",
+    "ch6",
+    "ch7",
+    "ch8",
+    "ch9",
+    "ch10"
+   ],
+   "visible": false
+  },
+  {
+   "id": "history",
+   "name": "التاريخ المصري",
+   "icon": "ت",
+   "desc": "مصر القديمة والدولة الحديثة — عناوين وزوايا من كتيّب الوزارة.",
+   "badge": "book",
+   "order": 5,
+   "file": "history.json",
+   "topics": [
+    "hi7",
+    "hi8",
+    "hi9",
+    "hi1",
+    "hi2",
+    "hi3",
+    "hi4",
+    "hi5",
+    "hi6",
+    "hi10"
+   ],
+   "visible": true
+  },
+  {
+   "id": "accounting",
+   "name": "المحاسبة",
+   "icon": "ح",
+   "desc": "محاسبة مالية وتكاليف — عناوين وأسئلة من كراسة مشروعات الوزارة.",
+   "badge": "book",
+   "order": 6,
+   "file": "accounting.json",
+   "topics": [
+    "ac1",
+    "ac2",
+    "ac3",
+    "ac4",
+    "ac5",
+    "ac6",
+    "ac7",
+    "ac8",
+    "ac9",
+    "ac10"
+   ],
+   "visible": true
+  },
+  {
+   "id": "lang2",
+   "name": "اللغة الأجنبية الثانية",
+   "icon": "L",
+   "desc": "قراءة وترجمة وتواصل باللغة الثانية.",
+   "badge": "suggested",
+   "order": 7,
+   "file": "lang2.json",
+   "topics": [
+    "l21",
+    "l22",
+    "l23",
+    "l24",
+    "l25",
+    "l26",
+    "l27",
+    "l28",
+    "l29",
+    "l30"
+   ],
+   "visible": false
+  },
+  {
+   "id": "french",
+   "name": "اللغة الفرنسية",
+   "icon": "ف",
+   "desc": "قائمة مشروعات الوزارة في اللغة الفرنسية.",
+   "badge": "book",
+   "order": 7,
+   "file": "french.json",
+   "topics": [
+    "fr1",
+    "fr2",
+    "fr3",
+    "fr4",
+    "fr5",
+    "fr6",
+    "fr7",
+    "fr8",
+    "fr9",
+    "fr10"
+   ],
+   "visible": true
+  },
+  {
+   "id": "math",
+   "name": "الرياضيات",
+   "icon": "ر",
+   "desc": "دوال وتفاضل وحساب مثلثات بتحليل منطقي.",
+   "badge": "guide",
+   "order": 8,
+   "file": "math.json",
+   "topics": [
+    "ma1",
+    "ma2",
+    "ma3",
+    "ma4",
+    "ma5",
+    "ma6",
+    "ma7",
+    "ma8",
+    "ma9",
+    "ma10"
+   ],
+   "visible": true
+  },
+  {
+   "id": "physics",
+   "name": "الفيزياء",
+   "icon": "ف",
+   "desc": "متغيرات وأدوات البحث في مشروعات الفيزياء — من الورقة الرسمية.",
+   "badge": "book",
+   "order": 8,
+   "file": "physics.json",
+   "topics": [
+    "ph1",
+    "ph2",
+    "ph3",
+    "ph4",
+    "ph5",
+    "ph6"
+   ],
+   "visible": true
+  },
+  {
+   "id": "programming",
+   "name": "البرمجة والذكاء الاصطناعي",
+   "icon": "ب",
+   "desc": "الإطار الرسمي لمشروعات البرمجة والذكاء الاصطناعي — ١٠ مشروعات.",
+   "badge": "official",
+   "order": 9,
+   "file": "programming.json",
+   "topics": [
+    "pr1",
+    "pr2",
+    "pr3",
+    "pr4",
+    "pr5",
+    "pr6",
+    "pr7",
+    "pr8",
+    "pr9",
+    "pr10"
+   ],
+   "visible": true
+  },
+  {
+   "id": "psych",
+   "name": "علم النفس",
+   "icon": "ن",
+   "desc": "ذاكرة وسلوك وتعلم وتفكير.",
+   "badge": "suggested",
+   "order": 11,
+   "file": "psych.json",
+   "topics": [
+    "ps1",
+    "ps2",
+    "ps3",
+    "ps4",
+    "ps5",
+    "ps6",
+    "ps7",
+    "ps8",
+    "ps9",
+    "ps10"
+   ],
+   "visible": false
+  }
+ ]
+}
