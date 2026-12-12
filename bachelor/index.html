@@ -1284,6 +1284,22 @@ window.SUBJECTS.push(
         'فقرة مكتوبة + شرح شفهي في جلسة العرض'
       ]));
 
+    /* متغيرات البحث (المواد العملية زي الفيزياء) */
+    if(t.variables && (t.variables.independent || t.variables.dependent)){
+      H2('متغيرات البحث وأداته', 'variables');
+      P('الورقة الرسمية للمشروع بتحدد المتغيرات المطلوب دراستها وأداة التنفيذ، وهذا نصّها:');
+      TAB(['البند', 'النص كما ورد'], [
+        ['المتغير المستقل', String(t.variables.independent || '—')],
+        ['المتغير التابع', String(t.variables.dependent || '—')],
+        ['أداة/طريقة التنفيذ', String(t.variables.method || '—')],
+        ['المعادلة أو العلاقة', String(t.variables.equation || '—')]
+      ]);
+      if(Array.isArray(t.variables_all) && t.variables_all.length){
+        P('الزوايا المتاحة داخل المشروع، وكل زاوية بمتغيراتها:');
+        UL(t.variables_all.map(v => (v.angle ? v.angle + ' — ' : '') + 'مستقل: ' + (v.independent || '—') + ' / تابع: ' + (v.dependent || '—')));
+      }
+    }
+
     /* الزوايا الرسمية: توزيع الزوايا على الطلاب (للمواد اللي كتيّبها بيحدد زوايا) */
     if(Array.isArray(t.angles) && t.angles.length){
       H2('توزيع الزوايا على الطلاب', 'angles');
