@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظومة الإبداع — مواقع ومنصات</title>
+<meta name="description" content="منظومة الإبداع: بنصمم ونبني مواقع ومنصات. شغل شغال على لينك حقيقي، وأرقام تواصل مباشرة.">
+<meta name="theme-color" content="#faf7f1">
+<meta property="og:title" content="منظومة الإبداع — مواقع ومنصات">
+<meta property="og:description" content="بنصمم ونبني مواقع ومنصات من الصفر. شغل شغال على لينك حقيقي.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314131a'/%3E%3Ctext x='32' y='45' font-size='36' font-family='serif' font-weight='700' text-anchor='middle' fill='%23f2c98a'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf7f1;
+    --paper:#ffffff;
+    --ink:#14131a;
+    --muted:#5b5668;
+    --line:#e4ddd0;
+    --accent:#0e5b4a;
+    --accent-soft:#e7f1ec;
+    --gold:#b07d2b;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Tajawal","Segoe UI","Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+    font-size:17px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{width:100%;max-width:980px;margin:0 auto;padding:0 18px}
+  .skip{position:absolute;right:-9999px}
+  .skip:focus{right:12px;top:12px;background:#fff;padding:8px 12px;border-radius:10px;z-index:9}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(250,247,241,.94);
+    backdrop-filter:saturate(120%) blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .mark{
+    width:38px;height:38px;border-radius:12px;background:var(--ink);color:#f2c98a;
+    display:grid;place-items:center;font-weight:800;font-size:20px;flex:none;
+  }
+  .brand b{font-size:17px;font-weight:800;letter-spacing:-.2px}
+  nav{display:flex;gap:14px}
+  nav a{font-size:14.5px;color:var(--muted);text-decoration:none;font-weight:500}
+  nav a:hover,nav a:focus{color:var(--ink)}
+
+  /* hero */
+  .hero{padding:44px 0 34px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13.5px;font-weight:700;letter-spacing:.2px;
+    color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:6px 14px;margin:0 0 18px
+  }
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(34px,10vw,70px);
+    line-height:1.05;
+    font-weight:800;
+    letter-spacing:-1.2px;
+  }
+  h1 span{display:block;color:var(--gold);font-size:clamp(15px,3.6vw,19px);font-weight:700;letter-spacing:0;margin-top:10px}
+  .lead{font-size:clamp(17px,4.4vw,20px);color:#2c2a33;margin:0 0 26px;max-width:34ch}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+    min-height:52px;padding:0 22px;border-radius:14px;
+    font-size:16.5px;font-weight:700;text-decoration:none;border:1.5px solid transparent;
+    transition:transform .12s ease, background .12s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#0b4a3c}
+  .btn-ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#c9bfae}
+
+  /* sections */
+  section{padding:34px 0}
+  .sec-head{margin:0 0 18px}
+  h2{margin:0 0 6px;font-size:clamp(24px,6.4vw,34px);font-weight:800;letter-spacing:-.6px}
+  .sec-head p{margin:0;color:var(--muted);font-size:16px;max-width:44ch}
+
+  .grid{display:grid;gap:14px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;
+  }
+  .card h3{margin:0 0 4px;font-size:20px;font-weight:800;letter-spacing:-.3px}
+  .role{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 11px;margin:0 0 10px}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
+  .card .link{display:inline-block;margin-top:12px;font-weight:700;color:var(--accent);text-decoration:none;border-bottom:2px solid #bfd8cf;padding-bottom:1px}
+  .card .link:hover{border-color:var(--accent)}
+
+  .slot{
+    border:2px dashed #cdc3b2;background:transparent;
+  }
+  .slot .role{color:#8a5a12;background:#f6ecd9}
+  .slot h3{color:#3b3730}
+  .slot .hint{font-size:13.5px;color:#8a8578;margin-top:10px}
+
+  /* work */
+  .work{display:grid;gap:14px}
+  .proj{
+    display:block;text-decoration:none;
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;
+    transition:border-color .15s ease, transform .12s ease;
+  }
+  .proj:hover{border-color:#c3b9a6;transform:translateY(-2px)}
+  .proj:active{transform:none}
+  .proj-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .proj h3{margin:0;font-size:19.5px;font-weight:800;letter-spacing:-.3px}
+  .tag{font-size:12.5px;font-weight:700;color:#6b6577;background:#f2eee6;border-radius:999px;padding:3px 10px;white-space:nowrap;flex:none}
+  .proj p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .open{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;font-size:15px;color:var(--accent)}
+
+  /* contact */
+  .contact-card{
+    background:var(--ink);color:#f7f4ee;border-radius:22px;padding:26px 20px;
+  }
+  .contact-card h2{color:#fff}
+  .contact-card .sub{color:#c8c2b8;margin:0 0 20px;font-size:15.5px}
+  .person{
+    border-top:1px solid #2e2b36;padding:16px 0 4px;
+    display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;
+  }
+  .person:first-of-type{border-top:0;padding-top:0}
+  .who{font-size:15px;color:#c8c2b8;font-weight:700}
+  .num{
+    font-size:clamp(23px,6.6vw,30px);font-weight:800;letter-spacing:.5px;
+    direction:ltr;text-align:right;display:block;color:#fff;
+    font-variant-numeric:tabular-nums;
+  }
+  .num a{text-decoration:none;color:#fff}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+  .mini{
+    display:inline-flex;align-items:center;gap:6px;
+    min-height:44px;padding:0 16px;border-radius:12px;
+    font-size:15px;font-weight:700;text-decoration:none;
+    background:#242231;color:#fff;border:1px solid #37333f;
+  }
+  .mini.wa{background:#1f6f4f;border-color:#1f6f4f}
+  .mini:hover{filter:brightness(1.12)}
+  .note{color:#a9a3b0;font-size:13.5px;margin:16px 0 0}
+
+  footer{padding:30px 0 40px;color:var(--muted);font-size:14px}
+  .fun{
+    background:#f6efdf;border:1px solid #e6d9bd;border-radius:16px;
+    padding:16px 18px;color:#4a3f2a;font-size:15.5px;font-weight:500;
+  }
+  .copy{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px;color:#8a8578;font-size:13px}
+
+  @media (min-width:720px){
+    body{font-size:18px}
+    .hero{padding:64px 0 46px}
+    section{padding:46px 0}
+    .grid.two{grid-template-columns:1fr 1fr}
+    .work{grid-template-columns:1fr 1fr}
+    .contact-card{padding:38px 34px}
+    .person{padding:20px 0 6px}
+    nav a{font-size:15px}
+    .wrap{padding:0 26px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">روح للشغل</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">م</span>
+      <b>منظومة الإبداع</b>
+    </a>
+    <nav>
+      <a href="#who">مين إحنا</a>
+      <a href="#work">شغلنا</a>
+      <a href="#contact">كلّمنا</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap hero">
+    <p class="kicker">مواقع ومنصات · مصر</p>
+    <h1>
+      منظومة الإبداع
+      <span>بنصمم ونبني من الصفر</span>
+    </h1>
+    <p class="lead">إحنا الاتنين بنشتغل على الموقع من أول الفكرة لحد آخر زرار. اللي تحت ده شغل شغال على لينك حقيقي، تقدر تدوس وتشوف بنفسك.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://wa.me/201558288143">كلّمنا على واتساب</a>
+      <a class="btn btn-ghost" href="tel:+201558288143">اتصال</a>
+    </div>
+  </div>
+
+  <section id="who">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>مين إحنا</h2>
+        <p>اتنين، كل واحد بيعمل حاجة، والشغل بيطلع باسمنا الاتنين.</p>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <span class="role">تصميم وتطوير</span>
+          <h3>محمود أشرف</h3>
+          <p>بصمم وأبرمج الموقع من الفكرة لحد اللينك اللي شغال، وأسلّمه جاهز على الموبايل.</p>
+          <a class="link" href="https://mahmoud11ashraf22-code.github.io/">شوف البورتفوليو الشخصي</a>
+        </div>
+        <div class="card slot">
+          <span class="role">مكان محجوز</span>
+          <h3>الشريك</h3>
+          <p>اسم الشريك وشغله بيتحطوا هنا أول ما يوصلوا.</p>
+          <p class="hint">الخانة دي فاضية عن قصد — مفيش حاجة بتتحط على الموقع غير وهي حقيقية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>شغلنا</h2>
+        <p>ستة مشاريع شغالة دلوقتي على لينك حقيقي، دوس على أي واحد يفتح.</p>
+      </div>
+      <div class="work">
+
+        <a class="proj" href="https://mahmoud11ashraf22-code.github.io/Mahmoud-study/">
+          <div class="proj-top"><h3>MAHMOUD STUDY</h3><span class="tag">منصة تعليمية</span></div>
+          <p>منصة مذاكرة وامتحانات للطلاب: تصحيح فوري وشرح لكل سؤال، نقاط ومسابقات، ومدرّس ذكي.</p>
+          <span class="open">افتح المشروع ←</span>
+        </a>
+
+        <a class="proj" href="https://doroosi.mahmoud11ashraf2.workers.dev">
+          <div class="proj-top"><h3>دروسي</h3><span class="tag">كورسات</span></div>
+          <p>منصة كورسات فيديو مجانية، الدروس مرتبة حسب الصف والمادة، وتفتح من الموبايل على طول.</p>
+          <span class="open">افتح المشروع ←</span>
+        </a>
+
+        <a class="proj" href="https://saadaa-quran.mahmoud11ashraf2.workers.dev">
+          <div class="proj-top"><h3>سعداء بالقرآن</h3><span class="tag">تحفيظ</span></div>
+          <p>منصة حلقة تحفيظ: تسميع وتقييم للطالب، ومتابعة كاملة للمديرة من لوحة واحدة.</p>
+          <span class="open">افتح المشروع ←</span>
+        </a>
+
+        <a class="proj" href="https://mahmoud11ashraf22-code.github.io/daleel-asyut/">
+          <div class="proj-top"><h3>دليل أسيوط</h3><span class="tag">دليل خدمات</span></div>
+          <p>دليل خدمات للمحافظة: سباك، كهربائي، نقل، ومحامي، بأرقام تتصل بيها من غير وسيط.</p>
+          <span class="open">افتح المشروع ←</span>
+        </a>
+
+        <a class="proj" href="https://mahmoud11ashraf22-code.github.io/Mahmoud-study/bookly.html">
+          <div class="proj-top"><h3>BOOKLY</h3><span class="tag">نظام حجز</span></div>
+          <p>نظام حجز مواعيد لصالونات وعيادات، العميل يحجز من موبايله وصاحب المكان يشوف يومه.</p>
+          <span class="open">افتح المشروع ←</span>
+        </a>
+
+        <a class="proj" href="https://mahmoud11ashraf22-code.github.io/mahmoud-ai/">
+          <div class="proj-top"><h3>MAHMOUD AI</h3><span class="tag">أداة ذكاء اصطناعي</span></div>
+          <p>شات ذكاء اصطناعي مجاني على الويب وعلى تليجرام، بيفتح ويكلّمك من غير حساب.</p>
+          <span class="open">افتح المشروع ←</span>
+        </a>
+
+        <div class="card slot">
+          <span class="role">مكان محجوز</span>
+          <h3>شغل الشريك</h3>
+          <p>أول شغل للشريك بيتحط هنا.</p>
+          <p class="hint">مش هنحط حاجة نعملها في صور شكلها شغل. اللي هنا كله بيشتغل فعلاً.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <h2>كلّمنا</h2>
+        <p class="sub">رقمين، والاتنين بيوصلوا. اختار اللي يريحك.</p>
+
+        <div class="person">
+          <div>
+            <span class="who">محمود أشرف</span>
+            <span class="num"><a href="tel:+201558288143">0155 828 8143</a></span>
+          </div>
+          <div class="actions">
+            <a class="mini wa" href="https://wa.me/201558288143">واتساب</a>
+            <a class="mini" href="tel:+201558288143">اتصال</a>
+          </div>
+        </div>
+
+        <div class="person">
+          <div>
+            <span class="who">الشريك</span>
+            <span class="num"><a href="tel:+201107037428">0110 703 7428</a></span>
+          </div>
+          <div class="actions">
+            <a class="mini wa" href="https://wa.me/201107037428">واتساب</a>
+            <a class="mini" href="tel:+201107037428">اتصال</a>
+          </div>
+        </div>
+
+        <p class="note">لو عندك فكرة موقع أو منصة وعايز تعرف تتكلف كام وتاخد وقت قد إيه، كلّمنا وقول لنا الفكرة بالبساطة.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="fun">الموقع ده إحنا الاتنين عملناه بإيدينا، فلو شفت غلطة مطبعية اعرف إنها مسؤولية مشتركة 😂</div>
+      <div class="copy">
+        <span>منظومة الإبداع · ٢٠٢٦</span>
+        <span>مصر</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
