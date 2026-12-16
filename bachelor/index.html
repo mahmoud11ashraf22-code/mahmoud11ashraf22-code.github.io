@@ -2157,6 +2157,19 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
           papers: E.buildPapers(ctx),
           site: E.buildSite(ctx)
         };
+        /* stored asset: prefer the fixed paper and its authored deck when the topic carries them */
+        if(picked.topic.doc){
+          const d = picked.topic.doc, bl = [];
+          (d.sections || []).forEach((s, si) => { bl.push({t:'h2', x:s.h, id:'s'+si, w:wc(s.h)}); (s.paras || []).forEach(pp => bl.push({t:'p', x:pp.t, w:wc(pp.t)})); });
+          const sheets = []; for(let i = 0; i < bl.length; i += 4) sheets.push(bl.slice(i, i+4));
+          const toc = []; sheets.forEach((sh, si) => sh.forEach(x => { if(x.t === 'h2' && x.id) toc.push({id:x.id, title:x.x, page:si+3}); }));
+          if(sheets.length) state.project.research = {sheets:sheets, toc:toc, totalPages:sheets.length+2};
+        }
+        if(picked.topic.deck && picked.topic.deck.length){
+          state.project.slides = picked.topic.deck.map(s => s.kind === 'cover'
+            ? {kind:'cover', kick:'مشروع بحثي', title:s.title, sub:(picked.topic.doc && picked.topic.doc.subject) || '', who:''}
+            : {kick:'', title:s.title, bullets:(s.lines || []).slice()});
+        }
         try{ localStorage.setItem(KEY, JSON.stringify({subjectId: state.subjectId, topicId: state.topicId, form: state.form})); }catch(e){}
         renderResult();
       }catch(err){
@@ -2588,4 +2601,4 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
 
 </script>
 </body>
-      </html>
+                                                                </html>
