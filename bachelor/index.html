@@ -2161,7 +2161,13 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
         if(picked.topic.doc){
           const d = picked.topic.doc, bl = [];
           (d.sections || []).forEach((s, si) => { bl.push({t:'h2', x:s.h, id:'s'+si, w:E.wc(s.h)}); (s.paras || []).forEach(pp => bl.push({t:'p', x:pp.t, w:E.wc(pp.t)})); });
-          const sheets = []; for(let i = 0; i < bl.length; i += 4) sheets.push(bl.slice(i, i+4));
+          const sheets = []; let cur = [], curW = 0;
+          bl.forEach(b => {
+            const isH = b.t === 'h2';
+            if(cur.length && (curW + b.w > 250 || (isH && curW >= 200))){ sheets.push(cur); cur = []; curW = 0; }
+            cur.push(b); curW += b.w;
+          });
+          if(cur.length) sheets.push(cur);
           const toc = []; sheets.forEach((sh, si) => sh.forEach(x => { if(x.t === 'h2' && x.id) toc.push({id:x.id, title:x.x, page:si+3}); }));
           if(sheets.length) state.project.research = {sheets:sheets, toc:toc, totalPages:sheets.length+2};
         }
