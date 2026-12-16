@@ -2176,6 +2176,21 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
             ? {kind:'cover', kick:'مشروع بحثي', title:s.title, sub:(picked.topic.doc && picked.topic.doc.subject) || '', who:''}
             : {kick:'', title:s.title, bullets:(s.lines || []).slice()});
         }
+        /* direction follows the paper's language: Latin papers render LTR and left-aligned */
+        if(picked.topic.doc){
+          const _d = picked.topic.doc;
+          const _sample = String(_d.title || '') + ' ' + String(_d.abstract || '');
+          const _ar = (_sample.match(/[\u0600-\u06FF]/g) || []).length;
+          const _la = (_sample.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+          if(_la > _ar){
+            setTimeout(() => {
+              const _res = document.getElementById('screen-result');
+              if(!_res) return;
+              _res.querySelectorAll('.sheet, .slide').forEach(el => el.setAttribute('dir', 'ltr'));
+              _res.querySelectorAll('.sheet:not(.cover-sheet) h1, .sheet:not(.cover-sheet) h2, .sheet:not(.cover-sheet) h3, .sheet:not(.cover-sheet) p, .sheet:not(.cover-sheet) li, .sheet:not(.cover-sheet) td, .sheet:not(.cover-sheet) th').forEach(el => { el.style.textAlign = 'left'; });
+            }, 150);
+          }
+        }
         try{ localStorage.setItem(KEY, JSON.stringify({subjectId: state.subjectId, topicId: state.topicId, form: state.form})); }catch(e){}
         renderResult();
       }catch(err){
