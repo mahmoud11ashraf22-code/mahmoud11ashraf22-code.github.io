@@ -678,12 +678,12 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     <div class="lock-box">
       <span class="eyebrow">افتح البحث</span>
       <h1 id="lockHead">افتح <span class="gold">البحث كامل</span></h1>
-      <p class="lead" id="lockLead">البحث ده مقفول على حسابك. حوّل المبلغ فودافون كاش، ابعت رقم العملية، ويتفتح على حسابك لوحده.</p>
+      <p class="lead" id="lockLead">كل البحوث مفتوحة على حسابك — مفيش دفع.</p>
       <p class="lock-topic" id="lockTopic" hidden></p>
 
       <div class="pay-price">
-        <div><small>البحث الواحد</small><b id="payPriceSingle">٣٠ جنيه</b></div>
-        <div class="bundle"><small>الباقة</small><b id="payBundleText">٤ بحوث بـ ١٠٠ جنيه</b></div>
+        <div><small>الحالة</small><b id="payPriceSingle">مجاني</b></div>
+        <div class="bundle"><small>البحوث</small><b id="payBundleText">كل البحوث مفتوحة</b></div>
       </div>
 
       <div class="pay-steps">
@@ -703,7 +703,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       </form>
       <p class="lock-err" id="orderErr" role="alert" hidden></p>
       <div class="pay-done" id="orderDone" hidden></div>
-      <button class="btn ghost full" id="bundleBtn" type="button" style="margin-bottom:8px">اشتري باقة ٤ بحوث بـ ١٠٠ جنيه</button>
+      <button class="btn ghost full" id="bundleBtn" type="button" style="margin-bottom:8px" hidden>كل البحوث مفتوحة</button>
       <button class="btn ghost" id="lockBack" type="button">رجوع للمواضيع</button>
       <p class="lock-foot">الفتح على حسابك برقم تليفونك — تقدر تفتح البحث من أي موبايل بعد كده. مش محتاج كود.</p>
     </div>
@@ -864,8 +864,8 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
         <p class="hint">بنوزّع المحتوى والملاحق على عدد الصفحات اللي تختاره، والتوزيع النهائي بيظهر في صفحة المحتويات.</p>
       </div>
 
-      <p class="paynow" id="formPrice">سعر البحث <b>٣٠ جنيه</b> · ٤ بحوث بـ <b>١٠٠ جنيه</b> — الدفع بعد الضغط على الزرار</p>
-      <button class="btn primary big full" id="generateBtn" type="submit">كمّل للدفع وافتح البحث</button>
+      <p class="paynow" id="formPrice">كل البحوث مفتوحة على حسابك — مفيش دفع</p>
+      <button class="btn primary big full" id="generateBtn" type="submit">افتح البحث</button>
     </form>
   </section>
 
@@ -1533,17 +1533,17 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
 
   function paintPricePill(){
     const el = $('#pricePill');
-    if(el) el.innerHTML = '<b>' + money(PRICES.single) + '</b> للبحث · <b>' + an(PRICES.count) + ' بحوث بـ' + an(PRICES.bundle) + '</b>';
+    if(el) el.innerHTML = '<b>مجاني</b> · كل البحوث مفتوحة';
   }
   function paintPrices(){
     const a = $('#payPriceSingle'), b = $('#payBundleText'), amt = $('#ordAmount');
-    if(a) a.textContent = money(PRICES.single);
-    if(b) b.textContent = an(PRICES.count) + ' بحوث بـ ' + money(PRICES.bundle);
+    if(a) a.textContent = 'مجاني';
+    if(b) b.textContent = 'كل البحوث مفتوحة';
     if(amt && !amt.value) amt.placeholder = String(PRICES.single);
     const fp = $('#formPrice');
-    if(fp) fp.innerHTML = 'سعر البحث <b>' + money(PRICES.single) + '</b> · ' + an(PRICES.count) + ' بحوث بـ <b>' + money(PRICES.bundle) + '</b>';
+    if(fp) fp.innerHTML = 'كل البحوث مفتوحة على حسابك — مفيش دفع';
     const bb = $('#bundleBtn');
-    if(bb) bb.textContent = 'اشتري باقة ' + an(PRICES.count) + ' بحوث بـ ' + money(PRICES.bundle);
+    if(bb){ bb.textContent = 'كل البحوث مفتوحة'; bb.hidden = true; }
     paintPricePill();
   }
 
@@ -2034,7 +2034,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
           (badgeOf(s) ? '<span class="tag off">' + esc(badgeOf(s)) + '</span>' : '') +
           (t.n_angles ? '<span class="tag off">' + an(t.n_angles) + ' زوايا</span>' : '') +
           (t.qsrc === 'platform' ? '<span class="tag off">أسئلة المنصة</span>' : '') +
-          '<span class="pick">' + (open ? '✓ مفتوح على حسابك' : (ME ? '🔒 ' + money(PRICES.single) : '🔒 مقفول')) + '</span></span>' +
+          '<span class="pick">' + (open ? '✓ مفتوح على حسابك' : '🔒 مقفول') + '</span></span>' +
       '</button>';
     }).join('');
     const note = $('#topicNote');
