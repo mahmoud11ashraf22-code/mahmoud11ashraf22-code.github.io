@@ -686,18 +686,18 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
         <div class="bundle"><small>البحوث</small><b id="payBundleText">كل البحوث مفتوحة</b></div>
       </div>
 
-      <div class="pay-steps">
+      <div class="pay-steps" hidden>
         <b>١) حوّل المبلغ على <span style="color:#e8412f">فودافون كاش</span></b>
         <div class="pay-num"><span>٠١٥٥٨٢٨٨١٤٣</span><button class="pay-copy" id="payCopyBtn" type="button">نسخ الرقم</button></div>
         <small>الرقم باللاتيني: <b dir="ltr" style="letter-spacing:.5px">01558288143</b></small>
         <small>بعد التحويل هتوصلك رسالة فيها رقم العملية — اكتبه في الخانة تحت.</small>
       </div>
 
-      <form id="orderForm" class="pay-form" novalidate>
+      <form id="orderForm" class="pay-form" novalidate hidden>
         <div class="pay-who"><small>هيتفتح على حساب</small><b id="ordWho">—</b></div>
         <label>المدرسة<input id="ordSchool" type="text" placeholder="مثال: مدرسة أسيوط الثانوية"></label>
         <label>رقم عملية التحويل<input id="ordTransfer" type="text" dir="ltr" autocomplete="off" placeholder="الرقم اللي في رسالة فودافون كاش"></label>
-        <label>المبلغ اللي حوّلته<input id="ordAmount" type="tel" dir="ltr" inputmode="numeric" placeholder="30"></label>
+        <label>المبلغ اللي حوّلته<input id="ordAmount" type="tel" dir="ltr" inputmode="numeric" placeholder="—"></label>
         <label>ملاحظة (اختياري)<input id="ordNote" type="text" placeholder="أي حاجة تحب تقولها"></label>
         <button class="btn primary big" id="orderBtn" type="submit">إرسال الطلب</button>
       </form>
@@ -713,7 +713,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     <div class="auth-box">
       <span class="eyebrow">حسابك على BAC HERO</span>
       <h1>ادخل بـ<span class="gold">رقمك</span></h1>
-      <p class="lead">الحساب بيربط البحوث اللي دفعتها برقم تليفونك، وتفتحها من أي موبايل أو متصفح بعد كده.</p>
+      <p class="lead">الحساب بيحفظ بحوثك على رقم تليفونك، وتفتحها من أي موبايل أو متصفح بعد كده.</p>
       <div class="auth-tabs">
         <button class="chip on" data-auth="login" type="button">دخول</button>
         <button class="chip" data-auth="signup" type="button">حساب جديد</button>
@@ -821,7 +821,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   <section class="screen" id="screen-form">
     <div class="screen-head">
       <button class="back" id="backTopics" type="button" aria-label="رجوع">→</button>
-      <div><small class="kicker">الخطوة ٣ من ٣ — آخر خطوة</small><h2>بياناتك والدفع</h2></div>
+      <div><small class="kicker">الخطوة ٣ من ٣ — آخر خطوة</small><h2>بياناتك</h2></div>
     </div>
     <div class="picked" id="formPicked"></div>
     <form id="projectForm" autocomplete="off">
@@ -1587,7 +1587,6 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     const found = topic(topicId);
     if(!found) return Promise.resolve(null);
     if(found.topic.__full) return Promise.resolve(found);
-    if(!isEntitled(topicId)) return Promise.resolve(found);
     return apiFetch('/api/research/' + encodeURIComponent(topicId)).then(r => {
       if(!r || !r.ok) return found;
       const t = r.topic;
@@ -2039,8 +2038,8 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     }).join('');
     const note = $('#topicNote');
     if(note) note.textContent = badgeOf(s)
-      ? 'عناوين وأسئلة المادة دي من ' + badgeOf(s).replace('من ', '') + ' بالترتيب. البحث الكامل بيتفتح بعد الدفع.'
-      : 'كل بحث جاهز كامل: بحث + أوراق طلاب + عرض تقديمي. اللي مقفول بيفتح بعد الدفع.';
+      ? 'عناوين وأسئلة المادة دي من ' + badgeOf(s).replace('من ', '') + ' بالترتيب. البحث الكامل بيفتح على طول على حسابك.'
+      : 'كل بحث جاهز كامل: بحث + أوراق طلاب + عرض تقديمي، وكل البحوث مفتوحة على حسابك.';
     const picked = state.topicId && topic(state.topicId);
     $('#pickedTopic').textContent = picked ? picked.topic.title : 'لسه مختارتش';
     $('#toFormBtn').disabled = !picked;
@@ -2093,8 +2092,8 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     const head = $('#lockHead'), lead = $('#lockLead'), lt = $('#lockTopic'), who = $('#ordWho');
     if(head) head.innerHTML = bundle ? 'افتح <span class="gold">باقة بحوث</span>' : 'افتح <span class="gold">البحث كامل</span>';
     if(lead) lead.textContent = bundle
-      ? 'حوّل سعر الباقة فودافون كاش، وابعت رقم العملية. لما نأكدها هيبقى معاك ' + an(PRICES.count) + ' فتحات تختار بيهم أي بحوث تحب.'
-      : 'البحث ده مقفول على حسابك. حوّل المبلغ فودافون كاش، ابعت رقم العملية، ويتفتح على حسابك لوحده.';
+      ? 'كل البحوث مفتوحة على حسابك — اختار اللي تحبه.'
+      : 'كل البحوث مفتوحة على حسابك — مفيش دفع.';
     if(lt){
       if(bundle){ lt.textContent = 'هتفتح: أي ' + an(PRICES.count) + ' بحوث تختارهم بعد التفعيل'; lt.hidden = false; }
       else if(picked){ lt.textContent = 'هتفتح: ' + picked.topic.title + ' — ' + picked.subject.name; lt.hidden = false; }
@@ -2120,7 +2119,6 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     if(!picked) return;
     collectForm();
     if(!ME){ state.pending = true; showAuth('login'); return; }
-    if(!isEntitled(state.topicId)){ state.pending = true; showPaywall('single'); return; }
     if(!picked.topic.__full){
       show('screen-loading');
       const lt0 = $('#loadTitle'), lm0 = $('#loadMsg');
