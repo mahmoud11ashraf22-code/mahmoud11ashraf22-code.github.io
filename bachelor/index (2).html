@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<title>مشروعي البحثي — BAC HERO</title>
+<meta name="description" content="منصة توليد المشروعات البحثية للصف الثاني الثانوي — البكالوريا المصرية: بحث كامل بعدد صفحات تختاره، ورقتان لكل طالب، عرض تقديمي 15 شريحة، ونسخة PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --bg:#07090d;
+  --bg2:#0b0f15;
+  --card:rgba(255,255,255,.035);
+  --card2:rgba(255,255,255,.055);
+  --line:rgba(214,178,94,.20);
+  --line2:rgba(255,255,255,.08);
+  --gold:#d9b45b;
+  --gold2:#f3dca0;
+  --ink:#f4efe4;
+  --muted:#a79f8f;
+  --green:#3fb98a;
+  --danger:#e0664f;
+  --radius:20px;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(217,180,91,.14), transparent 60%),
+    radial-gradient(900px 700px at 10% 0%, rgba(90,120,255,.10), transparent 65%),
+    linear-gradient(180deg,#07090d 0%,#080b11 40%,#06080c 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:26px 26px;opacity:.5;
+  mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 75%);
+}
+img{max-width:100%}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:800;letter-spacing:-.2px}
+p{margin:0 0 10px}
+a{color:var(--gold2)}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;
+  background:linear-gradient(180deg,rgba(7,9,13,.96),rgba(7,9,13,.75));
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line2);
+}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:inherit}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#f3dca0,#c79b3d);
+  color:#1a1205;font-weight:900;font-size:20px;
+  box-shadow:0 6px 18px rgba(217,180,91,.35);
+}
+.brand-text{display:flex;flex-direction:column;text-align:right;line-height:1.15}
+.brand-text b{font-size:13px;letter-spacing:1.6px;color:var(--gold2)}
+.brand-text small{font-size:11px;color:var(--muted)}
+.pill{
+  font-size:11.5px;color:var(--gold2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 11px;
+  background:rgba(217,180,91,.07);white-space:nowrap;
+}
+@media(max-width:430px){.hide-sm{display:none}}
+
+/* ---------- layout ---------- */
+#main{max-width:760px;margin:0 auto;padding:18px 16px 120px}
+#main:has(.screen.wide.active){max-width:1000px}
+.screen{display:none}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.gold{color:var(--gold2)}
+.eyebrow,.kicker{
+  display:inline-block;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 12px;
+  background:rgba(217,180,91,.06);margin-bottom:14px;
+}
+.kicker{border:0;background:none;padding:0;letter-spacing:1px;font-size:11px;margin-bottom:2px}
+
+/* ---------- hero ---------- */
+.hero{padding:22px 0 10px}
+.hero h1{font-size:clamp(30px,7.6vw,50px);font-weight:900;line-height:1.22}
+.hero .lead{color:#cfc7b6;font-size:15.5px;margin-top:14px;max-width:60ch}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.resume{
+  margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px;
+  background:linear-gradient(180deg,rgba(217,180,91,.10),rgba(217,180,91,.03));
+}
+.resume-txt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.resume-txt small{font-size:11px;color:var(--gold)}
+.resume-txt b{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- buttons ---------- */
+.btn{
+  border-radius:14px;border:1px solid var(--line2);
+  background:var(--card2);color:var(--ink);
+  padding:11px 18px;font-weight:700;font-size:14px;
+  transition:transform .12s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{
+  background:linear-gradient(160deg,#f3dca0,#c99c3c);
+  color:#1b1304;border:0;box-shadow:0 12px 28px rgba(217,180,91,.28);
+}
+.btn.primary:disabled{opacity:.45;box-shadow:none}
+.btn.big{padding:15px 26px;font-size:15.5px;border-radius:16px}
+.btn.full{width:100%;margin-top:6px}
+.btn.mini{padding:7px 13px;font-size:12.5px;border-radius:11px}
+.btn.goldline{border-color:var(--line);color:var(--gold2);background:rgba(217,180,91,.08)}
+.btn.ghost{background:rgba(255,255,255,.02)}
+
+/* ---------- features / steps ---------- */
+.features{display:grid;gap:10px;margin-top:26px}
+@media(min-width:620px){.features{grid-template-columns:1fr 1fr}}
+.feature{
+  border:1px solid var(--line2);border-radius:18px;padding:14px 15px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+}
+.feature .fi{display:block;width:30px;height:30px;margin-bottom:8px;color:var(--gold)}.feature .fi svg{width:26px;height:26px}
+.feature b{display:block;font-size:14.5px;color:var(--gold2)}
+.feature small{display:block;color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:4px}
+.steps{margin-top:32px}
+.sec-title{font-size:19px;margin-bottom:14px}
+.step-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step-list li{
+  display:flex;gap:12px;align-items:flex-start;
+  border:1px solid var(--line2);border-radius:16px;padding:13px 15px;background:var(--card);
+}
+.step-list .n{
+  flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(217,180,91,.14);color:var(--gold2);font-weight:800;font-size:14px;
+}
+.step-list b{display:block;font-size:14px}
+.step-list small{color:var(--muted);font-size:12.5px}
+.syscard{margin-top:30px;border:1px solid var(--line2);border-radius:20px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.sys-grid{display:grid;gap:10px}
+@media(min-width:620px){.sys-grid{grid-template-columns:1fr 1fr}}
+.sys-item{border:1px solid var(--line2);border-radius:14px;padding:11px 13px;background:rgba(0,0,0,.18)}
+.sys-item b{display:block;font-size:13.5px;color:var(--gold2);margin-bottom:3px}
+.sys-item small{display:block;font-size:12px;color:var(--muted);line-height:1.75}
+.syscard .hint{margin-top:12px}
+.tracknote{font-size:11.5px;color:#8b8477;line-height:1.8;margin:0 0 12px}
+.fineprint{margin-top:26px;font-size:12px;color:#8b8477;line-height:1.8}
+
+/* ---------- screen head ---------- */
+.screen-head{display:flex;gap:12px;align-items:flex-start;margin:6px 0 18px}
+.screen-head h2{font-size:22px}
+.back{
+  flex:0 0 40px;height:40px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:17px;
+}
+.back:hover{background:var(--card2)}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 6px 12px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.chips.tight{-webkit-mask-image:none;mask-image:none;padding:2px 0 8px}
+.chips::-webkit-scrollbar{display:none}
+.chips.tight{flex-wrap:wrap;overflow:visible}
+.chip{
+  white-space:nowrap;border:1px solid var(--line2);background:var(--card);
+  color:#d8d2c4;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;
+  transition:all .18s ease;
+}
+.chip.on{
+  background:linear-gradient(160deg,rgba(243,220,160,.95),rgba(201,156,60,.95));
+  color:#1b1304;border-color:transparent;box-shadow:0 8px 20px rgba(217,180,91,.25);
+}
+.chip small{opacity:.6;font-size:11px;margin-inline-start:5px}
+.chip .ic{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:rgba(217,180,91,.18);color:var(--gold2);font-size:11px;font-weight:800;margin-inline-end:6px;vertical-align:middle}
+.chip.on .ic{background:rgba(27,19,4,.16);color:#1b1304}
+
+/* ---------- topic grid ---------- */
+.topic-grid{display:grid;gap:11px}
+@media(min-width:660px){.topic-grid{grid-template-columns:1fr 1fr}}
+.topic{
+  text-align:right;border:1px solid var(--line2);border-radius:18px;padding:15px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  color:inherit;display:flex;flex-direction:column;gap:7px;
+  transition:border-color .2s ease,transform .15s ease,background .2s ease;
+}
+.topic:hover{border-color:var(--line);transform:translateY(-1px)}
+.topic.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(217,180,91,.14),rgba(217,180,91,.03))}
+.topic .tt{font-size:15px;font-weight:700;line-height:1.5}
+.topic .ts{font-size:12.5px;color:var(--muted);line-height:1.7}
+.topic .tfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.topic .tag{font-size:11px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.topic .pick{font-size:11.5px;color:var(--gold2);opacity:0;transition:opacity .2s}
+.topic.on .pick{opacity:1}
+
+/* ---------- sticky bar ---------- */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:35;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(7,9,13,.86),rgba(7,9,13,.99));
+  border-top:1px solid var(--line2);backdrop-filter:blur(14px);
+}
+.sticky-info{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.sticky-info small{font-size:10.5px;color:var(--gold);letter-spacing:.5px}
+.sticky-info b{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:56vw}
+
+/* ---------- form ---------- */
+.picked{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;
+  background:linear-gradient(180deg,rgba(217,180,91,.10),rgba(217,180,91,.02));
+}
+.picked small{font-size:11px;color:var(--gold);letter-spacing:.5px}
+.picked b{font-size:13.5px;font-weight:700}
+.card{
+  border:1px solid var(--line2);border-radius:var(--radius);padding:16px;margin-bottom:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.card-head b{font-size:15px;color:var(--gold2)}
+.card-head small{font-size:11.5px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field>span{font-size:12.5px;color:#c8c1b2;font-weight:600}
+.field>span i{color:var(--muted);font-style:normal;font-size:11px}
+.field input{
+  width:100%;padding:12px 14px;border-radius:13px;color:var(--ink);
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.10);
+  font-size:14.5px;outline:none;transition:border-color .18s ease,background .18s ease;
+}
+.field input::placeholder{color:#6d675c;font-size:13px}
+.field input:focus{border-color:var(--gold);background:rgba(0,0,0,.5)}
+.field input[type=date]{color-scheme:dark}
+.two{display:grid;gap:10px}
+@media(min-width:520px){.two{grid-template-columns:1fr 1fr}}
+.hint{font-size:11.5px;color:#8b8477;line-height:1.8;margin:4px 0 0}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--card2);color:var(--ink);font-size:19px;line-height:1;font-weight:700;
+}
+.stepper output{font-size:19px;font-weight:800;color:var(--gold2);min-width:26px;text-align:center}
+.names{display:grid;gap:9px;margin-top:6px}
+.names label{display:flex;flex-direction:column;gap:5px}
+.names span{font-size:11.5px;color:#b7b0a2}
+
+/* ---------- loading ---------- */
+.loader{padding:70px 10px;text-align:center}
+.ring{
+  width:84px;height:84px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;
+  border:2px solid rgba(217,180,91,.18);border-top-color:var(--gold);
+  animation:spin 1.1s linear infinite;
+}
+.ring span{font-size:26px;font-weight:900;color:var(--gold2);animation:spin 1.1s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader h3{font-size:19px}
+.loader p{color:var(--muted);font-size:13px;margin-top:6px}
+.bar{width:min(320px,80%);height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin:20px auto 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c99c3c,#f3dca0);transition:width .3s ease}
+
+/* ---------- result ---------- */
+.result-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
+.result-head h2{font-size:clamp(19px,4.6vw,25px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.meta span{font-size:11px;color:#cfc7b6;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;background:var(--card)}
+.tabs{
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid var(--line2);margin-bottom:16px;padding-bottom:8px;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  white-space:nowrap;border:1px solid transparent;background:none;color:var(--muted);
+  padding:8px 14px;border-radius:12px;font-size:13px;font-weight:700;
+}
+.tab.on{color:#1b1304;background:linear-gradient(160deg,#f3dca0,#c99c3c);box-shadow:0 8px 20px rgba(217,180,91,.2)}
+.panel{display:none}
+.panel.active{display:block}
+.actionbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:35;display:flex;gap:8px;
+  padding:11px 14px calc(11px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(7,9,13,.86),rgba(7,9,13,.99));
+  border-top:1px solid var(--line2);backdrop-filter:blur(14px);
+}
+.actionbar .btn{flex:1;padding:11px 5px;font-size:12.5px;border-radius:12px;white-space:nowrap}
+
+/* ---------- sheets (research pages) ---------- */
+.sheets{display:grid;gap:14px}
+.sheet{
+  background:#fdfbf6;color:#16130d;border-radius:6px;
+  padding:34px 26px;font-size:13.2px;line-height:2;position:relative;
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+  min-height:520px;
+}
+.sheet h2{font-size:17px;color:#1c1608;margin:0 0 10px;font-weight:800}
+.sheet h3{font-size:14.5px;margin:14px 0 6px;font-weight:800;color:#2a2110}
+.sheet p{text-align:justify;margin:0 0 9px}
+.sheet ul,.sheet ol{margin:0 0 10px;padding-inline-start:20px}
+.sheet li{margin-bottom:5px}
+.sheet .page-no{
+  position:absolute;bottom:12px;left:0;right:0;text-align:center;
+  font-size:11px;color:#9a9282;
+}
+.sheet .head-line{
+  display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:#9a9282;
+  border-bottom:1px solid #e6dfd0;padding-bottom:8px;margin-bottom:16px;
+}
+.cover-sheet{display:flex;flex-direction:column;justify-content:center;gap:26px;min-height:640px;text-align:center}
+.cover-sheet .frame{border:1px solid #e6dfd0;border-radius:14px;padding:26px 18px;background:linear-gradient(180deg,#fffdf8,#faf5e9)}
+.cover-sheet .gov{font-size:12.5px;line-height:1.9;color:#3a3121}
+.cover-sheet .crest{
+  width:64px;height:64px;margin:0 auto;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#1d1608,#3a2c10);color:#f3dca0;font-size:26px;font-weight:900;
+}
+.cover-sheet .ttl{font-size:22px;font-weight:900;line-height:1.5;margin:10px 0 4px;color:#1b1508}
+.cover-sheet .sub{font-size:12.5px;color:#6b6355}
+.cover-sheet .who{font-size:13px;line-height:2.1;color:#241c0d;border:1px solid #e6dfd0;border-radius:12px;padding:14px 16px;background:#fbf7ee;text-align:right;max-width:92%;margin:0 auto}
+.cover-sheet .who div{padding:2px 0}
+.cover-sheet .who b{color:#6b5313}
+.cover-sheet .who b{font-weight:700}
+.cover-sheet .rule{width:70px;height:3px;background:#c99c3c;border-radius:9px;margin:14px auto}
+.cover-sheet .year{font-size:12px;color:#8b8375;letter-spacing:1px}
+.sheet table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 12px}
+.sheet th,.sheet td{border:1px solid #e2dac9;padding:7px 9px;text-align:right;vertical-align:top}
+.sheet th{background:#f4efe2;font-weight:700}
+.toc-list{list-style:none;padding:0;margin:0}
+.toc-list li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #ddd4c1;padding:7px 0;font-size:12.6px}
+.toc-list li b{font-weight:600}
+.quote-box{border-inline-start:3px solid #c99c3c;background:#f7f2e6;padding:10px 14px;margin:10px 0;font-size:12.6px}
+
+/* ---------- papers ---------- */
+.papers{display:grid;gap:16px}
+.paper{
+  background:#fdfbf6;color:#16130d;border-radius:6px;padding:28px 24px;
+  box-shadow:0 18px 44px rgba(0,0,0,.4);font-size:13px;line-height:2;
+}
+.paper h3{font-size:16px;margin:0 0 4px;color:#1b1508}
+.paper .p-sub{font-size:11.5px;color:#8b8375;margin-bottom:14px}
+.paper .p-name{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-bottom:1px solid #e6dfd0;padding-bottom:8px;margin-bottom:14px;color:#4a4234}
+.paper p{text-align:justify}
+.paper ol{padding-inline-start:20px}
+.paper .sign{margin-top:22px;font-size:11.5px;color:#6b6355;display:flex;justify-content:space-between}
+.paper-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.paper-head b{font-size:13px;color:var(--gold2)}
+
+/* ---------- slides ---------- */
+.slides-wrap{display:grid;gap:12px}
+.deck-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+.slide{
+  aspect-ratio:16/9;border-radius:16px;overflow:hidden;position:relative;
+  background:
+    radial-gradient(600px 300px at 90% -20%, rgba(217,180,91,.22), transparent 60%),
+    linear-gradient(160deg,#0d1017,#080a0e);
+  border:1px solid rgba(217,180,91,.22);
+  padding:clamp(16px,3.6vw,34px);display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+.slide .s-kick{font-size:clamp(9px,1.3vw,11px);letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.slide h3{font-size:clamp(16px,3.2vw,27px);margin:6px 0 12px;color:#fbf6ea;line-height:1.35}
+.slide ul{margin:0;padding-inline-start:clamp(14px,2.2vw,20px);display:grid;gap:clamp(5px,1vw,9px)}
+.slide li{font-size:clamp(11px,1.75vw,15.5px);line-height:1.75;color:#d8d2c4}
+.slide li::marker{color:var(--gold)}
+.slide .s-foot{position:absolute;bottom:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:10px;color:#7d766a}
+.slide.cover{justify-content:center;text-align:center;align-items:center}
+.slide.cover h3{font-size:clamp(19px,4vw,34px)}
+.slide.cover .s-sub{font-size:clamp(11px,1.7vw,14px);color:#b9b2a3;margin-top:6px}
+.slide.cover .s-who{font-size:clamp(10px,1.5vw,12.5px);color:#8f887a;margin-top:14px;line-height:1.9}
+.slide-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;flex:1}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.16);border:0;padding:0}
+.dot.on{background:var(--gold);box-shadow:0 0 0 3px rgba(217,180,91,.18)}
+.slide-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:6px}
+.thumb{
+  border:1px solid var(--line2);background:var(--card);border-radius:8px;color:#c9c2b4;
+  font-size:10.5px;padding:7px 4px;text-align:center;line-height:1.35;
+}
+.thumb.on{border-color:var(--gold);color:var(--gold2);background:rgba(217,180,91,.12)}
+
+/* ---------- site tab ---------- */
+.site-card{
+  border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:var(--card);
+}
+.site-nav{display:flex;gap:6px;overflow-x:auto;padding:10px;border-bottom:1px solid var(--line2);scrollbar-width:none}
+.site-nav::-webkit-scrollbar{display:none}
+.site-body{padding:18px 16px}
+.site-body h3{font-size:18px;margin-bottom:10px;color:var(--gold2)}
+.site-body p{color:#d5cfc2;font-size:13.5px;text-align:justify}
+.site-body ul{padding-inline-start:18px;color:#d5cfc2;font-size:13px}
+.site-hero{
+  border-radius:14px;padding:22px 16px;margin-bottom:14px;text-align:center;
+  background:radial-gradient(500px 240px at 80% -30%,rgba(217,180,91,.25),transparent 65%),linear-gradient(160deg,#10141b,#0a0d12);
+  border:1px solid var(--line);
+}
+.site-hero b{display:block;font-size:17px;color:#fbf6ea;margin-bottom:6px}
+.site-hero small{color:#a79f8f;font-size:11.5px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;bottom:78px;left:50%;transform:translate(-50%,20px);
+  background:#1c2128;color:#f2ece1;border:1px solid var(--line);
+  padding:11px 20px;border-radius:14px;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transition:all .25s ease;z-index:80;max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff!important;color:#000}
+  body::before,body::after{display:none}
+  .topbar,.tabs,.actionbar,.sticky-bar,.slide-nav,.slide-thumbs,.result-head,.deck-top,.toast,.site-nav{display:none!important}
+  #main{max-width:none;padding:0;margin:0}
+  .screen{display:none!important}
+  .screen.active{display:block!important}
+  .panel{display:none!important}
+  .panel.active{display:block!important}
+  .sheets,.papers,.slides-wrap{display:block;gap:0}
+  .sheet,.paper{
+    box-shadow:none;border-radius:0;margin:0;padding:16mm 15mm;
+    page-break-after:always;break-after:page;min-height:282mm;
+    font-size:11.6pt;line-height:1.95;
+  }
+  .sheet:last-child,.paper:last-child{page-break-after:auto}
+  .sheet h2{font-size:14pt}.sheet h3{font-size:12pt}
+  html,body{margin:0!important;padding:0!important;width:100%}
+  #main,#deck,.slides-wrap,#panel-slides{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .slide{
+    box-shadow:none;border:0;border-radius:0;page-break-after:always;break-after:page;
+    width:100%!important;height:208mm!important;max-height:208mm!important;aspect-ratio:auto!important;
+    padding:12mm 14mm!important;margin:0!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .slide:last-child{page-break-after:auto}
+  .site-card{border:0;background:#fff;color:#000}
+  .site-body h3,.site-body p,.site-body li{color:#000!important}
+  .site-hero{background:#f4efe2;color:#000}
+  .site-hero b{color:#000}
+}
+@media print and (orientation:landscape){}
+
+/* ================= LOCK ================= */
+.screen.lock{padding:0}
+.lock-box{
+  max-width:430px;margin:8vh auto 0;padding:30px 22px 26px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+}
+.lock-box .eyebrow{margin-bottom:14px}
+.lock-box h1{font-size:27px;line-height:1.35;margin:0 0 10px;font-weight:900}
+.lock-box .lead{font-size:14px;color:var(--muted);margin:0 0 20px;line-height:1.9}
+.lock-form{display:flex;flex-direction:column;gap:12px}
+.lock-form input{
+  width:100%;padding:16px 18px;border-radius:16px;border:1px solid var(--line2);
+  background:rgba(0,0,0,.35);color:var(--ink);font-family:inherit;font-size:19px;font-weight:700;
+  letter-spacing:2.5px;text-align:center;outline:none;transition:border-color .18s,box-shadow .18s;
+}
+.lock-form input::placeholder{color:rgba(167,159,143,.55);letter-spacing:2px;font-weight:600}
+.lock-form input:focus{border-color:rgba(217,180,91,.55);box-shadow:0 0 0 3px rgba(217,180,91,.12)}
+.lock-err{
+  margin:14px 0 0;font-size:13.5px;color:#f0a08f;background:rgba(224,102,79,.10);
+  border:1px solid rgba(224,102,79,.35);border-radius:12px;padding:10px 12px;
+}
+.lock-foot{margin:18px 0 0;font-size:11.5px;color:var(--muted);line-height:1.8}
+.lock-ok{color:var(--green)}
+
+/* credit */
+.credit{margin:22px 0 0;text-align:center;font-size:12px;letter-spacing:.3px;color:var(--muted)}
+.credit::before{content:"";display:block;width:36px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.6),transparent);margin:0 auto 10px}
+
+.lock-topic{margin:0 0 16px;font-size:13px;color:var(--gold2);background:rgba(217,180,91,.08);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.lock-box .btn.ghost{margin-top:12px;width:100%}
+
+.tag.off{color:#0d0b07;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent;font-weight:700}
+.tag.sug{color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.src-note{margin:6px 0 14px;font-size:12.5px;color:var(--muted);line-height:1.9}
+
+
+  /* ---------- MAH PAY داخل شاشة الدفع ---------- */
+  .pay-price{display:flex;gap:8px;margin:0 0 12px}
+  .pay-price>div{flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:14px;padding:10px 12px;text-align:center}
+  .pay-price small{display:block;color:var(--muted);font-size:10.5px;margin-bottom:4px}
+  .pay-price b{font-size:16px;color:var(--gold2);letter-spacing:.3px}
+  .pay-price .bundle{border-color:rgba(217,180,91,.45);background:rgba(217,180,91,.08)}
+  .pay-price .bundle b{font-size:14.5px}
+  .pay-steps{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:13px;line-height:2;text-align:right}
+  .pay-steps small{display:block;color:var(--muted);font-size:11.5px;line-height:1.8;margin-top:4px}
+  .pay-num{display:flex;align-items:center;gap:8px;margin:6px 0;justify-content:center}
+  .pay-num span{direction:rtl;font-weight:900;font-size:20px;letter-spacing:1px;color:var(--gold2)}
+  .pay-copy{border:1px solid var(--line);background:rgba(217,180,91,.12);color:var(--gold2);border-radius:9px;padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+  .pay-form{display:grid;gap:10px}
+  .pay-form label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+  .pay-form input{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.35);color:var(--ink);font-family:inherit;font-size:14px;outline:none}
+  .pay-form input:focus{border-color:rgba(217,180,91,.5);box-shadow:0 0 0 3px rgba(217,180,91,.1)}
+  .pay-unlock{margin-top:16px;border-top:1px solid var(--line2);padding-top:14px}
+  .pay-unlock h3{font-size:14px;margin:0 0 10px;color:var(--gold2)}
+  .pay-link{display:block;margin:12px auto 0;background:none;border:0;color:var(--gold);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:underline}
+  .pay-status{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.9}
+  .pay-done{text-align:center;padding:12px 4px}
+  .pay-done .big-num{display:inline-block;margin:8px 0;padding:8px 16px;border-radius:12px;background:rgba(217,180,91,.14);border:1px solid var(--line);color:var(--gold2);font-weight:900;font-size:18px}
+  .pay-done p{color:var(--muted);font-size:12.5px;line-height:1.9;margin:6px 0 14px}
+/* ---------- أقسام المواد ---------- */
+.subjects-sec{margin:26px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sec-head small{font-size:11.5px;color:var(--muted)}
+.subj-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:620px){.subj-grid{grid-template-columns:1fr 1fr}}
+.subj-card{display:flex;align-items:center;gap:12px;width:100%;text-align:right;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line2);border-radius:18px;padding:14px;color:var(--ink);font-family:inherit;transition:transform .12s ease,border-color .18s ease,background .18s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.subj-card:active{transform:scale(.985);background:rgba(217,180,91,.10);border-color:rgba(217,180,91,.45)}
+.subj-ico{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:18px;background:linear-gradient(180deg,rgba(217,180,91,.22),rgba(217,180,91,.06));color:var(--gold2);border:1px solid var(--line)}
+.subj-main{flex:1;min-width:0}
+.subj-main b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.subj-main small{display:block;font-size:11.5px;color:var(--muted);line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subj-side{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.subj-count{font-size:11px;color:var(--gold2);background:rgba(217,180,91,.12);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.price-pill{display:inline-flex;gap:5px;align-items:center;background:linear-gradient(180deg,rgba(217,180,91,.18),rgba(217,180,91,.08));border:1px solid var(--line);color:var(--gold2);font-size:11.5px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.price-pill b{color:#fff;font-weight:800}
+.price{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:#0d0b07;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:999px;padding:3px 10px}
+.btn{transition:transform .1s ease,filter .15s ease,opacity .15s ease;touch-action:manipulation}
+.btn:active{transform:scale(.97);filter:brightness(1.08)}
+.btn[disabled],.btn.busy{opacity:.55;pointer-events:none}
+.subj-card[disabled]{opacity:.6}
+@media (max-width:560px){.price-pill{font-size:10.5px;padding:4px 9px}}
+
+/* ================= حركة وانتقالات ================= */
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.screen.anim{animation:screenIn .26s cubic-bezier(.2,.8,.2,1) backwards}
+.subj-card,.topic{animation:cardIn .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
+.feature,.sys-item{animation:cardIn .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
+.stats{display:flex;gap:8px;margin:16px 0 4px}
+.stats>div{flex:1;background:rgba(255,255,255,.035);border:1px solid var(--line2);border-radius:14px;padding:9px 6px;text-align:center}
+.stats b{display:block;font-size:19px;color:var(--gold2);font-weight:900;line-height:1.2}
+.stats small{font-size:10.5px;color:var(--muted)}
+.steps{position:sticky;top:0;z-index:40;display:flex;justify-content:center;gap:6px;padding:8px 10px;background:rgba(7,9,13,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)}
+.steps .st{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted);padding:4px 9px;border-radius:999px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
+.steps .st i{font-style:normal;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:9px;background:rgba(255,255,255,.06);color:var(--muted)}
+.steps .st.on{color:var(--gold2);border-color:var(--line);background:rgba(217,180,91,.10)}
+.steps .st.on i{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0d0b07;font-weight:800}
+.steps .st.done i{background:rgba(217,180,91,.25);color:var(--gold2)}
+.topbar{transition:background .25s ease,box-shadow .25s ease,backdrop-filter .25s ease}
+.topbar.scrolled{background:rgba(7,9,13,.78);backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media (max-width:560px){.steps{gap:3px;padding:6px}.steps .st{font-size:9.5px;padding:3px 7px}}
+@media (prefers-reduced-motion: reduce){
+  .screen.anim,.subj-card,.topic,.feature,.sys-item,.btn,.subj-card:active,.btn:active{animation:none!important;transition:none!important;transform:none!important}
+}
+
+/* إصلاح التمدد الأفقي على الموبايل */
+.subj-grid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:620px){.subj-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.subj-card{min-width:0;max-width:100%}
+.subj-main{overflow:hidden}
+.subj-main small{max-width:100%}
+.topic-grid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:660px){.topic-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.topic{min-width:0;max-width:100%}
+.topic .ts,.topic .tt{overflow-wrap:anywhere}
+.topbar{flex-wrap:nowrap;gap:8px;overflow:hidden}
+.topbar .price-pill{max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.topbar .pill.hide-sm{display:none}}
+
+
+/* شاشة «قريبًا» */
+.maint{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#121826 0%,#07090d 60%,#05070a 100%);padding:24px}
+.maint[hidden]{display:none}
+.maint-in{text-align:center;max-width:340px}
+.brand-mark.big{width:64px;height:64px;font-size:30px;border-radius:20px;display:grid;place-items:center;margin:0 auto 18px;background:linear-gradient(180deg,rgba(217,180,91,.28),rgba(217,180,91,.08));border:1px solid var(--line);color:var(--gold2);font-weight:900}
+.maint-brand{display:block;font-size:15px;letter-spacing:3px;color:var(--gold2);margin-bottom:10px}
+.maint-line{margin:0;font-size:19px;font-weight:700;color:var(--ink);line-height:1.7}
+.maint-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:22px;animation:pulse2 1.8s ease-in-out infinite}
+@keyframes pulse2{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!important}
+@media (prefers-reduced-motion: reduce){.maint-dot{animation:none;opacity:1}}
+
+.unit{display:block;font-size:11px;color:var(--gold2);opacity:.85;margin:2px 0 4px;line-height:1.6}
+
+/* ---------- clarity + mobile speed ---------- */
+.where{margin:0 0 14px;font-size:13px;font-weight:700;color:#f3dca0;background:rgba(217,180,91,.08);
+  border:1px solid rgba(217,180,91,.22);border-radius:12px;padding:9px 12px;text-align:right;line-height:1.8}
+.result-head .where{margin-bottom:10px}
+@media (max-width:560px){
+  .btn{padding:14px 20px;font-size:15px}
+  .btn.big{padding:16px 22px;font-size:16px;border-radius:16px}
+  .topic{padding:14px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+
+.retry-box{margin:10px 0;padding:18px;border-radius:16px;text-align:center;background:rgba(217,180,91,.06);
+  border:1px solid rgba(217,180,91,.22)}
+.retry-box b{display:block;font-size:15px;color:#f3dca0;margin-bottom:6px}
+.retry-box p{margin:0 0 12px;font-size:13px;color:#a79f8f}
+
+@media (max-width:560px){
+  .steps,.topbar.scrolled,.actionbar,.sticky-bar{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+  .steps{background:rgba(7,9,13,.94)}
+  .topbar.scrolled{background:rgba(7,9,13,.95)}
+}
+
+.share-link{margin-top:8px;background:none;border:0;padding:0;color:#d9b45b;font-family:inherit;
+  font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}
+
+/* faster first paint for long documents */
+.sheet{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.paper{content-visibility:auto;contain-intrinsic-size:auto 800px}
+@media print{.sheet,.paper{content-visibility:visible !important}}
+
+/* ---------- حساب / صلاحيات ---------- */
+.acct-pill{border:1px solid rgba(217,180,91,.45);background:rgba(217,180,91,.12);color:#f3dca0;
+  border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+.acct-pill.on{background:rgba(63,185,138,.14);border-color:rgba(63,185,138,.45);color:#8fe3c0}
+.auth-box{max-width:460px;margin:6vh auto 0}
+.auth-tabs{display:flex;gap:8px;margin:0 0 14px}
+.auth-tabs .chip{flex:1;justify-content:center}
+.my-stats{display:flex;gap:10px;margin:10px 0 4px}
+.my-stats>div{flex:1;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px;text-align:center}
+.my-stats b{display:block;font-size:22px;color:#f3dca0}
+.my-stats small{color:#a79f8f;font-size:11px}
+.my-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.my-row:last-child{border-bottom:0}
+.my-row b{font-size:13.5px;font-weight:700}
+.my-row small{display:block;color:#a79f8f;font-size:11.5px;margin-top:3px}
+.my-row .st{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st.ok{background:rgba(63,185,138,.16);color:#8fe3c0;border:1px solid rgba(63,185,138,.35)}
+.st.wait{background:rgba(217,180,91,.14);color:#f3dca0;border:1px solid rgba(217,180,91,.35)}
+.st.no{background:rgba(224,102,79,.14);color:#f0a08f;border:1px solid rgba(224,102,79,.35)}
+.pay-who{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(63,185,138,.08);
+  border:1px solid rgba(63,185,138,.25);border-radius:12px;padding:9px 12px;margin-bottom:4px}
+.pay-who small{color:#a79f8f;font-size:11px}
+.pay-who b{font-size:13px;color:#8fe3c0}
+.topic.locked{opacity:.92}
+.topic.locked .tt:after{content:"";display:none}
+.topic .lockbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#f3dca0}
+.lock-note{font-size:12px;color:#a79f8f;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="brand" id="brandBtn" type="button">
+    <span class="brand-mark">B</span>
+    <span class="brand-text"><b>BAC HERO</b><small>منصة المشروعات البحثية</small></span>
+  </button>
+  <span class="pill hide-sm">الصف الثاني الثانوي · بكالوريا ٢٠٢٧</span>
+  <span class="pill price-pill" id="pricePill"></span>
+  <button class="acct-pill" id="acctBtn" type="button">دخول</button>
+</header>
+<div class="steps" id="stepsBar" aria-hidden="true">
+  <span class="st" data-st="1"><i>١</i>المادة</span>
+  <span class="st" data-st="2"><i>٢</i>البحث</span>
+  <span class="st" data-st="3"><i>٣</i>افتح البحث</span>
+</div>
+
+<main id="main">
+
+
+
+  <!-- ================= PAYWALL (screen-lock) ================= -->
+  <section class="screen lock" id="screen-lock">
+    <div class="lock-box">
+      <span class="eyebrow">افتح البحث</span>
+      <h1 id="lockHead">افتح <span class="gold">البحث كامل</span></h1>
+      <p class="lead" id="lockLead">كل البحوث مفتوحة على حسابك — مفيش دفع.</p>
+      <p class="lock-topic" id="lockTopic" hidden></p>
+
+      <div class="pay-price">
+        <div><small>الحالة</small><b id="payPriceSingle">مجاني</b></div>
+        <div class="bundle"><small>البحوث</small><b id="payBundleText">كل البحوث مفتوحة</b></div>
+      </div>
+
+      <div class="pay-steps" hidden>
+        <b>١) حوّل المبلغ على <span style="color:#e8412f">فودافون كاش</span></b>
+        <div class="pay-num"><span>٠١٥٥٨٢٨٨١٤٣</span><button class="pay-copy" id="payCopyBtn" type="button">نسخ الرقم</button></div>
+        <small>الرقم باللاتيني: <b dir="ltr" style="letter-spacing:.5px">01558288143</b></small>
+        <small>بعد التحويل هتوصلك رسالة فيها رقم العملية — اكتبه في الخانة تحت.</small>
+      </div>
+
+      <form id="orderForm" class="pay-form" novalidate hidden>
+        <div class="pay-who"><small>هيتفتح على حساب</small><b id="ordWho">—</b></div>
+        <label>المدرسة<input id="ordSchool" type="text" placeholder="مثال: مدرسة أسيوط الثانوية"></label>
+        <label>رقم عملية التحويل<input id="ordTransfer" type="text" dir="ltr" autocomplete="off" placeholder="الرقم اللي في رسالة فودافون كاش"></label>
+        <label>المبلغ اللي حوّلته<input id="ordAmount" type="tel" dir="ltr" inputmode="numeric" placeholder="—"></label>
+        <label>ملاحظة (اختياري)<input id="ordNote" type="text" placeholder="أي حاجة تحب تقولها"></label>
+        <button class="btn primary big" id="orderBtn" type="submit">إرسال الطلب</button>
+      </form>
+      <p class="lock-err" id="orderErr" role="alert" hidden></p>
+      <div class="pay-done" id="orderDone" hidden></div>
+      <button class="btn ghost full" id="bundleBtn" type="button" style="margin-bottom:8px" hidden>كل البحوث مفتوحة</button>
+      <button class="btn ghost" id="lockBack" type="button">رجوع للمواضيع</button>
+      <p class="lock-foot">الفتح على حسابك برقم تليفونك — تقدر تفتح البحث من أي موبايل بعد كده. مش محتاج كود.</p>
+    </div>
+  </section>
+  <!-- ================= LOGIN / SIGNUP ================= -->
+  <section class="screen" id="screen-auth">
+    <div class="auth-box">
+      <span class="eyebrow">حسابك على BAC HERO</span>
+      <h1>ادخل بـ<span class="gold">رقمك</span></h1>
+      <p class="lead">الحساب بيحفظ بحوثك على رقم تليفونك، وتفتحها من أي موبايل أو متصفح بعد كده.</p>
+      <div class="auth-tabs">
+        <button class="chip on" data-auth="login" type="button">دخول</button>
+        <button class="chip" data-auth="signup" type="button">حساب جديد</button>
+      </div>
+      <form id="loginForm" class="pay-form" novalidate>
+        <label>رقم التليفون<input id="loginPhone" type="tel" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+        <label>كلمة السر<input id="loginPass" type="password" autocomplete="current-password"></label>
+        <button class="btn primary big" id="loginBtn" type="submit">دخول</button>
+        <p class="lock-err" id="loginErr" role="alert" hidden></p>
+      </form>
+      <form id="signupForm" class="pay-form" hidden novalidate>
+        <label>الاسم بالكامل<input id="suName" type="text" autocomplete="name" placeholder="مثال: محمد أحمد علي"></label>
+        <label>رقم التليفون<input id="suPhone" type="tel" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+        <label>المدرسة<input id="suSchool" type="text" placeholder="مثال: مدرسة أسيوط الثانوية"></label>
+        <label>كلمة السر<input id="suPass" type="password" autocomplete="new-password" placeholder="٦ حروف أو أرقام على الأقل"></label>
+        <button class="btn primary big" id="suBtn" type="submit">إنشاء الحساب</button>
+        <p class="lock-err" id="suErr" role="alert" hidden></p>
+      </form>
+      <button class="btn ghost" id="authBack" type="button">رجوع</button>
+    </div>
+  </section>
+
+  <!-- ================= حسابي ================= -->
+  <section class="screen" id="screen-my">
+    <div class="screen-head">
+      <button class="back" id="myBack" type="button" aria-label="رجوع">→</button>
+      <div><small class="kicker">حسابي</small><h2 id="myName">—</h2></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><b>رقم الحساب</b><small>البحوث بتتفتح على الرقم ده</small></div>
+      <p class="pay-who" style="margin:0"><small>مسجل بيه</small><b id="myPhone" dir="ltr">—</b></p>
+      <div class="my-stats">
+        <div><b id="myCount">٠</b><small>بحث مفتوح</small></div>
+        <div><b id="myCredits">٠</b><small>فتحات متبقية</small></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><b>بحوثي المفتوحة</b><small id="myCountLbl"></small></div>
+      <div id="myList"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><b>طلباتي</b><small>اللي مستني موافقة واللي اتفعّل</small></div>
+      <div id="myOrders"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><b>تغيير كلمة السر</b></div>
+      <form id="pwForm" class="pay-form" novalidate>
+        <label>كلمة السر الحالية<input id="pwCur" type="password" autocomplete="current-password"></label>
+        <label>كلمة السر الجديدة<input id="pwNew" type="password" autocomplete="new-password" placeholder="٦ حروف على الأقل"></label>
+        <button class="btn" id="pwBtn" type="submit">تغيير</button>
+        <p class="lock-err" id="pwErr" role="alert" hidden></p>
+      </form>
+    </div>
+    <button class="btn ghost full" id="logoutBtn" type="button">تسجيل خروج</button>
+  </section>
+
+  <!-- ================= HOME ================= -->
+  <section class="screen" id="screen-home">
+    <div class="hero">
+      <span class="eyebrow">النشاط التعليمي · المشروع البحثي</span>
+      <h1>بحثك كامل،<br><span class="gold">جاهز للطباعة في دقايق.</span></h1>
+      <p class="lead">اختار المادة، اختار البحث، واستلم بحث كامل + أوراق الطلاب + عرض ١٥ شريحة + PDF.</p>
+      <div class="stats">
+        <div><b data-count="0">٠</b><small>مادة</small></div>
+        <div><b data-count="0">٠</b><small>موضوع بحثي</small></div>
+        <div><b data-count="15">٠</b><small>شريحة عرض</small></div>
+      </div>
+      <div class="hero-cta">
+        <button class="btn primary big" id="startBtn" type="button">ابدأ مشروعك الآن</button>
+      </div>
+      <div class="resume" id="resumeCard" hidden>
+        <div class="resume-txt"><small>آخر مشروع</small><b id="resumeTitle"></b></div>
+        <button class="btn mini goldline" id="resumeBtn" type="button">افتحه</button>
+      </div>
+    </div>
+
+    <section class="subjects-sec">
+      <div class="sec-head">
+        <h2 class="sec-title">المواد</h2>
+        <small id="subjCount"></small>
+      </div>
+      <div class="subj-grid" id="subjectGrid"></div>
+    </section>
+
+    <p class="credit">من تطوير محمود أشرف</p>
+    <p class="fineprint">راجع بحثك مع معلم المادة قبل التسليم، وتحقق من كل مصدر بنفسك.</p>
+  </section>
+
+  <!-- ================= TOPICS ================= -->
+  <section class="screen" id="screen-topics">
+    <div class="screen-head">
+      <button class="back" id="backHome" type="button" aria-label="رجوع للمواد">→</button>
+      <div><small class="kicker" id="subjKicker">المادة</small><h2 id="subjTitle">المواد</h2></div>
+    </div>
+    <p class="where">إنت في الخطوة ٢ من ٣ — دوس على فكرة البحث اللي عايزها.</p>
+    <p class="tracknote" id="topicNote"></p>
+    <div class="topic-grid" id="topicGrid"></div>
+    <div class="sticky-bar">
+      <div class="sticky-info"><small>الفكرة المختارة</small><b id="pickedTopic">لسه مختارتش</b></div>
+      <button class="btn primary" id="toFormBtn" type="button" disabled>كمّل البيانات</button>
+    </div>
+  </section>
+
+  <!-- ================= FORM ================= -->
+  <section class="screen" id="screen-form">
+    <div class="screen-head">
+      <button class="back" id="backTopics" type="button" aria-label="رجوع">→</button>
+      <div><small class="kicker">الخطوة ٣ من ٣ — آخر خطوة</small><h2>بياناتك</h2></div>
+    </div>
+    <div class="picked" id="formPicked"></div>
+    <form id="projectForm" autocomplete="off">
+      <p class="where">إنت في الخطوة ٣ من ٣ — كل الخانات اختيارية، واللي تسيبه فاضي يظهر نقط تتكتب بالقلم بعد الطباعة.</p>
+      <div class="card">
+        <div class="card-head"><b>الفريق</b><small>من ١ لـ ٥ طلاب</small></div>
+        <label class="field">
+          <span>عدد الطلاب</span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="أقل">−</button>
+            <output id="studentCount">1</output>
+            <button type="button" data-step="1" aria-label="أكتر">+</button>
+          </div>
+        </label>
+        <div id="studentNames" class="names"></div>
+        <p class="hint">خانة الاسم اختيارية — لو سيبتها فاضية هتظهر نقط (..........) تتكتب بالقلم الجاف بعد الطباعة.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><b>المدرسة والإشراف</b><small>زي ما هي مكتوبة في الأوراق الرسمية</small></div>
+        <label class="field"><span>اسم المدرسة</span><input name="school" placeholder="مثال: مدرسة أسيوط الثانوية"></label>
+        <label class="field"><span>الإدارة التعليمية</span><input name="admin" placeholder="مثال: إدارة أسيوط التعليمية"></label>
+        <label class="field"><span>اسم المعلم / المشرف</span><input name="teacher" placeholder="مثال: أ. محمد عبد الله"></label>
+        <label class="field"><span>اسم المجموعة <i>(اختياري)</i></span><input name="group" placeholder="مثال: مجموعة النيل"></label>
+        <label class="field"><span>رقم الفصل</span><input name="classNo" placeholder="مثال: ٢/٣"></label>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><b>المواعيد</b><small>بتظهر على غلاف البحث</small></div>
+        <div class="two">
+          <label class="field"><span>تاريخ بدء المشروع</span><input type="date" name="start"></label>
+          <label class="field"><span>الموعد النهائي للتسليم</span><input type="date" name="due"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><b>حجم البحث</b><small>عدد الصفحات المطلوب من المدرسة</small></div>
+        <div class="chips tight" id="pageChips"></div>
+        <p class="hint" id="pageNote"></p>
+        <p class="hint">بنوزّع المحتوى والملاحق على عدد الصفحات اللي تختاره، والتوزيع النهائي بيظهر في صفحة المحتويات.</p>
+      </div>
+
+      <p class="paynow" id="formPrice">كل البحوث مفتوحة على حسابك — مفيش دفع</p>
+      <button class="btn primary big full" id="generateBtn" type="submit">افتح البحث</button>
+    </form>
+  </section>
+
+  <!-- ================= LOADING ================= -->
+  <section class="screen" id="screen-loading">
+    <div class="loader">
+      <div class="ring"><span>م</span></div>
+      <h3 id="loadTitle">بنجهّز مشروعك…</h3>
+      <p id="loadMsg">بنرتب المقدمة والأهداف…</p>
+      <div class="bar"><i id="loadBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="screen wide" id="screen-result">
+    <div class="result-head">
+      <div>
+        <p class="where">خلصت — بحثك جاهز. ابدأ من تبويب «البحث»، وبعده أوراق الطلاب والعرض التقديمي.</p>
+        <small class="kicker" id="resSubject">—</small>
+        <h2 id="resTitle">—</h2>
+        <div class="meta" id="resMeta"></div>
+        <button class="share-link" id="linkBtn" type="button">انسخ لينك المشروع</button>
+      </div>
+      <button class="back" id="newProject" type="button" title="مشروع جديد">✕</button>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="research" type="button">البحث</button>
+      <button class="tab" data-view="papers" type="button">أوراق الطلاب</button>
+      <button class="tab" data-view="slides" type="button">العرض التقديمي</button>
+      <button class="tab" data-view="site" type="button">الموقع</button>
+    </nav>
+
+    <div class="panel active" id="panel-research"><div id="researchBody" class="sheets"></div></div>
+    <div class="panel" id="panel-papers"><div id="papersBody"></div></div>
+    <div class="panel" id="panel-slides"><div id="slidesBody"></div></div>
+    <div class="panel" id="panel-site"><div id="siteBody"></div></div>
+
+    <div class="actionbar">
+      <button class="btn primary" id="pdfBtn" type="button">حفظ PDF</button>
+      <button class="btn ghost" id="wordBtn" type="button">تحميل Word</button>
+      <button class="btn ghost" id="copyBtn" type="button">نسخ البحث</button>
+      <button class="btn ghost" id="newBtn" type="button">مشروع جديد</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="maint" id="maint" hidden>
+  <div class="maint-in">
+    <span class="brand-mark big">B</span>
+    <b class="maint-brand">BAC HERO</b>
+    <p class="maint-line">منصة المشروعات البحثية — قريبًا</p>
+    <span class="maint-dot"></span>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>window.SUBJECTS=[];</script>
+<script>
+/* ================= ENGINE: بيبني البحث والعرض والأوراق من بيانات الموضوع ================= */
+(function(){
+  const ARD = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  const an = n => String(n).replace(/[0-9]/g, d => ARD[+d]);
+  const wc = s => (s || '').trim().split(/\s+/).filter(Boolean).length;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const DOTS = '..........';
+  const val = (v, fallback) => (v && String(v).trim()) ? String(v).trim() : fallback;
+
+  function fmtDate(iso){
+    if(!iso) return DOTS;
+    const p = String(iso).split('-');
+    if(p.length < 3) return iso;
+    return p[0] + '/' + p[1] + '/' + p[2];
+  }
+  function joinAr(arr){
+    const a = arr.filter(Boolean);
+    if(!a.length) return '';
+    if(a.length === 1) return a[0];
+    return a.slice(0,-1).join('، ') + ' و' + a[a.length-1];
+  }
+  const TEACHER = 'البكالوريا المصرية ٢٠٢٦ / ٢٠٢٧';
+
+  /* ---------- سياق المشروع ---------- */
+  function makeCtx(subject, topic, form){
+    const names = (form.students || []).map(n => String(n == null ? '' : n).trim()).filter(Boolean);
+    const count = Math.max(1, names.length);
+    return {
+      subject, topic, form, names, count,
+      school: val(form.school, DOTS),
+      admin: val(form.admin, DOTS),
+      teacher: val(form.teacher, 'أ. ' + DOTS),
+      group: val(form.group, ''),
+      classNo: val(form.classNo, DOTS),
+      start: fmtDate(form.start),
+      due: fmtDate(form.due),
+      pages: +form.pages || 12,
+      team: count === 1 ? (names[0] || 'الطالب') : (count === 2 ? 'الطالبان ' + (names.length === 2 ? names.join(' و') : DOTS + ' و' + DOTS) : 'فريق من ' + an(count) + ' طلاب'),
+      teamPhrase: count === 1 ? ('الطالب ' + (names[0] || DOTS)) : (count === 2 ? ('الطالبان ' + (names.length === 2 ? names.join(' و') : DOTS + ' و' + DOTS)) : ('فريق من ' + an(count) + ' طلاب' + (names.length ? ': ' + names.join('، ') : ''))),
+      teamList: names.length ? joinAr(names) : '',
+      studentNames: names
+    };
+  }
+
+
+  /* ---------- محتوى مبدئي لأي موضوع لسه محتواه الكامل ما وصلش ---------- */
+  const SESSIONS = [
+    {n:'الأولى', d:'الثلاثاء ٨ ديسمبر ٢٠٢٦', task:'تكوين المجموعة، اختيار الموضوع، صياغة السؤال البحثي، توزيع الأدوار', out:'سؤال بحثي مكتوب + توزيع أدوار'},
+    {n:'الثانية', d:'الثلاثاء ٢٢ ديسمبر ٢٠٢٦', task:'إعداد الخطة البحثية، جمع المصادر الموثوقة، تحديد أدوات البحث', out:'خطة بحثية + قائمة مصادر'},
+    {n:'الثالثة', d:'الاثنين ١١ يناير ٢٠٢٧', task:'مراجعة ما تم إنجازه، تقييم مشاركة كل عضو', out:'تقرير تقدم + ملاحظات المشرف'},
+    {n:'الرابعة', d:'الأربعاء ١٠ فبراير ٢٠٢٧', task:'تنفيذ الجانب العملي، تحليل النتائج وربطها بالإطار النظري', out:'بيانات أو أدلة محلَّلة'},
+    {n:'الخامسة', d:'الاثنين ٢٢ فبراير ٢٠٢٧', task:'مراجعة المسودة ومعالجة ملاحظات المشرف', out:'مسودة معدّلة'},
+    {n:'السادسة', d:'الثلاثاء ١٦ مارس ٢٠٢٧', task:'إعداد العرض النهائي، مراجعة التوثيق، الاستعداد للتسليم', out:'عرض جاهز + توثيق مكتمل'}
+  ];
+  const FINAL_DAY = 'الاثنين ٢٩ مارس ٢٠٢٧';
+  const ROLES = ['منسّق الفريق وتجميع المسودة', 'الباحث في المصادر والتوثيق', 'المنفّذ للجانب العملي وتحليل النتائج', 'المراجع اللغوي وإعداد العرض', 'المسؤول عن العرض والمناقشة'];
+  const roleOf = i => ROLES[i % ROLES.length];
+
+  function scaffoldSections(ctx){
+    const t = ctx.topic, subj = ctx.subject.name;
+    const kw = joinAr((t.keywords || []).slice(0, 3));
+    const mt = t.method_type || 'تحليل مادة معرفية';
+    return [
+      { title: 'الإطار النظري والمفاهيمي', paragraphs: [
+          'يُطرح موضوع «' + t.title + '» داخل مادة ' + subj + ' على أنه ' + t.summary + ' وحرصنا في هذا المحور على تحديد المفاهيم الأساسية التي يقوم عليها البحث، وهي: ' + kw + '، لأن الاتفاق على معنى المصطلح قبل التحليل يمنع الخلط الذي يقع فيه كثير من الأبحاث المدرسية.',
+          'وقد رجعنا في هذا التحديد إلى كتاب المادة والمراجع المذكورة في آخر البحث، مع الانتباه إلى أن بعض هذه المصطلحات يُستخدم في الحياة اليومية بمعنى أوسع من معناه العلمي، وهذا الاختلاف نفسه أحد أسباب الالتباس الذي يحاول البحث توضيحه.'
+        ], points: [
+          'تحديد المصطلح شرط لفهم الموضوع، لا مقدمة شكلية.',
+          'المعنى الدارج للمصطلح قد يختلف عن معناه في مادة ' + subj + '.',
+          'كل مفهوم في البحث يجب أن يُشرح من سياقه لا من الذاكرة.'
+        ]},
+      { title: 'الواقع والمشكلة البحثية', paragraphs: [
+          'المشكلة التي يعالجها البحث ليست نظرية، بل تظهر في واقع الطلاب والمدرسة والمجتمع المحيط. فالسؤال الذي بدأنا به هو: ' + ((t.questions || [])[0] || 'ما أبعاد هذا الموضوع في واقعنا؟') + ' وهو سؤال يحتاج بيانات لا انطباعًا، ولذلك لجأنا إلى ' + mt + ' كأداة مناسبة لطبيعة الموضوع.',
+          'وقد وجدنا أن كثيرًا مما يُقال عن هذا الموضوع في الأحاديث اليومية يقوم على تجربة فردية أو معلومة منقولة دون مصدر، وهذا هو الفراغ الذي يحاول البحث ملأه: أن نضع أمام القارئ ما نعرفه فعلًا، وما نحتاج إلى التحقق منه، وما يبقى محل خلاف.'
+        ], points: [
+          'المشكلة البحثية تُصاغ كسؤال قابل للقياس لا كموضوع عام.',
+          'أداة البحث (' + mt + ') تُختار بحسب طبيعة السؤال.',
+          'التمييز بين المعلومة الموثقة والرأي المنقول أساسي.'
+        ]},
+      { title: 'التحليل والمناقشة', paragraphs: [
+          'يمكن قراءة ما جمعناه في مستويين: مستوى الأسباب الذي يفسر لماذا يظهر هذا الموضوع بهذا الشكل، ومستوى الأثر الذي يبين ما الذي تغيّر فعلًا في حياة الطلاب أو المؤسسة أو المجتمع. والفصل بين المستويين يمنع الخلط بين السبب والنتيجة، وهو خطأ شائع في الأبحاث المدرسية.',
+          'ولا يخلو الموضوع من نقاط خلاف؛ فالمصادر لا تتفق دائمًا على تفسير واحد، وبعضها يبالغ في تحميل المسؤولية لطرف واحد. حاولنا أن نذكر الرأي الأقرب إلى الدليل، وأن نوضح أن فهم الموضوع يحتاج نظرًا إلى السياق الزمني والاجتماعي، لا حكمًا سريعًا.'
+        ], points: [
+          'الفصل بين الأسباب والنتائج شرط لتحليل سليم.',
+          'اختلاف المصادر ظاهرة طبيعية تُذكر لا تُخفى.',
+          'السياق يحدد أي تفسير أقرب إلى الصواب.'
+        ]},
+      { title: 'الجانب العملي وأداة البحث', paragraphs: [
+          'اعتمدنا في الجانب العملي على ' + mt + '، لأنها الأداة التي تناسب طبيعة السؤال في مادة ' + subj + '. وقد بدأنا بتحديد العيّنة أو المادة التي سنحللها، ثم صممنا أسئلة أو خطوات واضحة، ثم جمعنا النتائج وسجلناها كما هي دون تعديل، لأن أي تعديل في هذه المرحلة يفسد ما بعده.',
+          'وبعد الجمع صنّفنا النتائج في جدول أو محاور، وحسبنا النسب أو المؤشرات التي يحتاجها التحليل، ثم راجعنا كل نتيجة مرة أخرى قبل الاستشهاد بها. وهذه الخطوات هي ما يجعل نتيجة البحث قابلة للمناقشة، وليست مجرد رأي مكتوب بأسلوب علمي.'
+        ], points: [
+          'أداة البحث تُحدَّد قبل الجمع لا بعده.',
+          'تسجيل النتائج كما هي شرط للمصداقية.',
+          'المراجعة الثانية تكشف الأخطاء التي تمر في القراءة الأولى.'
+        ]}
+    ];
+  }
+
+  function topicSections(ctx){
+    const t = ctx.topic;
+    return (t.sections && t.sections.length) ? t.sections : scaffoldSections(ctx);
+  }
+
+  function scaffoldFindings(ctx){
+    const t = ctx.topic;
+    return [
+      'موضوع «' + t.title + '» له أكثر من سبب، ولا يمكن تفسيره بعامل واحد.',
+      'ما ورد في المصادر يتفق في الخطوط العامة ويختلف في التفاصيل، وهذا الاختلاف يستحق المناقشة لا الإخفاء.',
+      'الجانب العملي (' + (t.method_type || 'تحليل مادة معرفية') + ') كشف فروقًا بين ما يُقال شائعًا وما تظهره البيانات.',
+      'فهم الموضوع يحتاج ربطه بواقع الطالب ومدرسته، لا الاكتفاء بالتعريفات النظرية.'
+    ];
+  }
+
+  function buildSessionsBlock(ctx){
+    return {
+      head: ['الجلسة', 'التاريخ', 'المهمة', 'المخرج المطلوب'],
+      rows: SESSIONS.map(s => [s.n, s.d, s.task, s.out]).concat([['العرض النهائي', FINAL_DAY, 'العرض الجماعي ومناقشة النتائج والتسليم النهائي', 'عرض تقديمي + تسليم البحث']])
+    };
+  }
+
+  /* ---------- كتل البحث ---------- */
+  function buildBlocks(ctx, target){
+    target = target || 12;
+    const t = ctx.topic, f = ctx.form, b = [];
+    const secs = topicSections(ctx);
+    const P = (x) => b.push({t:'p', x, w: wc(x)});
+    const H2 = (x, id) => b.push({t:'h2', x, id, w: wc(x)});
+    const H3 = (x) => b.push({t:'h3', x, w: wc(x)});
+    const UL = (items) => b.push({t:'ul', x: items, w: items.reduce((s,i)=>s+wc(i),0)});
+    const TAB = (head, rows) => b.push({t:'table', head, rows, w: rows.length*14});
+
+    /* المقدمة */
+    H2('المقدمة', 'intro');
+    (t.intro || []).forEach(P);
+    if(t.main_question) P('السؤال الرئيسي للبحث: «' + t.main_question + '»');
+    P('أُعِدّ هذا البحث ضمن النشاط التعليمي لمادة ' + ctx.subject.name + '، الصف الثاني الثانوي — ' + TEACHER +
+      '، بإشراف ' + ctx.teacher + ' في ' + ctx.school + '، الإدارة التعليمية: ' + ctx.admin +
+      '، ويقدّمه ' + ctx.teamPhrase + (ctx.group ? ' ضمن «' + ctx.group + '»' : '') +
+      '. وقد بدأ العمل عليه في ' + ctx.start + '، وكان الموعد النهائي للتسليم ' + ctx.due + '.');
+    P('اخترنا موضوع «' + t.title + '» لأنه يجمع بين ما ندرسه نظريًا وما نراه في الواقع، ولأنه يسمح لنا بالقراءة والمقارنة ثم الوصول إلى رأي مبني على دليل لا على انطباع. والبحث لا يهدف إلى تجميع معلومات فقط، بل إلى ترتيبها في محاور واضحة، ثم الخروج بنتائج وتوصيات يمكن مناقشتها داخل الفصل.');
+
+    /* الأهداف */
+    H2('أهداف البحث وأسئلته', 'goals');
+    if(t.questions_source === 'platform') P('الأسئلة الفرعية من إعداد المنصة — السؤال الرئيسي منقول من كراسة الوزارة.');
+    P('يسعى هذا البحث إلى الإجابة عن أسئلة محددة، ثم عرض ما توصّل إليه في صورة نتائج قابلة للمناقشة. وأهم هذه الأسئلة:');
+    UL((t.questions || []).map(q => 'الإجابة عن سؤال: ' + q).concat(['ربط الموضوع بواقع مدرستنا ومجتمعنا المحلي.', 'تدريب الفريق على البحث والتوثيق والعمل الجماعي.']));
+    H3('أهمية البحث');
+    P('تكمن أهمية هذا الموضوع في ثلاثة أمور: أنه يمسّ حياة الناس اليومية بشكل مباشر، وأنه كثيرًا ما يُتداول في الأحاديث والمنصات دون تحليل واضح، وأن فهمه يساعد الطالب على تكوين رأي منظم. ومن هنا جاء اختيارنا له بعد قراءة أولية في ' + joinAr((t.keywords||[]).slice(0,3)) + ' ومناقشة داخل المجموعة وزّعنا فيها الأدوار: من يقرأ، ومن يكتب، ومن يراجع، ومن يعرض.');
+
+    /* المنهجية */
+    H2('منهج البحث وخطواته', 'method');
+    P('اعتمد البحث على المنهج الوصفي التحليلي: نصف الظاهرة كما وردت في المصادر، ثم نحلّل أسبابها ونتائجها بدل الاكتفاء بسرد المعلومات. وقد استعنا أيضًا بالمقارنة عند وجود أكثر من رأي أو أكثر من تفسير.');
+    if(ctx.subject.method) P(ctx.subject.method);
+    UL([
+      'قراءة المصادر الأساسية المرتبطة بالمادة، والرجوع إلى المراجع العامة عند الحاجة.',
+      'تجميع المعلومات في بطاقات، ثم تصنيفها تحت محاور البحث بدل تكديسها في نص واحد.',
+      'المقارنة بين الآراء، وترجيح الأقرب إلى الدليل مع ذكر سبب الترجيح.',
+      'كتابة المسودة الأولى، ثم مراجعتها لغويًا وعلميًا مع معلم المادة.',
+      'توثيق كل مصدر في نهاية البحث، وذكر ما استُخدم منه تحديدًا.'
+    ]);
+    P('وقد قسّمنا العمل بين أعضاء الفريق: قراءة المصادر وتلخيصها، وجمع الصور والجداول، وكتابة المحاور، ومراجعة اللغة، وإعداد العرض التقديمي. وكل عضو مسؤول عن شرح الجزء الذي كتبه أو شارك في كتابته أمام المعلم.');
+
+    /* توزيع الأدوار */
+    H2('توزيع الأدوار بين أعضاء الفريق', 'roles');
+    P('التقييم في نظام البكالوريا فردي لا جماعي، وكل طالب مسؤول عن الجزء الذي شارك فيه وشرحه أمام المعلم. ولذلك وزّعنا الأدوار كتابةً من أول جلسة، وهذا الجدول يوضح مسؤولية كل عضو:');
+    TAB(['الطالب', 'الدور', 'الجزء الذي يشرحه', 'المخرج المطلوب'],
+      (ctx.form.students || ['']).map((nm, i) => [
+        (nm && nm.trim()) ? nm.trim() : 'الطالب ' + an(i+1),
+        ['منسّق الفريق وتجميع المسودة', 'الباحث في المصادر والتوثيق', 'المنفّذ للجانب العملي وتحليل النتائج', 'المراجع اللغوي وإعداد العرض', 'المسؤول عن العرض والمناقشة'][i % 5],
+        secs[i % secs.length].title,
+        'فقرة مكتوبة + شرح شفهي في جلسة العرض'
+      ]));
+
+    /* متغيرات البحث (المواد العملية زي الفيزياء) */
+    if(t.variables && (t.variables.independent || t.variables.dependent)){
+      H2('متغيرات البحث وأداته', 'variables');
+      P('الورقة الرسمية للمشروع بتحدد المتغيرات المطلوب دراستها وأداة التنفيذ، وهذا نصّها:');
+      TAB(['البند', 'النص كما ورد'], [
+        ['المتغير المستقل', String(t.variables.independent || '—')],
+        ['المتغير التابع', String(t.variables.dependent || '—')],
+        ['أداة/طريقة التنفيذ', String(t.variables.method || '—')],
+        ['المعادلة أو العلاقة', String(t.variables.equation || '—')]
+      ]);
+      if(Array.isArray(t.variables_all) && t.variables_all.length){
+        P('الزوايا المتاحة داخل المشروع، وكل زاوية بمتغيراتها:');
+        UL(t.variables_all.map(v => (v.angle ? v.angle + ' — ' : '') + 'مستقل: ' + (v.independent || '—') + ' / تابع: ' + (v.dependent || '—')));
+      }
+    }
+
+    /* الزوايا الرسمية: توزيع الزوايا على الطلاب (للمواد اللي كتيّبها بيحدد زوايا) */
+    if(Array.isArray(t.angles) && t.angles.length){
+      H2('توزيع الزوايا على الطلاب', 'angles');
+      P('كل طالب في المجموعة مسؤول عن زاوية محددة من زوايا الموضوع، ويعرضها بنفسه. هذا هو التوزيع كما ورد في المصدر:');
+      UL(t.angles.map(a => (a.student || '') + ': ' + (a.angle || '')));
+      if(Array.isArray(t.notes) && t.notes.length){
+        P('ملاحظات على تنفيذ الزوايا:');
+        UL(t.notes.map(n => String(n)));
+      }
+    }
+
+    /* الإطار الرسمي: موضوعات المنهج ونواتج التعلم */
+    if((Array.isArray(t.curriculum_topics) && t.curriculum_topics.length) || t.learning_outcomes){
+      H2('موضوعات المنهج ونواتج التعلم', 'curriculum');
+      P('المشروع ده مرتبط بموضوعات محددة من منهج المادة، وله نواتج تعلّم محددة في الإطار الرسمي للمشروع. وهذا نصّها:');
+      if(Array.isArray(t.curriculum_topics) && t.curriculum_topics.length){
+        P('موضوعات المنهج:');
+        UL(t.curriculum_topics.map(x => String(x)));
+      }
+      if(t.learning_outcomes){
+        P('نواتج التعلم:');
+        P(String(t.learning_outcomes));
+      }
+    }
+
+    /* الخطة البحثية */
+    H2('الخطة البحثية', 'plan');
+    P('قبل الكتابة وضعنا خطة مكتوبة تحدد ما نريد الوصول إليه وكيف نصل، وهي نفسها ما راجعناه مع المشرف في الجلسة الثانية ثم عدّلناه بعد ملاحظاته. والخطة ليست ورقة إضافية في البحث، بل هي ما يفسر لماذا اختيرت كل خطوة فيه.');
+    if(t.main_question) P('السؤال الرئيسي للبحث: «' + t.main_question + '»');
+    UL((t.questions || []).map((q, i) => 'السؤال الفرعي ' + an(i + 1) + ': ' + q));
+    if(t.questions_source === 'platform'){
+      P('تنبيه: السؤال الرئيسي منقول من الكراسة الرسمية، أما الأسئلة الفرعية أعلاه فهي إعداد منصة BAC HERO لتسهيل تقسيم العمل داخل المجموعة، وليست منقولة من الكراسة.');
+    } else if(t.questions_source === 'official'){
+      P('الأسئلة أعلاه منقولة حرفيًا من الورقة الرسمية للمشروع.');
+    }
+    TAB(['عنصر الخطة', 'التفصيل'], [
+      ['أداة البحث', t.method_type || 'تحليل مادة معرفية'],
+      ['المصادر المزمعة', (t.sources || []).slice(0, 4).map(s => s.author + ' — ' + s.title).join(' / ')],
+      ['الجلسات', 'ست جلسات إشرافية من ٨ ديسمبر ٢٠٢٦ إلى ١٦ مارس ٢٠٢٧، والعرض النهائي ' + FINAL_DAY],
+      ['المخرج النهائي', 'تقرير بحثي + بحث فردي لكل طالب + عرض تقديمي']
+    ]);
+
+    /* الإطار المفاهيمي */
+    H2('الإطار المفاهيمي', 'frame');
+    P('قبل الدخول في المحاور، من المفيد تحديد المصطلحات التي يتكرر ذكرها في البحث، حتى لا يختلف فهمها بين القارئ والكاتب. ويدور هذا البحث حول مفاهيم ' + joinAr(t.keywords || []) + '، وقد حرصنا على استخدام كل مصطلح بمعناه العلمي المعروف في مادة ' + ctx.subject.name + '، لا بمعناه الدارج في الحديث اليومي.');
+    if(t.glossary && t.glossary.length){
+      P('وأهم هذه المصطلحات كما وردت في مصادر البحث:');
+      TAB(['المصطلح', 'معناه في هذا البحث'], t.glossary.map(g => [g.term, g.def]));
+    } else {
+      P('وقد راعينا في كل محور أن يكون المصطلح واضحًا من سياقه، فإن ورد مصطلح جديد شرحناه في موضعه بدل تركه غامضًا. وهذا هو الفرق بين بحث يفهمه القارئ وبحث يبدو صعبًا بلا سبب.');
+    }
+
+    /* المحاور */
+    secs.forEach((s, i) => {
+      H2(an(i+1) + '. ' + s.title, 'sec' + i);
+      (s.paragraphs || []).forEach(P);
+      if(s.points && s.points.length){
+        H3('أهم ما يجب ملاحظته في هذا المحور');
+        UL(s.points);
+      }
+    });
+
+    /* التحليل */
+    H2('التحليل والمناقشة', 'analysis');
+    P('يمكن قراءة ما سبق في ثلاثة مستويات مترابطة. المستوى الأول يخصّ الأسباب والظروف التي أنتجت الموضوع؛ فما نراه اليوم ليس نتيجة لحادثة واحدة، بل تراكم لعوامل ' + joinAr((t.keywords||[]).slice(0,3)) + ' اجتمعت في وقت واحد. والمستوى الثاني يخصّ الأثر: كيف تغيّر واقع الناس والمؤسسات بعد ذلك، وهو ما تتبّعناه في المحاور السابقة. أما المستوى الثالث فيخصّ الدرس المستفاد: ماذا نتعلم نحن الآن من هذا الموضوع.');
+    P('ولا يخلو الموضوع من نقاط خلاف. فالمصادر لا تتفق دائمًا على تفسير واحد، وبعضها يبالغ في تحميل مسؤولية النتيجة لطرف واحد. حاولنا في هذا البحث أن نذكر الرأي الأقرب إلى الدليل، وأن نوضح أن فهم الموضوع يحتاج نظرًا إلى السياق الزمني والاجتماعي، لا إلى حكم سريع.');
+    if(secs.length > 2){
+      P('والربط بين محاور البحث واضح: محور «' + secs[0].title + '» يمهّد لمحور «' + secs[1].title + '»، ثم يأتي محور «' + secs[secs.length-1].title + '» ليقدّم النتيجة العملية لذلك كله. وبهذا لا يكون البحث مجموعة أجزاء منفصلة، بل خطًا واحدًا ينتهي إلى نتيجة يمكن مناقشتها.');
+    }
+
+    /* النتائج */
+    H2('نتائج البحث', 'results');
+    P('بعد عرض المحاور السابقة، يمكن تلخيص أهم ما توصّل إليه البحث في النقاط الآتية:');
+    UL((t.findings && t.findings.length) ? t.findings : scaffoldFindings(ctx));
+
+    /* التوصيات */
+    H2('التوصيات', 'reco');
+    P('بناءً على النتائج السابقة، نوصي بالآتي:');
+    UL(t.recommendations && t.recommendations.length ? t.recommendations : defaultReco(ctx));
+
+    /* الخاتمة */
+    H2('الخاتمة', 'end');
+    P('خرج هذا البحث بجملة نتائج، أهمها أن «' + t.title + '» ليس موضوعًا للحفظ فقط، بل قضية تحتاج فهمًا وربطًا بالواقع. وكلما قرأنا أكثر، اتضح لنا أن الصورة ليست أحادية: هناك أسباب متعددة، ونتائج متشابكة، وآراء تحتاج إلى تمحيص قبل تصديقها.');
+    P('ونحن ندرك أن ما قدّمناه جهد طلابي محدود، لا يحيط بالموضوع من كل جوانبه، لكنه محاولة منظمة لقراءة موضوع مهم وترتيبه في صورة مفهومة. ونشكر معلم المادة ' + ctx.teacher + ' على توجيهه، ونرجو أن يكون هذا البحث خطوة أولى نحو بحث أوسع في المستقبل.');
+
+    /* المصادر */
+    H2('المصادر والمراجع', 'refs');
+    P('اعتمد البحث على المصادر الآتية، وتم توثيقها حسب اسم المؤلف ثم عنوان المصدر ثم الناشر وسنة النشر. والمصادر مرتبة كما استُخدمت في المحاور، لا حسب الأهمية:');
+    TAB(['م', 'المؤلف', 'عنوان المصدر', 'الناشر / الجهة', 'سنة النشر'],
+      ((t.sources && t.sources.length ? t.sources : (ctx.subject.sources || [])).map((s, i) => [an(i+1), s.author, s.title, s.publisher, s.year])));
+    P('ملاحظة توثيق: كل فكرة في هذا البحث تعود إلى أحد المصادر المذكورة أعلاه أو إلى شرح معلم المادة داخل الفصل، ولم يُنقل نص حرفي طويل من أي مصدر. ويمكن لمن يريد التوسّع الرجوع إلى هذه المصادر مباشرة، فهي متاحة في مكتبة المدرسة أو في نسخ إلكترونية موثوقة.');
+
+    /* ملاحق */
+    /* محتوى إضافي عند طلب صفحات أكثر */
+    if(target >= 15){
+      H2('ملخص تنفيذي', 'sum');
+      P('يعرض هذا الملخص أهم ما ورد في البحث في صفحة واحدة، لمن يريد قراءة سريعة قبل التفصيل. الموضوع هو «' + t.title + '»، وقد عالجناه في ' + an((t.sections||[]).length) + ' محاور، ثم خرجنا بنتائج وتوصيات. وأهم ما نريد أن يصل إلى القارئ أن الموضوع لا يُفهم من زاوية واحدة، وأن الفهم الجيد يبدأ من السؤال لا من الإجابة الجاهزة.');
+      UL((t.findings || []).slice(0,3));
+      H2('خطة عرض المشروع', 'plan');
+      P('نعرض البحث على الفصل في خمس عشرة شريحة، موزعة كالآتي:');
+      UL([
+        'شريحة الغلاف، ثم أسئلة البحث وأهدافه.',
+        'شريحة عن سبب اختيار الموضوع وأهميته.',
+        'شريحة عن منهج البحث وخطواته.',
+        'شرائح المحاور، لكل محور شريحة بأهم نقاطه.',
+        'شرائح النتائج والتوصيات، ثم «ماذا تعلمنا؟».',
+        'شريحة المصادر، وشريحة ختامية لأسئلة الفصل.'
+      ]);
+    }
+    if(target >= 18){
+      H2('أنشطة صفية مقترحة', 'acts');
+      P('يمكن تحويل هذا البحث إلى نشاط داخل الفصل، لا إلى ورقة تُسلَّم فقط. وهذه أنشطة بسيطة لا تحتاج إمكانات كبيرة، ويمكن تنفيذها في حصة واحدة أو حصتين:');
+      UL([
+        'مناظرة قصيرة بين فريقين: فريق يدافع عن الرأي الأول وفريق عن الرأي الثاني.',
+        'لوحة عرض على حائط الفصل فيها خط زمني أو خريطة ذهنية للموضوع.',
+        'استبيان قصير يوزّع على زملاء الفصل، ثم تحليل نتائجه في الحصة التالية.',
+        'فقرة إذاعية مدرسية من دقيقتين تلخّص أهم نتيجة في البحث.'
+      ]);
+      H2('كيف وثّقنا المصادر', 'docs');
+      P('اعتمدنا في التوثيق على قاعدة بسيطة: كل فكرة ليست من عندنا لها مصدر مكتوب، وكل مصدر نذكر أمامه الجزء الذي استُخدم فيه. وقد سجّلنا أثناء القراءة ملاحظات في بطاقات صغيرة، نكتب فيها الفكرة واسم المصدر ورقم الصفحة إن وُجد، ثم رتّبنا البطاقات تحت محاور البحث.');
+      P('وقد تجنّبنا النقل الحرفي الطويل، لأن البحث المدرسي تدريب على الكتابة لا على النسخ. وحين اضطررنا إلى نقل عبارة قصيرة، وضعناها بين علامتي تنصيص وذكرنا مصدرها. وهذه الطريقة جعلت مراجعة البحث أسهل، لأن كل جملة يمكن الرجوع إلى أصلها.');
+    }
+
+    if(t.timeline && t.timeline.length){
+      H2('ملحق (١): الخط الزمني', 'tl');
+      TAB(['التاريخ / الفترة', 'الحدث'], t.timeline.map(x => [x.when, x.what]));
+    }
+    if(t.glossary && t.glossary.length){
+      H2('ملحق (' + (t.timeline && t.timeline.length ? '٢' : '١') + '): مصطلحات البحث', 'gl');
+      TAB(['المصطلح', 'المعنى'], t.glossary.map(g => [g.term, g.def]));
+    }
+    H2('ملحق: أسئلة للمناقشة', 'qs');
+    P('هذه أسئلة يمكن أن يدور حولها الحوار داخل الفصل بعد عرض البحث، وقد أعددناها لتكون بداية نقاش لا نهاية له:');
+    UL((t.questions || []).map(q => q + ' — ويمكن الإجابة عنها في ضوء ما ورد في البحث.').concat([
+      'ما الجانب الذي لم يتناوله البحث، وتقترح إضافته؟',
+      'هل يمكن تطبيق ما ورد فيه على واقع مدرستنا أو قريتنا؟'
+    ]));
+
+    H2('ملحق: جلسات المشروع البحثي', 'sessions');
+    P('المشروع يمر بست جلسات إشرافية داخل اليوم الدراسي وضمن نصاب المعلم، ثم جلسة عرض نهائي. والمواعيد الآتية موحدة على مستوى الجمهورية، والمدرسة قد تعدّلها، فراجع معلمك:');
+    const S = buildSessionsBlock(ctx);
+    TAB(S.head, S.rows);
+    P('والغياب عن جلسة متابعة يؤثر على الدرجة، لأن التقييم مبني على المشاركة في الجلسات لا على المنتج النهائي وحده. ومن يتعذر حضوره العرض النهائي بعذر قانوني مقبول تُحدَّد له جلسة بديلة.');
+
+    H2('ملحق: كيف يُقيَّم المشروع', 'assess');
+    P('تقييم المشروع في نظام البكالوريا يقوم على خمس مراحل، لكل مرحلة ٢٠٪ من تقييم المشروع، وليس على المنتج النهائي وحده:');
+    UL([
+      'المرحلة الأولى (٢٠٪): صياغة السؤال الرئيسي واقتراح الفكرة الأولى.',
+      'المرحلة الثانية (٢٠٪): توزيع الأدوار وتحديد مسؤولية كل طالب.',
+      'المرحلة الثالثة (٢٠٪): جمع المصادر وتحليل الأدلة والمعلومات.',
+      'المرحلة الرابعة (٢٠٪): إعداد المسودة الأولى وتطويرها حسب ملاحظات المعلم.',
+      'المرحلة الخامسة (٢٠٪): المنتج النهائي والعرض أمام الفصل والتسليم والتأمل في التعلم.'
+    ]);
+    TAB(['المرحلة', 'الوزن', 'أين تظهر في هذا التقرير'], [
+      ['الأولى: صياغة السؤال البحثي', '٢٠٪', '«الخطة البحثية» و«أهداف البحث وأسئلته»'],
+      ['الثانية: توزيع الأدوار', '٢٠٪', 'جدول الأدوار على الغلاف و«توزيع الأدوار بين أعضاء الفريق»'],
+      ['الثالثة: جمع المصادر والتحليل', '٢٠٪', '«الإطار المفاهيمي» والمحاور و«المصادر والمراجع»'],
+      ['الرابعة: المسودة وتطويرها', '٢٠٪', 'المسودة الحالية بعد ملاحظات المشرف في الجلسة الخامسة'],
+      ['الخامسة: المنتج النهائي والعرض', '٢٠٪', 'التقرير النهائي + أوراق الطلاب + العرض التقديمي']
+    ]);
+    P('ودرجة المشروع ١٥ درجة من ١٠٠ داخل سجل الأداءات والتقييمات، ودرجته لا تُخصم من درجة الامتحان التحريري. وإنجاز ٦٠٪ من الأداءات والتقييمات شرط لدخول امتحان الفرصة الأولى. وطلاب الدمج والمكفوفين لا تُحتسب لهم درجة المشروع وتُوزَّع على بقية سجل الأداءات.');
+    H2('إخلاء مسؤولية', 'disc');
+    P('هذا التقرير أُعدّ بمساعدة منصة تنظيم وكتابة، وهي ليست جهة معتمدة من وزارة التربية والتعليم. وعدد الصفحات وحد الكلمات وبنية التقرير قيم افتراضية مبنية على تعليمات متداولة للمدارس، فتراجع مع معلم المادة قبل التسليم، وتُعتمد تعليمات مدرستك عند الاختلاف.');
+    return b;
+  }
+
+  function defaultReco(ctx){
+    const t = ctx.topic;
+    return [
+      'تخصيص حصة نشاط داخل المدرسة لمناقشة موضوع «' + t.title + '» مع الطلاب.',
+      'تشجيع الطلاب على القراءة في ' + joinAr((t.keywords||[]).slice(0,2)) + ' من مصادر متعددة لا من مصدر واحد.',
+      'توثيق أي بحث مدرسي بمراجعه، لأن التوثيق جزء من البحث لا زيادة عليه.',
+      'ربط موضوع البحث بمادة ' + ctx.subject.name + ' في صورة نشاط صفي أو لوحة عرض على حائط الفصل.'
+    ];
+  }
+
+  /* ---------- تقسيم الصفحات ---------- */
+  function paginate(blocks, budget){
+    const sheets = [];
+    let cur = [], w = 0;
+    for(const bl of blocks){
+      const bw = bl.w || 12;
+      if(cur.length && w + bw > budget){
+        // ما نسيبهاش عنوان في آخر صفحة لوحده
+        while(cur.length && cur[cur.length-1].t === 'h2'){
+          const h = cur.pop();
+          sheets.push(cur); cur = [h]; w = h.w || 10;
+          break;
+        }
+        if(cur.length && cur[cur.length-1].t !== 'h2'){ sheets.push(cur); cur = []; w = 0; }
+        if(!cur.length){ cur = [bl]; w = bw; continue; }
+      }
+      cur.push(bl); w += bw;
+    }
+    if(cur.length) sheets.push(cur);
+    return sheets;
+  }
+
+  function buildResearch(ctx){
+    const blocks = buildBlocks(ctx, Math.max(6, ctx.pages));
+    const target = Math.max(6, ctx.pages);
+    let best = null;
+    for(let budget = 60; budget <= 900; budget += 1){
+      const sheets = paginate(blocks, budget);
+      const total = sheets.length + 2; // غلاف + محتويات
+      const diff = Math.abs(total - target);
+      const minW = sheets.reduce((m, sh) => Math.min(m, sh.reduce((a, x) => a + (x.w || 0), 0)), 1e9);
+      const better = !best || diff < best.diff || (diff === best.diff && minW > best.minW);
+      if(better) best = {sheets, budget, diff, total, minW};
+      if(diff === 0 && minW >= 140) break;
+    }
+    const sheets = best.sheets;
+
+    // أرقام صفحات أقسام المحتويات
+    const toc = [];
+    sheets.forEach((sh, si) => {
+      sh.forEach(bl => { if(bl.t === 'h2' && bl.id) toc.push({id: bl.id, title: bl.x, page: si + 3}); });
+    });
+    return {sheets, toc, totalPages: sheets.length + 2};
+  }
+
+  /* ---------- العرض التقديمي ---------- */
+  function buildSlides(ctx){
+    const t = ctx.topic, f = ctx.form, s = [];
+    const who = (ctx.teamList ? ctx.teamList : ctx.team) + ' — ' + ctx.school + (ctx.classNo !== DOTS ? ' — فصل ' + ctx.classNo : '');
+    s.push({kind:'cover', kick:'مشروع بحثي · ' + ctx.subject.name, title: t.title,
+      sub: 'الصف الثاني الثانوي — ' + TEACHER, who: who + ' · بإشراف ' + ctx.teacher + ' · ' + ctx.due});
+
+    s.push({kind:'points', kick:'خطة العرض', title:'عن إيه هنتكلم؟',
+      bullets: ['أسئلة البحث وأهدافه', 'المحاور الأساسية: ' + joinAr(topicSections(ctx).slice(0,3).map(x=>x.title)), 'النتائج والتوصيات', 'المصادر التي اعتمدنا عليها']});
+
+    s.push({kind:'points', kick:'لماذا هذا الموضوع؟', title:'ليه اخترنا «' + t.title + '»؟',
+      bullets: [ (t.summary || '').slice(0, 150),
+        'الموضوع يمسّ حياتنا اليومية ولا يُفهم من نظرة واحدة.',
+        'يسمح بالمقارنة بين آراء مختلفة بدل رأي واحد.',
+        'يتصل مباشرة بمادة ' + ctx.subject.name + ' ومنهجها.']});
+
+    s.push({kind:'points', kick:'المنهج', title:'إزاي عملنا البحث؟',
+      bullets: ['قرأنا المصادر الأساسية وسجلنا الملاحظات.', 'صنّفنا المعلومات في محاور بدل سرد متصل.', 'قارنّا الآراء ورجّحنا الأقرب للدليل.', 'راجعنا المسودة مع معلم المادة ثم وثّقنا المصادر.']});
+
+    const secs = topicSections(ctx).slice(0, 6);
+    secs.forEach((sec, i) => {
+      s.push({kind:'points', kick:'المحور ' + an(i+1), title: sec.title,
+        bullets: (sec.points && sec.points.length ? sec.points : (sec.paragraphs || []).slice(0,3)).slice(0,4)});
+    });
+
+    const pool = [
+      {kind:'points', kick:'مفاهيم', title:'مصطلحات لازم نعرفها', bullets: (t.keywords||[]).map(k => '«' + k + '»: من المصطلحات المفتاحية في البحث.')},
+      {kind:'points', kick:'مقارنة', title:'آراء مختلفة في الموضوع', bullets: ['رأي يرجّح جانب الأسباب الظاهرة.', 'رأي يرجّح الجذور الأعمق والسياق.', 'رأينا: لا يمكن الفصل بينهما، والدليل هو الحكم.']},
+      {kind:'points', kick:'التحليل', title:'قراءة أعمق للموضوع', bullets: ['الأسباب ليست واحدة، بل تراكم عوامل.', 'النتائج تختلف باختلاف الزمان والمكان.', 'الدرس المستفاد أهم من المعلومات المحفوظة.']},
+      {kind:'points', kick:'أسئلة', title:'أسئلة للنقاش', bullets: (t.questions||[]).slice(0,3)}
+    ];
+    let pi = 0;
+    while(s.length < 12 && pi < pool.length) s.push(pool[pi++]);
+
+    s.push({kind:'points', kick:'النتائج', title:'إيه اللي وصلنا له؟', bullets: (t.findings||[]).slice(0,4)});
+    s.push({kind:'points', kick:'التوصيات', title:'بنوصي بإيه؟', bullets: (t.recommendations && t.recommendations.length ? t.recommendations : defaultReco(ctx)).slice(0,4)});
+    s.push({kind:'points', kick:'ماذا تعلمنا؟', title:'ماذا تعلمنا من المشروع؟',
+      bullets: ['البحث ليس تجميع معلومات، بل ترتيبها ثم الحكم عليها.', 'العمل الجماعي يوزّع الجهد ويحسّن النتيجة.', 'توثيق المصدر جزء من البحث لا زيادة عليه.', 'السؤال الجيد أهم من الإجابة السريعة.']});
+    s.push({kind:'points', kick:'المصادر', title:'اعتمدنا على', bullets: (t.sources||[]).slice(0,4).map(x => x.author + ' — ' + x.title)});
+    s.push({kind:'end', kick:'شكراً لحسن استماعكم', title:'أسئلتكم؟', bullets: ['فريق العمل: ' + (ctx.teamList || ctx.team), ctx.teacher + ' — ' + ctx.school, ctx.due]});
+    return s.slice(0, 15);
+  }
+
+  /* ---------- أوراق الطلاب ---------- */
+  function buildPapers(ctx){
+    const t = ctx.topic, secs = topicSections(ctx), out = [];
+    const n = ctx.count;
+    const qs = (t.questions || []);
+    const share = (function(list, parts){
+      const out = [];
+      for(let i = 0; i < parts; i++){
+        const from = Math.floor(i * list.length / parts);
+        const to = Math.floor((i + 1) * list.length / parts);
+        out.push(list.slice(from, Math.max(to, from + (i < list.length ? 1 : 0))));
+      }
+      return out;
+    })(qs, Math.max(1, n));
+    for(let i = 0; i < n; i++){
+      const sec = secs[i % secs.length];
+      const nextSec = secs[(i+1) % secs.length];
+      const mine = share[i] || [];
+      const ang = (Array.isArray(t.angles) && t.angles[i]) ? String(t.angles[i].angle || '') : '';
+      const subQ = ang ? ang : (mine.length ? mine.join(' / ') : (qs.length ? qs[i % qs.length] : ''));
+      const name = (ctx.studentNames || [])[i] || DOTS;
+      out.push({
+        kind:'explain', student: name, part: sec.title, role: roleOf(i), question: subQ,
+        paragraphs: [
+          subQ ? (ang ? ('زاويتي في هذا البحث: «' + subQ + '»، ودوري داخل الفريق: ' + roleOf(i) + '.') : ('أسئلتي الفرعية في هذا البحث: «' + subQ + '»، ودوري داخل الفريق: ' + roleOf(i) + '.')) : '',
+          'في هذا الجزء من البحث تناولتُ محور «' + sec.title + '»، وأحاول هنا أن أشرحه بلغتي كما فهمته من المصادر، لا أن أنقل كلامها.',
+          (sec.paragraphs || [])[0] || '',
+          (sec.paragraphs || [])[1] || '',
+          'وأهم ما خرجتُ به من هذا المحور: ' + ((sec.points || [])[0] || 'أن الفهم يحتاج قراءة أكثر من مصدر لا الاكتفاء بمصدر واحد.') + ' وهذا الجزء مرتبط بمحور «' + nextSec.title + '»، لأن كل محور يمهّد للذي بعده وينتهي إلى نتيجة واحدة.'
+        ].filter(Boolean)
+      });
+      out.push({
+        kind:'sources', student: name, part: sec.title,
+        sources: (t.sources || []).map(s => ({...s, use: 'استخدمته في: ' + sec.title})),
+        note: 'جمعتُ هذه المصادر بنفسي وراجعتُها، وكل معلومة في هذا البحث يمكن الرجوع فيها إلى أحدها. وقد ذكرتُ أمام كل مصدر الجزء الذي استعنت به فيه، لأن التوثيق يجعل البحث قابلًا للمراجعة.'
+      });
+    }
+    return out;
+  }
+
+  /* ---------- الموقع (٥ صفحات) ---------- */
+  function buildSite(ctx){
+    const t = ctx.topic, secs = topicSections(ctx);
+    return [
+      {id:'home', label:'الرئيسية', kind:'hero', title:t.title,
+       sub:ctx.subject.name + ' · ' + ctx.school + ' · ' + ctx.due,
+       body:['مشروع بحثي من إعداد ' + ctx.team + '، بإشراف ' + ctx.teacher + '.'],
+       list:(t.keywords||[]).map(k=>'محور: '+k)},
+      {id:'intro', label:'المقدمة والأهداف', title:'المقدمة وأهداف البحث',
+       body:[ (t.intro||[])[0] || '', 'أهداف البحث: ' + joinAr((t.questions||[]).slice(0,3)) ],
+       list:[]},
+      {id:'body', label:'المحاور', title:'محاور البحث',
+       body:[ (secs[0] && (secs[0].paragraphs||[])[0]) || '', (secs[1] && (secs[1].paragraphs||[])[0]) || '' ],
+       list: secs.map((s,i)=> an(i+1) + '. ' + s.title)},
+      {id:'results', label:'النتائج', title:'النتائج والتوصيات',
+       body:['أهم ما توصّل إليه البحث:'],
+       list:(t.findings||[]).slice(0,4).concat((t.recommendations||[]).slice(0,2))},
+      {id:'refs', label:'المصادر', title:'المصادر والمراجع',
+       body:['اعتمد البحث على المصادر الآتية:'],
+       list:(t.sources||[]).map(s=>s.author+' — '+s.title+' — '+s.publisher+' ('+s.year+')')}
+    ];
+  }
+
+  /* ---------- نص للنسخ ---------- */
+  function plainText(ctx, research){
+    const L = [];
+    const head = (x) => L.push('', x, '='.repeat(Math.min(40, x.length)));
+    L.push('مشروع بحثي: ' + ctx.topic.title);
+    L.push('المادة: ' + ctx.subject.name + ' — الصف الثاني الثانوي (' + TEACHER + ')');
+    L.push('المدرسة: ' + ctx.school + ' — الإدارة: ' + ctx.admin);
+    L.push('المعلم: ' + ctx.teacher + (ctx.group ? ' — المجموعة: ' + ctx.group : '') + ' — الفصل: ' + ctx.classNo);
+    L.push('تاريخ البدء: ' + ctx.start + ' — التسليم: ' + ctx.due);
+    if(ctx.teamList) L.push('الطلاب: ' + ctx.teamList);
+    research.sheets.forEach((sh, si) => {
+      L.push('', '— صفحة ' + an(si + 3) + ' —');
+      sh.forEach(bl => {
+        if(bl.t === 'h2') head(bl.x);
+        else if(bl.t === 'h3') L.push('', bl.x);
+        else if(bl.t === 'p') L.push(bl.x);
+        else if(bl.t === 'ul') bl.x.forEach(i => L.push('• ' + i));
+        else if(bl.t === 'table'){ L.push(bl.head.join(' | ')); bl.rows.forEach(r => L.push(r.join(' | '))); }
+      });
+    });
+    return L.join('\n');
+  }
+
+  window.ENGINE = {makeCtx, buildResearch, buildSlides, buildPapers, buildSite, plainText, an, esc, wc, DOTS, TEACHER, fmtDate, roleOf, SESSIONS, FINAL_DAY};
+})();
+
+</script>
+<script>
+/* ================= UI ================= */
+(function(){
+  const E = window.ENGINE, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const an = E.an, esc = E.esc, DOTS = E.DOTS;
+  const KEY = 'ms_research_project_v1';
+  const PAGES = [7, 9, 11, 13, 15, 17];
+  const OFFICIAL = {arabic: true, english: true}; // المواد اللي عندها قائمة رسمية منشورة
+
+  /* ================= البيانات والحساب (من السيرفر) ================= */
+  const API = 'https://mahpay-api.mahmoud11ashraf2.workers.dev';
+  const TKEY = 'bac_token_v2';
+  const CFG = {price: {single: 30, bundle: 100, count: 4}};
+  const PRICES = {single: 30, bundle: 100, count: 4};
+  let ME = null;
+  let CATALOG = null;
+
+  function tok(){ try{ return localStorage.getItem(TKEY) || ''; }catch(e){ return ''; } }
+  function setTok(t){ try{ if(t) localStorage.setItem(TKEY, t); else localStorage.removeItem(TKEY); }catch(e){} }
+
+  function apiFetch(path, opts){
+    opts = opts || {};
+    const headers = {'content-type': 'application/json'};
+    const t = tok();
+    if(t) headers['authorization'] = 'Bearer ' + t;
+    return fetch(API + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(r => r.json().catch(() => ({ok:false, error:'bad_json'})))
+      .then(r => {
+        if(r && r.error === 'unauthorized'){ setTok(''); ME = null; paintAccount(); }
+        return r || {ok:false};
+      });
+  }
+
+  function isEntitled(id){ return !!(ME && ME.unlocked && ME.unlocked.indexOf(id) >= 0); }
+  function creditsLeft(){ return ME ? (ME.credits || 0) : 0; }
+
+  function paintAccount(){
+    const b = $('#acctBtn');
+    if(!b) return;
+    const nm = ME ? String(ME.name || ME.phone).trim().split(/\s+/)[0] : '';
+    b.textContent = ME ? ('حسابي · ' + nm) : 'دخول';
+    b.classList.toggle('on', !!ME);
+  }
+
+  function applyMe(r){
+    if(!r || !r.ok) return false;
+    ME = {phone: r.phone, name: r.name, school: r.school, unlocked: r.unlocked || [], credits: r.credits || 0, orders: r.orders || [], is_test: !!r.is_test};
+    paintAccount();
+    return true;
+  }
+
+  function refreshMe(){
+    if(!tok()){ ME = null; paintAccount(); return Promise.resolve(null); }
+    return apiFetch('/api/me').then(r => { applyMe(r); return ME; }).catch(() => ME);
+  }
+
+  function money(n){ return an(n) + ' جنيه'; }
+  function subjById(id){ return (window.SUBJECTS || []).filter(s => s.id === id)[0] || null; }
+
+  function paintPricePill(){
+    const el = $('#pricePill');
+    if(el) el.innerHTML = '<b>مجاني</b> · كل البحوث مفتوحة';
+  }
+  function paintPrices(){
+    const a = $('#payPriceSingle'), b = $('#payBundleText'), amt = $('#ordAmount');
+    if(a) a.textContent = 'مجاني';
+    if(b) b.textContent = 'كل البحوث مفتوحة';
+    if(amt && !amt.value) amt.placeholder = String(PRICES.single);
+    const fp = $('#formPrice');
+    if(fp) fp.innerHTML = 'كل البحوث مفتوحة على حسابك — مفيش دفع';
+    const bb = $('#bundleBtn');
+    if(bb){ bb.textContent = 'كل البحوث مفتوحة'; bb.hidden = true; }
+    paintPricePill();
+  }
+
+  function loadConfig(){
+    return fetch('config.json?x=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(c => {
+      if(c && Array.isArray(c.pages) && c.pages.length) window.__PAGES = c.pages;
+      CFG.maintenance = !!(c && c.maintenance);
+    }).catch(() => {});
+  }
+
+  function loadPrices(){
+    return apiFetch('/api/prices').then(r => {
+      if(r && r.ok){
+        if(+r.single) PRICES.single = +r.single;
+        if(+r.bundle) PRICES.bundle = +r.bundle;
+        if(+r.bundle_count) PRICES.count = +r.bundle_count;
+      }
+      paintPrices();
+    }).catch(() => paintPrices());
+  }
+
+  function loadCatalog(force){
+    if(CATALOG && !force) return Promise.resolve(CATALOG);
+    return apiFetch('/api/catalog').then(r => {
+      if(!r || !r.ok || !r.subjects) throw new Error('catalog');
+      CATALOG = r.subjects;
+      window.SUBJECTS = CATALOG.map(s => ({id: s.id, name: s.name, icon: s.icon, desc: s.desc, topics: s.topics || []}));
+      if(r.prices){
+        if(+r.prices.single) PRICES.single = +r.prices.single;
+        if(+r.prices.bundle) PRICES.bundle = +r.prices.bundle;
+        if(+r.prices.count) PRICES.count = +r.prices.count;
+      }
+      paintPrices();
+      return CATALOG;
+    }).catch(() => { if(!CATALOG) CATALOG = []; if(!window.SUBJECTS) window.SUBJECTS = []; return CATALOG; });
+  }
+
+  function ensureSubject(id){ return loadCatalog(); }
+
+  function ensureTopic(topicId){
+    const found = topic(topicId);
+    if(!found) return Promise.resolve(null);
+    if(found.topic.__full) return Promise.resolve(found);
+    return apiFetch('/api/research/' + encodeURIComponent(topicId)).then(r => {
+      if(!r || !r.ok) return found;
+      const t = r.topic;
+      t.__full = true;
+      const s = subjById(found.subject.id);
+      const idx = (s.topics || []).findIndex(x => x.id === topicId);
+      if(idx >= 0) s.topics[idx] = Object.assign({}, s.topics[idx], t);
+      return topic(topicId) || found;
+    }).catch(() => found);
+  }
+
+  /* ================= شاشة المواد ================= */
+  function renderSubjectGrid(){
+    const g = $('#subjectGrid');
+    if(!g) return;
+    const list = (window.SUBJECTS || []).filter(s => {
+      const c = (CATALOG || []).filter(x => x.id === s.id)[0];
+      return !c || c.visible !== false;
+    });
+    g.innerHTML = list.map((s, i) => {
+      const count = (s.topics || []).length;
+      return '<button type="button" class="subj-card" data-sub="' + s.id + '" style="--i:' + i + '">' +
+        '<span class="subj-ico">' + esc(s.icon || letterOf(s.name)) + '</span>' +
+        '<span class="subj-main"><b>' + esc(s.name) + '</b><small>' + esc(s.desc || '') + '</small></span>' +
+        '<span class="subj-side"><span class="subj-count">' + an(count) + ' موضوع</span>' +
+        (badgeOf(s) ? '<span class="tag off">' + esc(badgeOf(s)) + '</span>' : '') + '</span>' +
+        '</button>';
+    }).join('');
+    const totalTopics = list.reduce((n, s) => n + ((s.topics || []).length), 0);
+    const stats = $$('[data-count]');
+    if(stats[0]) stats[0].dataset.count = String(list.length);
+    if(stats[1]) stats[1].dataset.count = String(totalTopics);
+    const c = $('#subjCount');
+    if(c) c.textContent = an(list.length) + ' مواد · ' + an(totalTopics) + ' موضوع · باقي المواد بنضيفها لما توصلنا قوائم مشروعاتها الرسمية';
+  }
+
+  function openSubjectScreen(id){
+    state.subjectId = id; state.topicId = null;
+    const s = subjById(id) || {};
+    const kick = $('#subjKicker'), tt = $('#subjTitle');
+    if(kick) kick.textContent = badgeOf(s) || 'أفكار بحثية';
+    if(tt) tt.textContent = s.name || '';
+    renderTopics();
+    show('screen-topics');
+  }
+
+  function parseRoute(){
+    const h = location.hash || '';
+    const m = h.match(/^#\/subject\/([a-z0-9_\-]+)/i);
+    if(m) return {name: 'subject', id: m[1]};
+    if(/^#\/my/.test(h)) return {name: 'my'};
+    if(/^#\/auth/.test(h)) return {name: 'auth'};
+    if(/^#p=/.test(h)) return {name: 'project'};
+    return {name: 'home'};
+  }
+
+  function route(){
+    const r = parseRoute();
+    if(r.name === 'subject'){
+      const s0 = subjById(r.id);
+      if(!s0){ location.hash = '#/'; return Promise.resolve(); }
+      state.subjectId = r.id;
+      openSubjectScreen(r.id);
+      return Promise.resolve();
+    }
+    if(r.name === 'project') return bootFromHash().then(ok => { if(!ok) show('screen-home'); });
+    if(r.name === 'my'){
+      if(!ME){ showAuth('login'); return Promise.resolve(); }
+      renderMy(); show('screen-my'); return Promise.resolve();
+    }
+    if(r.name === 'auth'){ showAuth('login'); return Promise.resolve(); }
+    show('screen-home');
+    return Promise.resolve();
+  }
+
+  /* ================= حركة ================= */
+  const BADGE_TEXT = {guide:'من دليل المعلم', book:'من كراسة الوزارة', official:'القائمة الرسمية'};
+  function badgeOf(s){
+    if(!s) return '';
+    if(s.badge && BADGE_TEXT[s.badge]) return BADGE_TEXT[s.badge];
+    return (s.badge === 'official' || OFFICIAL[s.id]) ? BADGE_TEXT.official : '';
+  }
+  const STEP_OF = {'screen-home': 1, 'screen-topics': 2, 'screen-form': 3, 'screen-lock': 3, 'screen-result': 3, 'screen-loading': 3};
+  function setStep(n){
+    $$('#stepsBar .st').forEach(el => {
+      const v = +el.dataset.st;
+      el.classList.toggle('on', v === n);
+      el.classList.toggle('done', v < n);
+    });
+  }
+  function animateIn(el){
+    if(!el) return;
+    el.classList.remove('anim');
+    void el.offsetWidth;
+    el.classList.add('anim');
+    clearTimeout(el.__animT);
+    el.__animT = setTimeout(() => el.classList.remove('anim'), 340);
+  }
+  function countUp(){
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('[data-count]').forEach(el => {
+      const to = +el.dataset.count || 0;
+      if(reduce){ el.textContent = an(to); return; }
+      const t0 = performance.now(), dur = 780;
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        el.textContent = an(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if(p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+  function bindScroll(){
+    const bar = document.querySelector('.topbar');
+    if(!bar) return;
+    const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, {passive: true});
+    onScroll();
+  }
+  function tap(el){
+    if(!el) return;
+    el.classList.add('busy');
+    setTimeout(() => el.classList.remove('busy'), 420);
+  }
+
+  const state = {
+    subjectId: (window.SUBJECTS[0] || {}).id,
+    topicId: null,
+    form: {students: [''], school: '', admin: '', teacher: '', group: '', classNo: '', start: '', due: '', pages: 12},
+    project: null,
+    orderKind: 'single',
+    view: 'research',
+    slide: 0,
+    sitePage: 0
+  };
+
+  function letterOf(name){
+    const clean = String(name || '').replace(/^ال/, '');
+    return clean.charAt(0) || '•';
+  }
+  const subject = id => window.SUBJECTS.find(s => s.id === id) || window.SUBJECTS[0];
+  const topic = id => { for(const s of window.SUBJECTS){ const t = s.topics.find(t => t.id === id); if(t) return {subject: s, topic: t}; } return null; };
+
+
+  /* ================= الحساب والدفع (كله على السيرفر) ================= */
+  function normPhoneLocal(v){
+    let d = String(v || '').replace(/\D/g, '');
+    if(d.indexOf('0020') === 0) d = '0' + d.slice(4);
+    else if(d.indexOf('20') === 0 && d.length === 12) d = '0' + d.slice(2);
+    if(/^1[0125]\d{8}$/.test(d)) d = '0' + d;
+    return /^01[0125]\d{8}$/.test(d) ? d : '';
+  }
+  function fieldErr(id, msg){
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(!msg){ el.hidden = true; el.textContent = ''; return; }
+    el.textContent = msg; el.hidden = false;
+  }
+  function orderErr(msg){ fieldErr('orderErr', msg); }
+
+  function setAuthMode(mode){
+    $$('[data-auth]').forEach(b => b.classList.toggle('on', b.dataset.auth === mode));
+    const l = $('#loginForm'), sg = $('#signupForm');
+    if(l) l.hidden = mode !== 'login';
+    if(sg) sg.hidden = mode !== 'signup';
+    fieldErr('loginErr', ''); fieldErr('suErr', '');
+  }
+  function showAuth(mode){ setAuthMode(mode || 'login'); show('screen-auth'); }
+
+  function afterAuth(r){
+    setTok(r.token);
+    applyMe(r);
+    toast('أهلاً ' + (r.name || '') + ' ✓');
+    loadCatalog(true).then(() => { renderChips(); renderTopics(); renderMy(); });
+    if(/^#\/auth/.test(location.hash || '')) location.hash = '#/';
+    if(state.pending){ state.pending = false; setTimeout(generate, 60); return; }
+    route();
+  }
+
+  function bindAuth(){
+    $$('[data-auth]').forEach(b => b.addEventListener('click', () => setAuthMode(b.dataset.auth)));
+    const lf = $('#loginForm');
+    if(lf) lf.addEventListener('submit', ev => {
+      ev.preventDefault();
+      fieldErr('loginErr', '');
+      const phone = normPhoneLocal($('#loginPhone').value);
+      const pass = $('#loginPass').value || '';
+      if(!phone) return fieldErr('loginErr', 'رقم التليفون مش صح. اكتبه كده: 01xxxxxxxxx');
+      if(pass.length < 4) return fieldErr('loginErr', 'اكتب كلمة السر.');
+      const btn = $('#loginBtn'); btn.disabled = true; btn.textContent = 'بيدخل…';
+      apiFetch('/api/auth/login', {method: 'POST', body: {phone: phone, password: pass}}).then(r => {
+        btn.disabled = false; btn.textContent = 'دخول';
+        if(!r || !r.ok) return fieldErr('loginErr', (r && r.message) || 'مش قادر أدخل. جرّب تاني.');
+        $('#loginPass').value = '';
+        afterAuth(r);
+      }).catch(() => { btn.disabled = false; btn.textContent = 'دخول'; fieldErr('loginErr', 'مشكلة في الاتصال. جرّب تاني.'); });
+    });
+    const sf = $('#signupForm');
+    if(sf) sf.addEventListener('submit', ev => {
+      ev.preventDefault();
+      fieldErr('suErr', '');
+      const name = ($('#suName').value || '').trim();
+      const phone = normPhoneLocal($('#suPhone').value);
+      const school = ($('#suSchool').value || '').trim();
+      const pass = $('#suPass').value || '';
+      if(name.length < 3) return fieldErr('suErr', 'اكتب اسمك بالكامل.');
+      if(!phone) return fieldErr('suErr', 'رقم التليفون مش صح. اكتبه كده: 01xxxxxxxxx');
+      if(pass.length < 6) return fieldErr('suErr', 'كلمة السر لازم ٦ حروف على الأقل.');
+      const btn = $('#suBtn'); btn.disabled = true; btn.textContent = 'بيعمل الحساب…';
+      apiFetch('/api/auth/signup', {method: 'POST', body: {name: name, phone: phone, school: school, password: pass}}).then(r => {
+        btn.disabled = false; btn.textContent = 'إنشاء الحساب';
+        if(!r || !r.ok) return fieldErr('suErr', (r && r.message) || 'مش قادر أعمل الحساب. جرّب تاني.');
+        $('#suPass').value = '';
+        afterAuth(r);
+      }).catch(() => { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; fieldErr('suErr', 'مشكلة في الاتصال. جرّب تاني.'); });
+    });
+    const back = $('#authBack');
+    if(back) back.addEventListener('click', () => show('screen-home'));
+  }
+
+  /* ---------- متابعة الطلب ---------- */
+  let pollT = null;
+  function stopPoll(){ if(pollT){ clearInterval(pollT); pollT = null; } }
+  function startPoll(topicId){
+    stopPoll();
+    pollT = setInterval(() => {
+      refreshMe().then(m => {
+        if(!m) return;
+        const ok = topicId ? isEntitled(topicId) : creditsLeft() > 0;
+        if(!ok) return;
+        stopPoll();
+        const done = $('#orderDone');
+        if(done && !done.hidden){
+          done.innerHTML = '<b style="font-size:16px;color:#8fe3c0">اتفتح ✓</b><p>' +
+            (topicId ? 'البحث بقى مفتوح على حسابك.' : 'الباقة اتفعّلت — اختار البحوث اللي عايزها.') + '</p>';
+        }
+        toast('تم التفعيل ✓');
+        if(topicId && isEntitled(topicId) && state.pending){ state.pending = false; generate(); }
+        else { renderMy(); renderTopics(); }
+      });
+    }, 15000);
+  }
+
+  function bindPay(){
+    const copyBtn = $('#payCopyBtn');
+    if(copyBtn && !copyBtn.dataset.bound){
+      copyBtn.dataset.bound = '1';
+      copyBtn.addEventListener('click', () => {
+        const num = '01558288143';
+        if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(num).then(() => toast('اتنسخ الرقم'), () => toast(num));
+        else toast(num);
+      });
+    }
+
+    const orderForm = $('#orderForm');
+    if(orderForm && !orderForm.dataset.bound){
+      orderForm.dataset.bound = '1';
+      orderForm.addEventListener('submit', ev => {
+        ev.preventDefault();
+        orderErr('');
+        if(!ME){ showAuth('login'); return; }
+        const kind = state.orderKind === 'bundle' ? 'bundle' : 'single';
+        const school = ($('#ordSchool').value || '').trim();
+        const transfer = ($('#ordTransfer').value || '').trim();
+        const amount = $('#ordAmount').value || '';
+        if(kind === 'single' && !state.topicId) return orderErr('اختار البحث تاني من الأول.');
+        if(school.length < 2) return orderErr('اكتب اسم المدرسة.');
+        if(transfer.replace(/[^A-Za-z0-9]/g, '').length < 4) return orderErr('اكتب رقم عملية التحويل من رسالة فودافون كاش.');
+        const btn = $('#orderBtn'); btn.disabled = true; btn.textContent = 'بيتبعت…';
+        apiFetch('/api/order', {
+          method: 'POST',
+          body: {kind: kind, topic_id: kind === 'single' ? state.topicId : null, school: school, transfer_no: transfer, amount: amount, note: ($('#ordNote').value || '').trim()}
+        }).then(r => {
+          btn.disabled = false; btn.textContent = 'إرسال الطلب';
+          if(!r || !r.ok) return orderErr((r && r.message) || 'مش قادر أبعت الطلب. جرّب تاني.');
+          const id = r.order && r.order.id;
+          orderForm.hidden = true;
+          const done = $('#orderDone');
+          done.hidden = false;
+          done.innerHTML = '<b style="font-size:16px;color:#f3dca0">طلبك وصل ✓</b>' +
+            '<div class="big-num">طلب #' + id + '</div>' +
+            '<p>هيتفعّل بعد ما نتأكد من التحويل.<br>سيب الصفحة مفتوحة — أول ما يتأكد هيتفتح لوحده على حسابك.<br>مش محتاج كود ولا حاجة.</p>';
+          startPoll(kind === 'single' ? state.topicId : null);
+        }).catch(() => {
+          btn.disabled = false; btn.textContent = 'إرسال الطلب';
+          orderErr('مشكلة في الاتصال. جرّب تاني.');
+        });
+      });
+    }
+
+    const back = $('#lockBack');
+    if(back && !back.dataset.bound){
+      back.dataset.bound = '1';
+      back.addEventListener('click', () => { stopPoll(); show('screen-topics'); });
+    }
+  }
+
+  /* ---------- حسابي ---------- */
+  function orderStatusLabel(st){
+    return st === 'pending' ? 'مستني المراجعة' : st === 'approved' ? 'متفعّل' : st === 'rejected' ? 'مرفوض' : st === 'revoked' ? 'ملغي' : st;
+  }
+  function orderStatusClass(st){
+    return st === 'approved' ? 'ok' : st === 'pending' ? 'wait' : 'no';
+  }
+  function renderMy(){
+    if(!ME) return;
+    const nm = $('#myName'), ph = $('#myPhone'), c1 = $('#myCount'), c2 = $('#myCredits');
+    if(nm) nm.textContent = ME.name || 'حسابي';
+    if(ph) ph.textContent = ME.phone;
+    if(c1) c1.textContent = an((ME.unlocked || []).length);
+    if(c2) c2.textContent = an(ME.credits || 0);
+
+    const list = $('#myList');
+    if(list){
+      const items = (ME.unlocked || []).map(id => {
+        const f = topic(id);
+        return {id: id, title: f ? f.topic.title : id, subject: f ? f.subject.name : ''};
+      });
+      list.innerHTML = items.length
+        ? items.map(it => '<div class="my-row"><div><b>' + esc(it.title) + '</b><small>' + esc(it.subject) + '</small></div>' +
+            '<button class="btn mini primary" data-open="' + esc(it.id) + '" type="button">افتح</button></div>').join('')
+        : '<p class="hint">لسه مفيش بحث مفتوح على حسابك. اختار بحث من المواد، وادفع، وهيتفتح هنا لوحده.</p>';
+      const lbl = $('#myCountLbl');
+      if(lbl) lbl.textContent = an(items.length) + ' بحث';
+    }
+
+    const ob = $('#myOrders');
+    if(ob){
+      const os = ME.orders || [];
+      ob.innerHTML = os.length
+        ? os.map(o => '<div class="my-row"><div><b>' + esc(o.topic || ('طلب #' + o.id)) + '</b><small>' +
+            esc(o.subject || '') + ' · طلب #' + o.id + ' · ' + esc(String(o.created_at || '').slice(0, 10)) + '</small></div>' +
+            '<span class="st ' + orderStatusClass(o.status) + '">' + orderStatusLabel(o.status) + '</span></div>').join('')
+        : '<p class="hint">مفيش طلبات لسه.</p>';
+    }
+  }
+
+  /* ---------- مشاركة/فتح مشروع من لينك ---------- */
+  function b64enc(str){
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for(let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64dec(s){
+    s = s.replace(/-/g, '+').replace(/_/g, '/');
+    while(s.length % 4) s += '=';
+    const bin = atob(s);
+    const bytes = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function payloadFromState(){
+    return {
+      t: state.topicId,
+      n: (state.form.students || []).filter(x => x && x.trim()),
+      s: state.form.school, a: state.form.admin, te: state.form.teacher,
+      g: state.form.group, c: state.form.classNo,
+      d1: state.form.start, d2: state.form.due, p: +state.form.pages || 12
+    };
+  }
+  function projectLink(){
+    return location.origin + location.pathname + '#p=' + b64enc(JSON.stringify(payloadFromState()));
+  }
+  function applyPayload(obj){
+    if(!obj) return false;
+    const found = topic(obj.t || obj.topicId);
+    if(!found) return false;
+    state.subjectId = found.subject.id;
+    state.topicId = found.topic.id;
+    const st = obj.n || obj.students;
+    state.form = {
+      students: (Array.isArray(st) && st.length ? st : ['']).slice(0,5).map(x => String(x || '')),
+      school: obj.s || obj.school || '', admin: obj.a || obj.admin || '',
+      teacher: obj.te || obj.teacher || '', group: obj.g || obj.group || '',
+      classNo: obj.c || obj.classNo || '', start: obj.d1 || obj.start || '',
+      due: obj.d2 || obj.due || '',
+      pages: Math.min(24, Math.max(6, +obj.p || +obj.pages || 12))
+    };
+    return true;
+  }
+  function readHash(){
+    const raw = (location.hash || '').replace(/^#/, '');
+    if(!raw) return null;
+    const m = raw.match(/(?:^|&)p=([^&]+)/);
+    if(!m) return null;
+    let val = m[1];
+    try{ val = decodeURIComponent(val); }catch(e){}
+    try{ return JSON.parse(b64dec(val)); }catch(e){ return null; }
+  }
+
+  /* ---------- toast ---------- */
+  let toastT;
+  function toast(msg){
+    const el = $('#toast'); el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600);
+  }
+
+  /* ---------- screens ---------- */
+  function show(id){
+    $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+    animateIn(document.getElementById(id));
+    setStep(STEP_OF[id] || 1);
+    window.scrollTo({top: 0, behavior: 'auto'});
+  }
+
+  /* ---------- topics ---------- */
+  function renderChips(){
+    const box = $('#subjectChips');
+    if(!box) return;
+    box.innerHTML = window.SUBJECTS.map(s =>
+      '<button type="button" class="chip' + (s.id === state.subjectId ? ' on' : '') + '" data-sub="' + s.id + '">' +
+      '<span class="ic">' + esc(letterOf(s.name)) + '</span>' + esc(s.name) + '<small>' + an(s.topics.length) + '</small></button>').join('');
+  }
+  function retryBox(msg){
+    return '<div class="retry-box"><b>مش قادر أحمّل بيانات المادة</b><p>' + esc(msg) + '</p>' +
+      '<button class="btn primary" type="button" id="retryBtn">جرّب تاني</button></div>';
+  }
+  function bindRetry(fn){
+    const b = $('#retryBtn');
+    if(b) b.addEventListener('click', () => {
+      b.disabled = true; b.textContent = 'بيحمّل…';
+      fn();
+    });
+  }
+
+  function renderTopics(){
+    const s = subject(state.subjectId);
+    const grid = $('#topicGrid');
+    if(!grid) return;
+    if(!s || !s.topics || !s.topics.length){
+      grid.innerHTML = retryBox('اتأكد من النت وجرّب تاني.');
+      bindRetry(() => loadCatalog(true).then(() => { renderChips(); renderTopics(); }));
+      return;
+    }
+    grid.innerHTML = (s.topics || []).map((t, i) => {
+      const open = isEntitled(t.id);
+      return '<button type="button" class="topic' + (t.id === state.topicId ? ' on' : '') + (open ? ' isopen' : ' locked') + '" data-topic="' + t.id + '" style="--i:' + i + '">' +
+        '<span class="tt">' + esc(t.title) + '</span>' +
+        (t.unit ? '<span class="unit">الوحدة: ' + esc(t.unit) + '</span>' : '') +
+        (t.variables ? '<span class="unit">المتغير المستقل: ' + esc(t.variables.independent) + ' · المتغير التابع: ' + esc(t.variables.dependent) + '</span>' : '') +
+        '<span class="ts">' + esc(t.summary) + '</span>' +
+        '<span class="tfoot"><span class="tag">' + esc(t.method_type || s.name) + '</span>' +
+          (badgeOf(s) ? '<span class="tag off">' + esc(badgeOf(s)) + '</span>' : '') +
+          (t.n_angles ? '<span class="tag off">' + an(t.n_angles) + ' زوايا</span>' : '') +
+          (t.qsrc === 'platform' ? '<span class="tag off">أسئلة المنصة</span>' : '') +
+          '<span class="pick">' + (open ? '✓ مفتوح على حسابك' : '🔒 مقفول') + '</span></span>' +
+      '</button>';
+    }).join('');
+    const note = $('#topicNote');
+    if(note) note.textContent = badgeOf(s)
+      ? 'عناوين وأسئلة المادة دي من ' + badgeOf(s).replace('من ', '') + ' بالترتيب. البحث الكامل بيفتح على طول على حسابك.'
+      : 'كل بحث جاهز كامل: بحث + أوراق طلاب + عرض تقديمي، وكل البحوث مفتوحة على حسابك.';
+    const picked = state.topicId && topic(state.topicId);
+    $('#pickedTopic').textContent = picked ? picked.topic.title : 'لسه مختارتش';
+    $('#toFormBtn').disabled = !picked;
+    $('#toFormBtn').textContent = picked ? 'كمّل البيانات' : 'اختار فكرة الأول';
+  }
+
+  /* ---------- form ---------- */
+  function renderNames(){
+    const n = state.form.students.length;
+    $('#studentCount').textContent = an(n);
+    $('#studentNames').innerHTML = state.form.students.map((v, i) =>
+      '<label><span>اسم الطالب ' + an(i+1) + ' <i>(اختياري)</i></span>' +
+      '<input data-name="' + i + '" value="' + esc(v) + '" placeholder="سيبه فاضي لو مش عايز تكتبه"></label>').join('');
+  }
+  function renderPageChips(){
+    $('#pageChips').innerHTML = PAGES.map(p =>
+      '<button type="button" class="chip' + (p === state.form.pages ? ' on' : '') + '" data-pages="' + p + '">' + an(p) + ' صفحة</button>').join('');
+    const auto = 5 + 2 * state.form.students.length;
+    const note = document.getElementById('pageNote');
+    if(note) note.textContent = 'الافتراضي المحسوب: ٥ صفحات أساس + صفحتان لكل طالب = ' + an(auto) + ' صفحة.';
+  }
+  function fillForm(){
+    const f = $('#projectForm');
+    if(!f) return;
+    ['school','admin','teacher','group','classNo','start','due'].forEach(k => { if(f[k]) f[k].value = state.form[k] || ''; });
+    renderNames(); renderPageChips();
+  }
+
+  function openForm(){
+    const picked = topic(state.topicId);
+    if(!picked){ toast('اختار فكرة الأول'); return; }
+    $('#formPicked').innerHTML = '<div><small>المادة</small><br><b>' + esc(picked.subject.name) + '</b></div>' +
+      '<div style="border-inline-start:1px solid rgba(255,255,255,.12);padding-inline-start:10px"><small>الفكرة</small><br><b>' + esc(picked.topic.title) + '</b></div>';
+    fillForm();
+    show('screen-form');
+  }
+
+  /* ---------- generation ---------- */
+  function collectForm(){
+    const f = $('#projectForm');
+    if(!f) return;
+    ['school','admin','teacher','group','classNo','start','due'].forEach(k => { if(f[k]) state.form[k] = f[k].value; });
+    $$('#studentNames input').forEach(el => { const i = +el.dataset.name; state.form.students[i] = el.value; });
+  }
+
+  function showPaywall(kind){
+    const picked = topic(state.topicId);
+    if(!ME){ state.pending = true; showAuth('login'); return; }
+    const bundle = kind === 'bundle';
+    const head = $('#lockHead'), lead = $('#lockLead'), lt = $('#lockTopic'), who = $('#ordWho');
+    if(head) head.innerHTML = bundle ? 'افتح <span class="gold">باقة بحوث</span>' : 'افتح <span class="gold">البحث كامل</span>';
+    if(lead) lead.textContent = bundle
+      ? 'كل البحوث مفتوحة على حسابك — اختار اللي تحبه.'
+      : 'كل البحوث مفتوحة على حسابك — مفيش دفع.';
+    if(lt){
+      if(bundle){ lt.textContent = 'هتفتح: أي ' + an(PRICES.count) + ' بحوث تختارهم بعد التفعيل'; lt.hidden = false; }
+      else if(picked){ lt.textContent = 'هتفتح: ' + picked.topic.title + ' — ' + picked.subject.name; lt.hidden = false; }
+      else lt.hidden = true;
+    }
+    if(who) who.textContent = ME.name ? (ME.name + ' · ' + ME.phone) : ME.phone;
+    const amt = $('#ordAmount');
+    if(amt) amt.value = String(bundle ? PRICES.bundle : PRICES.single);
+    const sch = $('#ordSchool');
+    if(sch && !sch.value && ME.school) sch.value = ME.school;
+    state.orderKind = bundle ? 'bundle' : 'single';
+    const f = $('#orderForm'), done = $('#orderDone');
+    if(f) f.hidden = false;
+    if(done){ done.hidden = true; done.innerHTML = ''; }
+    orderErr('');
+    paintPrices();
+    show('screen-lock');
+  }
+
+  function generate(){
+    syncForm();
+    const picked = topic(state.topicId);
+    if(!picked) return;
+    collectForm();
+    if(!ME){ state.pending = true; showAuth('login'); return; }
+    if(!picked.topic.__full){
+      show('screen-loading');
+      const lt0 = $('#loadTitle'), lm0 = $('#loadMsg');
+      if(lt0) lt0.textContent = 'بنفتح البحث…';
+      if(lm0) lm0.textContent = 'بنتأكد من الصلاحية على حسابك…';
+      ensureTopic(state.topicId).then(() => {
+        const again = topic(state.topicId);
+        if(again && again.topic.__full){ generate(); return; }
+        toast('مش قادر أحمّل البحث دلوقتي. جرّب تاني.');
+        show('screen-form');
+      });
+      return;
+    }
+    state.pending = false;
+    const msgs = ['بنرتب المقدمة والأهداف…', 'بنكتب محاور البحث…', 'بنظّم النتائج والتوصيات…', 'بنجهّز أوراق الطلاب…', 'بنبني العرض التقديمي…', 'بنجهّز نسخة الطباعة…'];
+    const lt = $('#loadTitle');
+    if(lt) lt.textContent = 'بنجهّز: ' + picked.topic.title;
+    show('screen-loading');
+    $('#loadBar').style.width = '4%';
+    let i = 0;
+    const tick = setInterval(() => {
+      i = Math.min(i + 1, msgs.length - 1);
+      $('#loadMsg').textContent = msgs[i];
+      $('#loadBar').style.width = Math.round(((i + 1) / msgs.length) * 100) + '%';
+    }, 420);
+    setTimeout(() => {
+      clearInterval(tick);
+      try{
+        const ctx = E.makeCtx(picked.subject, picked.topic, state.form);
+        state.project = {
+          ctx,
+          research: E.buildResearch(ctx),
+          slides: E.buildSlides(ctx),
+          papers: E.buildPapers(ctx),
+          site: E.buildSite(ctx)
+        };
+        /* stored asset: prefer the fixed paper and its authored deck when the topic carries them */
+        if(picked.topic.doc){
+          const d = picked.topic.doc, bl = [];
+          (d.sections || []).forEach((s, si) => { bl.push({t:'h2', x:s.h, id:'s'+si, w:E.wc(s.h)}); (s.paras || []).forEach(pp => bl.push({t:'p', x:pp.t, w:E.wc(pp.t)})); });
+          const sheets = []; let cur = [], curW = 0;
+          bl.forEach(b => {
+            const isH = b.t === 'h2';
+            if(cur.length && (curW + b.w > 250 || (isH && curW >= 200))){ sheets.push(cur); cur = []; curW = 0; }
+            cur.push(b); curW += b.w;
+          });
+          if(cur.length) sheets.push(cur);
+          const toc = []; sheets.forEach((sh, si) => sh.forEach(x => { if(x.t === 'h2' && x.id) toc.push({id:x.id, title:x.x, page:si+3}); }));
+          if(sheets.length) state.project.research = {sheets:sheets, toc:toc, totalPages:sheets.length+2};
+        }
+        if(picked.topic.deck && picked.topic.deck.length){
+          state.project.slides = picked.topic.deck.map(s => s.kind === 'cover'
+            ? {kind:'cover', kick:'مشروع بحثي', title:s.title, sub:(picked.topic.doc && picked.topic.doc.subject) || '', who:''}
+            : {kick:'', title:s.title, bullets:(s.lines || []).slice()});
+        }
+        /* direction follows the paper's language: Latin papers render LTR and left-aligned */
+        if(picked.topic.doc){
+          const _d = picked.topic.doc;
+          const _sample = String(_d.title || '') + ' ' + String(_d.abstract || '');
+          const _ar = (_sample.match(/[\u0600-\u06FF]/g) || []).length;
+          const _la = (_sample.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+          if(_la > _ar){
+            setTimeout(() => {
+              const _res = document.getElementById('screen-result');
+              if(!_res) return;
+              _res.querySelectorAll('.sheet, .slide').forEach(el => el.setAttribute('dir', 'ltr'));
+              _res.querySelectorAll('.sheet:not(.cover-sheet) h1, .sheet:not(.cover-sheet) h2, .sheet:not(.cover-sheet) h3, .sheet:not(.cover-sheet) p, .sheet:not(.cover-sheet) li, .sheet:not(.cover-sheet) td, .sheet:not(.cover-sheet) th').forEach(el => { el.style.textAlign = 'left'; });
+            }, 150);
+          }
+        }
+        try{ localStorage.setItem(KEY, JSON.stringify({subjectId: state.subjectId, topicId: state.topicId, form: state.form})); }catch(e){}
+        renderResult();
+      }catch(err){
+        show('screen-form');
+        toast('حصلت مشكلة غير متوقعة — اضغط «كمّل للدفع وافتح البحث» تاني.');
+      }
+    }, 900);
+  }
+
+  function syncForm(){
+    const f = $('#projectForm');
+    if(!f) return;
+    f.querySelectorAll('input').forEach(el => {
+      let v = (el.value || '').trim();
+      if(v && el.placeholder && v === el.placeholder.trim()) v = '';
+      if(el.dataset && el.dataset.name !== undefined && el.dataset.name !== ''){
+        state.form.students[+el.dataset.name] = v;
+      } else if(el.name){ state.form[el.name] = v; }
+    });
+  }
+
+  /* ---------- result ---------- */
+  function renderResult(){
+    const p = state.project, c = p.ctx;
+    $('#resSubject').textContent = c.subject.name + (c.topic.method_type ? ' · أداة البحث: ' + c.topic.method_type : '') + (badgeOf(c.subject) ? ' · ' + badgeOf(c.subject) : '');
+    $('#resTitle').textContent = c.topic.title;
+    const words = p.research.sheets.reduce((a, sh) => a + sh.reduce((x, bl) => x + (bl.w || 0), 0), 0);
+    const chips = [
+      an(p.research.totalPages) + ' صفحة',
+      '~' + an(Math.round(words / 50) * 50) + ' كلمة',
+      an(c.count) + ' طالب',
+      '١٥ شريحة',
+      c.school,
+      'تسليم ' + c.due
+    ];
+    $('#resMeta').innerHTML = chips.map(x => '<span>' + esc(x) + '</span>').join('');
+    renderResearch(); renderPapers(); renderSlides(); renderSite();
+    state.view = 'research'; state.slide = 0; state.sitePage = 0;
+    $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === 'research'));
+    $$('.panel').forEach(el => el.classList.toggle('active', el.id === 'panel-research'));
+    show('screen-result');
+  }
+
+  function renderResearch(){
+    const p = state.project, c = p.ctx, r = p.research;
+    const words = r.sheets.reduce((a, sh) => a + sh.reduce((x, bl) => x + (bl.w || 0), 0), 0);
+    const cover =
+      '<div class="sheet cover-sheet">' +
+        '<div class="frame">' +
+          '<div class="gov">جمهورية مصر العربية<br>وزارة التربية والتعليم والتعليم الفني<br>الإدارة التعليمية: ' + esc(c.admin) + '<br>مدرسة: ' + esc(c.school) + '</div>' +
+          '<div class="crest" style="margin-top:18px">م</div>' +
+          '<div class="sub" style="margin-top:10px;letter-spacing:2px">المشروع البحثي — النشاط التعليمي</div>' +
+          '<div class="ttl">' + esc(c.topic.title) + '</div>' +
+          '<div class="sub">مادة ' + esc(c.subject.name) + ' · الصف الثاني الثانوي — ' + E.TEACHER + '</div>' +
+          '<div class="rule"></div>' +
+          '<div class="year">العام الدراسي ٢٠٢٦ / ٢٠٢٧</div>' +
+        '</div>' +
+        '<div class="who">' +
+          '<div><b>إعداد الطلاب:</b> ' + esc(c.teamList || (c.count === 1 ? DOTS : 'فريق من ' + an(c.count) + ' طلاب')) + '</div>' +
+          '<div><b>أدوار المجموعة:</b> ' + ((c.studentNames && c.studentNames.length) ? c.studentNames.map((n, i) => esc(n) + ' — ' + E.roleOf(i)).join(' · ') : (DOTS + ' — ' + E.roleOf(0))) + '</div>' +
+          '<div><b>اسم المعلم / المشرف:</b> ' + esc(c.teacher) + '</div>' +
+          (c.group ? '<div><b>اسم المجموعة:</b> ' + esc(c.group) + '</div>' : '') +
+          '<div><b>رقم الفصل:</b> ' + esc(c.classNo) + '</div>' +
+          '<div><b>تاريخ بدء المشروع:</b> ' + esc(c.start) + ' — <b>الموعد النهائي للتسليم:</b> ' + esc(c.due) + '</div>' +
+        '</div>' +
+        '<div class="page-no">١ — من تطوير محمود أشرف</div>' +
+      '</div>';
+
+    const toc =
+      '<div class="sheet">' +
+        '<div class="head-line"><span>' + esc(c.topic.title) + '</span><span>' + esc(c.subject.name) + '</span></div>' +
+        '<h2>المحتويات</h2>' +
+        '<ul class="toc-list">' + r.toc.map(x => '<li><b>' + esc(x.title) + '</b><span data-toc="' + esc(x.id || '') + '">—</span></li>').join('') + '</ul>' +
+        '<p style="margin-top:16px;font-size:12px;color:#6b6355">عدد صفحات هذا البحث ' + an(r.totalPages) + ' صفحة، وعدد كلماته نحو ' + an(Math.round(words / 50) * 50) + ' كلمة — والرقم المتداول (٣٠٠٠–٥٠٠٠ كلمة) يخص تقرير المجموعة من خمسة طلاب. ونصيب الطالب الواحد فيه نحو صفحتين، فهذا البحث بمقياس الجزء الفردي لا بمقياس التقرير كاملًا. والقيم افتراضية، راجع تعليمات مدرستك. وأوراق الطلاب تأتي بعد البحث في ملف منفصل عند الطباعة، وكل طالب مسؤول عن ورقتيه.</p>' +
+        '<div class="page-no">٢ — من تطوير محمود أشرف</div>' +
+      '</div>';
+
+    const sheets = r.sheets.map((sh, si) =>
+      '<div class="sheet">' +
+        '<div class="head-line"><span>' + esc(c.topic.title) + '</span><span>' + esc(c.subject.name) + ' · ' + esc(c.school) + '</span></div>' +
+        sh.map(blockHTML).join('') +
+        '<div class="page-no">' + an(si + 3) + ' — من تطوير محمود أشرف</div>' +
+      '</div>').join('');
+
+    $('#researchBody').innerHTML = cover + toc + sheets;
+
+    const pageOf = {};
+    const sheetEls = $('#researchBody').children;
+    for(let i = 0; i < sheetEls.length; i++){
+      const h = sheetEls[i].querySelectorAll ? sheetEls[i].querySelectorAll('h2[id]') : [];
+      for(let j = 0; j < h.length; j++){ if(!(h[j].id in pageOf)) pageOf[h[j].id] = i + 1; }
+    }
+    $$('#researchBody .toc-list span[data-toc]').forEach(sp => {
+      const k = sp.getAttribute('data-toc');
+      sp.textContent = (k && pageOf[k]) ? an(pageOf[k]) : '—';
+    });
+  }
+
+  function blockHTML(bl){
+    if(bl.t === 'h2') return '<h2' + (bl.id ? ' id="' + esc(bl.id) + '"' : '') + '>' + esc(bl.x) + '</h2>';
+    if(bl.t === 'h3') return '<h3>' + esc(bl.x) + '</h3>';
+    if(bl.t === 'p') return '<p>' + esc(bl.x) + '</p>';
+    if(bl.t === 'ul') return '<ul>' + bl.x.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
+    if(bl.t === 'table') return '<table><thead><tr>' + bl.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
+      bl.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+    return '';
+  }
+
+  function renderPapers(){
+    const p = state.project, c = p.ctx;
+    const cards = p.papers.map((paper, i) => {
+      const isExplain = paper.kind === 'explain';
+      return '<div class="paper">' +
+        '<div class="paper-head"><b>' + (isExplain ? 'ورقة شرح البحث' : 'ورقة مصادر البحث') + '</b><small style="color:#8b8375;font-size:11px">' + (isExplain ? 'الجزء: ' : 'الجزء: ') + esc(paper.part) + '</small></div>' +
+        '<h3>' + esc(c.topic.title) + '</h3>' +
+        '<div class="p-sub">مادة ' + esc(c.subject.name) + ' · ' + esc(c.school) + ' · ' + E.TEACHER + '</div>' +
+        '<div class="p-name"><span>اسم الطالب: ' + esc(paper.student) + '</span><span>الفصل: ' + esc(c.classNo) + '</span></div>' +
+        (isExplain
+          ? paper.paragraphs.map(x => '<p>' + esc(x) + '</p>').join('')
+          : '<p>' + esc(paper.note) + '</p><ol>' + paper.sources.map(s => '<li><b>' + esc(s.author) + '</b> — ' + esc(s.title) + [s.publisher, s.year].filter(Boolean).map(x => '، ' + esc(x)).join('') + '. <i style="color:#6b6355">(' + esc(s.use) + ')</i></li>').join('') + '</ol>') +
+        '<div class="sign"><span>توقيع الطالب: ....................</span><span>توقيع المعلم: ....................</span></div>' +
+      '</div>';
+    }).join('');
+    $('#papersBody').innerHTML = '<p class="hint" style="margin-bottom:12px">ورقتان لكل طالب: الأولى يشرح فيها الجزء الذي شارك فيه، والثانية يوثّق فيها مصادر بحثه. اضغط «حفظ PDF» وهي مفتوحة لطباعة كل الأوراق.</p><div class="papers">' + cards + '</div>';
+  }
+
+  function renderSlides(){
+    const p = state.project, c = p.ctx;
+    const deck = p.slides.map((s, i) => {
+      const cls = s.kind === 'cover' ? 'slide cover' : 'slide';
+      const body = s.kind === 'cover'
+        ? '<div class="s-kick">' + esc(s.kick) + '</div><h3>' + esc(s.title) + '</h3><div class="s-sub">' + esc(s.sub) + '</div><div class="s-who">' + esc(s.who) + '</div>'
+        : '<div class="s-kick">' + esc(s.kick) + '</div><h3>' + esc(s.title) + '</h3><ul>' + (s.bullets || []).map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>';
+      return '<div class="' + cls + '" data-slide="' + i + '">' + body +
+        '<div class="s-foot"><span>BAC HERO</span><span>من تطوير محمود أشرف</span><span>شريحة ' + an(i + 1) + ' من ' + an(p.slides.length) + '</span></div></div>';
+    }).join('');
+    $('#slidesBody').innerHTML =
+      '<div class="slides-wrap">' +
+        '<div class="deck-top"><span>عرض تقديمي مقترح (' + an(p.slides.length) + ' شريحة) · يوم العرض ٢٩ مارس · كل طالب يعرض الجزء الخاص به</span><span>' + esc(c.topic.title) + '</span></div>' +
+        '<div id="deck">' + deck + '</div>' +
+        '<div class="slide-nav"><button class="btn mini" id="prevSlide" type="button">→ السابق</button>' +
+          '<div class="dots" id="dots"></div>' +
+          '<button class="btn mini primary" id="nextSlide" type="button">التالي ←</button></div>' +
+        '<div class="slide-thumbs" id="thumbs"></div>' +
+      '</div>';
+    $('#dots').innerHTML = p.slides.map((s, i) => '<button class="dot" data-go="' + i + '" type="button" aria-label="شريحة ' + (i+1) + '"></button>').join('');
+    $('#thumbs').innerHTML = p.slides.map((s, i) => '<button class="thumb" data-go="' + i + '" type="button">' + an(i + 1) + '. <br>' + esc((s.title || '').slice(0, 18)) + '</button>').join('');
+    paintSlide(0);
+  }
+
+  function paintSlide(i){
+    const p = state.project; if(!p) return;
+    const n = p.slides.length;
+    state.slide = Math.max(0, Math.min(n - 1, i));
+    $$('#deck .slide').forEach((el, k) => { el.style.display = k === state.slide ? 'flex' : 'none'; });
+    $$('#dots .dot').forEach((el, k) => el.classList.toggle('on', k === state.slide));
+    $$('#thumbs .thumb').forEach((el, k) => el.classList.toggle('on', k === state.slide));
+  }
+
+  function renderSite(){
+    const p = state.project, c = p.ctx, pages = p.site;
+    const cur = pages[state.sitePage] || pages[0];
+    $('#siteBody').innerHTML =
+      '<p class="hint" style="margin-bottom:10px">موقع من ٥ صفحات مربوطين ببعض، بنفس الألوان، جاهز للعرض على اللاب أو الموبايل.</p>' +
+      '<div class="site-card">' +
+        '<div class="site-nav">' + pages.map((pg, i) =>
+          '<button class="chip' + (i === state.sitePage ? ' on' : '') + '" data-site="' + i + '" type="button">' + esc(pg.label) + '</button>').join('') + '</div>' +
+        '<div class="site-body">' +
+          (cur.kind === 'hero' ? '<div class="site-hero"><b>' + esc(cur.title) + '</b><small>' + esc(cur.sub) + '</small></div>' : '<h3>' + esc(cur.title) + '</h3>') +
+          (cur.body || []).filter(Boolean).map(x => '<p>' + esc(x) + '</p>').join('') +
+          (cur.list && cur.list.length ? '<ul>' + cur.list.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') +
+          '<p style="margin-top:16px;font-size:11.5px;color:#8b8477">' + esc(c.teamList || c.team) + ' — ' + esc(c.school) + ' — بإشراف ' + esc(c.teacher) + '</p>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ---------- print / copy ---------- */
+  function exportWord(){
+    const body = $('#researchBody');
+    if(!body) return;
+    const title = (state.project && state.project.ctx.topic.title) || 'بحث';
+    const html = '<html dir="rtl" lang="ar"><head><meta charset="utf-8">' +
+      '<style>@page{size:A4;margin:2cm} body{font-family:"Times New Roman",Arial,sans-serif;direction:rtl;font-size:13px;line-height:1.9;color:#111}' +
+      'h2{font-size:16px;margin:14px 0 6px} h3{font-size:13.5px;margin:10px 0 4px} p{margin:0 0 8px;text-align:justify}' +
+      'ul{margin:0 0 10px 0;padding-right:18px} li{margin-bottom:4px} table{width:100%;border-collapse:collapse;margin:8px 0}' +
+      'td,th{border:1px solid #888;padding:5px;font-size:11.5px;text-align:right} .page-no{display:none} .sheet{page-break-after:always}</style></head><body>' +
+      body.innerHTML + '</body></html>';
+    const blob = new Blob(['\ufeff' + html], {type: 'application/msword;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = title.replace(/[\\/:*?"<>|]/g, '') + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('اتنزّل ملف Word — تقدر تعدّله وتطبعه على A4');
+  }
+
+  function printView(){
+    const view = state.view;
+    const style = document.createElement('style');
+    style.id = 'printRule';
+    style.textContent = view === 'slides'
+      ? '@page{size:A4 landscape;margin:0} .slide{display:flex!important}'
+      : '@page{size:A4;margin:0}';
+    document.head.appendChild(style);
+    setTimeout(() => {
+      window.print();
+      setTimeout(() => { const el = $('#printRule'); if(el) el.remove(); }, 800);
+    }, 120);
+  }
+
+  function copyResearch(){
+    const p = state.project; if(!p) return;
+    const txt = E.plainText(p.ctx, p.research);
+    const done = () => toast('اتنسخ البحث كله — الصقه في Word أو أي مكان');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+    } else fallbackCopy(txt, done);
+  }
+  function fallbackCopy(txt, done){
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('النسخ مش متاح — جرّب من اللاب'); }
+    ta.remove();
+  }
+
+  /* ---------- events ---------- */
+  function bind(){
+    const on = (id, ev, fn) => { const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
+    on('startBtn', 'click', () => {
+      const g = $('#subjectGrid');
+      if(g) g.scrollIntoView({behavior: 'smooth', block: 'start'});
+      setStep(1);
+    });
+    on('brandBtn', 'click', () => show('screen-home'));
+    on('howBtn', 'click', () => { const el = $('#howSteps'); if(el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+    on('backHome', 'click', () => { if(parseRoute().name !== 'home') location.hash = '#/'; else show('screen-home'); });
+    on('backTopics', 'click', () => show('screen-topics'));
+    on('toFormBtn', 'click', openForm);
+    on('newProject', 'click', newProject);
+    on('newBtn', 'click', newProject);
+    on('pdfBtn', 'click', printView);
+    on('wordBtn', 'click', exportWord);
+    on('copyBtn', 'click', copyResearch);
+    on('linkBtn', 'click', () => {
+      const url = projectLink();
+      const done = () => toast('اتنسخ لينك المشروع — أي حد يفتحه يلاقي البحث جاهز');
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+      else fallbackCopy(url, done);
+    });
+    on('generateBtn', 'click', (e) => { e.preventDefault(); generate(); });
+    on('acctBtn', 'click', () => {
+      if(ME){ renderMy(); location.hash = '#/my'; show('screen-my'); }
+      else { location.hash = '#/auth'; showAuth('login'); }
+    });
+    on('myBack', 'click', () => { location.hash = '#/'; show('screen-home'); });
+    on('logoutBtn', 'click', () => {
+      setTok(''); ME = null; stopPoll();
+      paintAccount(); renderTopics(); renderMy();
+      toast('خرجت.');
+      location.hash = '#/';
+      show('screen-home');
+    });
+    on('bundleBtn', 'click', () => {
+      if(!ME){ showAuth('login'); return; }
+      if(creditsLeft() > 0){ renderMy(); location.hash = '#/my'; show('screen-my'); toast('معاك ' + an(creditsLeft()) + ' فتحة — اختار البحوث من المواد.'); return; }
+      showPaywall('bundle');
+    });
+    const pf = $('#projectForm');
+    if(pf) pf.addEventListener('submit', (e) => { e.preventDefault(); generate(); });
+    if(pf) pf.addEventListener('input', (e) => {
+      const el = e.target;
+      if(el.dataset && el.dataset.name !== undefined && el.dataset.name !== ''){ state.form.students[+el.dataset.name] = el.value; return; }
+      if(el.name) state.form[el.name] = el.value;
+    });
+
+    const pwf = $('#pwForm');
+    if(pwf) pwf.addEventListener('submit', ev => {
+      ev.preventDefault();
+      fieldErr('pwErr', '');
+      const cur = $('#pwCur').value || '';
+      const nw = $('#pwNew').value || '';
+      if(nw.length < 6) return fieldErr('pwErr', 'كلمة السر الجديدة لازم ٦ حروف على الأقل.');
+      const btn = $('#pwBtn'); btn.disabled = true; btn.textContent = 'بيغيّر…';
+      apiFetch('/api/auth/password', {method: 'POST', body: {current: cur, next: nw}}).then(r => {
+        btn.disabled = false; btn.textContent = 'تغيير';
+        if(!r || !r.ok) return fieldErr('pwErr', (r && r.message) || 'مش قادر أغيّر. جرّب تاني.');
+        $('#pwCur').value = ''; $('#pwNew').value = '';
+        toast('اتغيّرت ✓');
+      }).catch(() => { btn.disabled = false; btn.textContent = 'تغيير'; fieldErr('pwErr', 'مشكلة في الاتصال.'); });
+    });
+
+    document.addEventListener('click', (e) => {
+      const sub = e.target.closest('[data-sub]');
+      if(sub){
+        if(sub.classList.contains('busy')) return;
+        sub.classList.add('busy');
+        location.hash = '#/subject/' + sub.dataset.sub;
+        return;
+      }
+      const tp = e.target.closest('[data-topic]');
+      if(tp){ state.topicId = tp.dataset.topic; renderTopics(); return; }
+      const op = e.target.closest('[data-open]');
+      if(op){
+        const id = op.dataset.open;
+        const f = topic(id);
+        if(!f) return;
+        state.subjectId = f.subject.id;
+        state.topicId = id;
+        state.pending = true;
+        generate();
+        return;
+      }
+      const pg = e.target.closest('[data-pages]');
+      if(pg){ state.form.pages = +pg.dataset.pages; state.pagesPicked = true; renderPageChips(); return; }
+      const go = e.target.closest('[data-go]');
+      if(go){ paintSlide(+go.dataset.go); return; }
+      const st = e.target.closest('[data-site]');
+      if(st){ state.sitePage = +st.dataset.site; renderSite(); return; }
+      const step = e.target.closest('[data-step]');
+      if(step){
+        const cur = state.form.students.length + (+step.dataset.step);
+        const n = Math.max(1, Math.min(6, cur));
+        if(!state.pagesPicked) state.form.pages = 5 + 2 * n;
+        while(state.form.students.length < n) state.form.students.push('');
+        state.form.students = state.form.students.slice(0, n);
+        renderNames(); return;
+      }
+      const tab = e.target.closest('.tab');
+      if(tab){
+        state.view = tab.dataset.view;
+        $$('.tab').forEach(t => t.classList.toggle('on', t === tab));
+        $$('.panel').forEach(el => el.classList.toggle('active', el.id === 'panel-' + state.view));
+        if(state.view === 'slides') paintSlide(state.slide);
+        return;
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if(state.view !== 'slides' || !$('#screen-result').classList.contains('active')) return;
+      if(e.key === 'ArrowLeft') paintSlide(state.slide + 1);
+      if(e.key === 'ArrowRight') paintSlide(state.slide - 1);
+    });
+    document.addEventListener('click', (e) => {
+      if(e.target.id === 'prevSlide') paintSlide(state.slide - 1);
+      if(e.target.id === 'nextSlide') paintSlide(state.slide + 1);
+    });
+  }
+
+  function newProject(){
+    if(state.project && !confirm('تبدأ مشروع جديد؟ المشروع الحالي مش هيتحفظ هنا (بس ممكن تطبعه الأول).')) return;
+    state.topicId = null; state.project = null;
+    state.form = {students: [''], school: '', admin: '', teacher: '', group: '', classNo: '', start: '', due: '', pages: 12};
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    $('#resumeCard').hidden = true;
+    renderChips(); renderTopics(); show('screen-home');
+  }
+
+  function boot(){
+    bindAuth();
+    bindPay();
+    paintPrices();
+    bindScroll();
+    window.addEventListener('error', () => { try{ toast('حصلت مشكلة غير متوقعة — جرّب تحديث الصفحة.'); }catch(e){} });
+    window.addEventListener('offline', () => toast('النت فصل — أول ما يرجع كمّل عادي.'));
+    window.addEventListener('online', () => toast('النت رجع ✓'));
+    Promise.all([loadConfig(), loadCatalog(), loadPrices()]).then(() => {
+      if(CFG.maintenance && location.pathname.indexOf('/admin') === -1){
+        const m = $('#maint');
+        if(m) m.hidden = false;
+        document.body.classList.add('maint-on');
+        return null;
+      }
+      return refreshMe();
+    }).then(() => {
+      renderSubjectGrid();
+      countUp();
+      paintAccount();
+      startApp();
+      return route();
+    });
+  }
+
+  function startApp(){
+    bind();
+    renderChips(); renderTopics(); renderMy();
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(raw){
+        const saved = JSON.parse(raw);
+        if(saved && saved.topicId && topic(saved.topicId)){
+          const el = $('#resumeCard');
+          $('#resumeTitle').textContent = topic(saved.topicId).topic.title;
+          el.hidden = false;
+          $('#resumeBtn').addEventListener('click', () => {
+            state.subjectId = saved.subjectId; state.topicId = saved.topicId;
+            state.form = Object.assign(state.form, saved.form || {});
+            generate();
+          });
+        }
+      }
+    }catch(e){}
+    const today = new Date('2026-12-08T00:00:00'), due = new Date('2027-03-29T00:00:00');
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const f = $('#projectForm');
+    if(f && f.start && !f.start.value) f.start.value = iso(today);
+    if(f && f.due && !f.due.value) f.due.value = iso(due);
+    state.form.start = state.form.start || iso(today);
+    state.form.due = state.form.due || iso(due);
+  }
+
+  function bootFromHash(){
+    const obj = readHash();
+    if(!obj) return Promise.resolve(false);
+    return ensureTopic(obj.t || obj.topicId).then(() => {
+      if(!applyPayload(obj)) return false;
+      renderChips(); renderTopics(); fillForm();
+      generate();
+      return true;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => { boot(); });
+  window.addEventListener('hashchange', () => {
+    if(parseRoute().name === 'project') bootFromHash(); else route();
+  });
+})();
+
+</script>
+</body>
+                                                                </html>
