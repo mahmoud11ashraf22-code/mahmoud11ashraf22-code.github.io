@@ -1,0 +1,30 @@
+{
+  "name": "BAC HERO — بحوث البكالوريا",
+  "short_name": "BAC HERO",
+  "description": "بحث البكالوريا كامل وجاهز للطباعة: بحث موثّق + أوراق الطلاب + عرض تقديمي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07090d",
+  "theme_color": "#07090d",
+  "icons": [
+    {
+      "src": "apple-touch-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

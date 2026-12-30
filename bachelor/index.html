@@ -4,8 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090d">
-<title>مشروعي البحثي — BAC HERO</title>
-<meta name="description" content="منصة توليد المشروعات البحثية للصف الثاني الثانوي — البكالوريا المصرية: بحث كامل بعدد صفحات تختاره، ورقتان لكل طالب، عرض تقديمي 15 شريحة، ونسخة PDF.">
+<title>BAC HERO — بحث البكالوريا جاهز للطباعة | تانية ثانوي ٢٠٢٧</title>
+<meta name="description" content="بحث البكالوريا جاهز في دقايق: بحث كامل موثّق بالمصادر، ورقتان لكل طالب، عرض تقديمي ١٥ شريحة، وتحميل Word وPDF — مجاني لطلاب الصف الثاني الثانوي (بكالوريا ٢٠٢٧).">
+<meta name="keywords" content="بحث البكالوريا, المشروع البحثي, تانية ثانوي, بكالوريا 2027, بحوث الصف الثاني الثانوي, بحث جاهز, مشروع بحثي">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="محمود أشرف">
+<link rel="canonical" href="https://mahmoud11ashraf22-code.github.io/bachelor/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BAC HERO">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="BAC HERO — بحث البكالوريا كامل وجاهز للطباعة">
+<meta property="og:description" content="اختار مادتك وفكرة البحث، واستلم بحث كامل موثّق + أوراق الطلاب + عرض ١٥ شريحة + Word وPDF. مجاني لطلاب بكالوريا ٢٠٢٧.">
+<meta property="og:url" content="https://mahmoud11ashraf22-code.github.io/bachelor/">
+<meta property="og:image" content="https://mahmoud11ashraf22-code.github.io/bachelor/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BAC HERO — منصة المشروعات البحثية للبكالوريا">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BAC HERO — بحث البكالوريا جاهز للطباعة">
+<meta name="twitter:description" content="بحث كامل موثّق + أوراق الطلاب + عرض ١٥ شريحة + Word وPDF — مجاني لطلاب بكالوريا ٢٠٢٧.">
+<meta name="twitter:image" content="https://mahmoud11ashraf22-code.github.io/bachelor/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "BAC HERO",
+  "alternateName": "بحوث البكالوريا — BAC HERO",
+  "url": "https://mahmoud11ashraf22-code.github.io/bachelor/",
+  "logo": "https://mahmoud11ashraf22-code.github.io/bachelor/og.png",
+  "description": "منصة عربية لتوليد المشروعات البحثية لطلاب الصف الثاني الثانوي (البكالوريا المصرية ٢٠٢٧): بحث موثّق بالمصادر، أوراق للطلاب، وعرض تقديمي ١٥ شريحة.",
+  "inLanguage": "ar-EG",
+  "areaServed": "EG",
+  "founder": {"@type": "Person", "name": "محمود أشرف"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP", "category": "free"}
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -302,7 +338,8 @@ a{color:var(--gold2)}
 .actionbar .btn{flex:1;padding:11px 5px;font-size:12.5px;border-radius:12px;white-space:nowrap}
 
 /* ---------- sheets (research pages) ---------- */
-.sheets{display:grid;gap:14px}
+.sheets{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sheets>*{min-width:0}
 .sheet{
   background:#fdfbf6;color:#16130d;border-radius:6px;
   padding:34px 26px;font-size:13.2px;line-height:2;position:relative;
@@ -618,7 +655,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}
 
 /* faster first paint for long documents */
-.sheet{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.sheet{content-visibility:auto;contain-intrinsic-size:auto 520px;min-width:0;max-width:100%}
 .paper{content-visibility:auto;contain-intrinsic-size:auto 800px}
 @media print{.sheet,.paper{content-visibility:visible !important}}
 
@@ -649,7 +686,20 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
 .topic.locked .tt:after{content:"";display:none}
 .topic .lockbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#f3dca0}
 .lock-note{font-size:12px;color:#a79f8f;margin:6px 0 0}
-</style>
+/* ---------- topic search + subject chips + pptx ---------- */
+.subj-chips{margin:2px 0 12px;padding-bottom:6px}
+.topic-search{position:relative;margin:0 0 12px}
+.topic-search input{
+  width:100%;padding:12px 44px 12px 14px;border-radius:14px;font-family:inherit;font-size:14.5px;
+  background:var(--card2);border:1px solid var(--line2);color:var(--ink);outline:none;
+}
+.topic-search input:focus{border-color:rgba(217,180,91,.55);background:rgba(255,255,255,.07)}
+.topic-search input::placeholder{color:#8d8778}
+.topic-search::before{content:"⌕";position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:19px;pointer-events:none}
+.topic-search span{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.deck-top .btn{white-space:nowrap;padding:8px 13px;font-size:12px;border-radius:11px}
+@media (max-width:520px){.deck-top{flex-wrap:wrap}}
+</style></style>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -809,6 +859,8 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       <div><small class="kicker" id="subjKicker">المادة</small><h2 id="subjTitle">المواد</h2></div>
     </div>
     <p class="where">إنت في الخطوة ٢ من ٣ — دوس على فكرة البحث اللي عايزها.</p>
+    <div class="chips subj-chips" id="subjectChips" aria-label="المواد"></div>
+    <div class="topic-search"><input id="topicSearch" type="search" placeholder="دوّر على فكرة بحث… (مثال: الذكاء الاصطناعي)" autocomplete="off" aria-label="بحث في أفكار المادة"><span id="searchCount"></span></div>
     <p class="tracknote" id="topicNote"></p>
     <div class="topic-grid" id="topicGrid"></div>
     <div class="sticky-bar">
@@ -1624,7 +1676,9 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   }
 
   function openSubjectScreen(id){
-    state.subjectId = id; state.topicId = null;
+    state.subjectId = id; state.topicId = null; state.q = '';
+    const qEl = $('#topicSearch'); if(qEl) qEl.value = '';
+    const cEl = $('#searchCount'); if(cEl) cEl.textContent = '';
     const s = subjById(id) || {};
     const kick = $('#subjKicker'), tt = $('#subjTitle');
     if(kick) kick.textContent = badgeOf(s) || 'أفكار بحثية';
@@ -1637,6 +1691,8 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     const h = location.hash || '';
     const m = h.match(/^#\/subject\/([a-z0-9_\-]+)/i);
     if(m) return {name: 'subject', id: m[1]};
+    const mt = h.match(/^#\/topic\/([a-z0-9_\-]+)/i);
+    if(mt) return {name: 'topic', id: mt[1]};
     if(/^#\/my/.test(h)) return {name: 'my'};
     if(/^#\/auth/.test(h)) return {name: 'auth'};
     if(/^#p=/.test(h)) return {name: 'project'};
@@ -1650,6 +1706,18 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       if(!s0){ location.hash = '#/'; return Promise.resolve(); }
       state.subjectId = r.id;
       openSubjectScreen(r.id);
+      return Promise.resolve();
+    }
+    if(r.name === 'topic'){
+      const f = topic(r.id);
+      if(!f){ location.hash = '#/'; return Promise.resolve(); }
+      openSubjectScreen(f.subject.id);
+      state.topicId = r.id;
+      renderTopics();
+      setTimeout(() => {
+        const el = document.querySelector('[data-topic="' + r.id + '"]');
+        if(el && el.scrollIntoView) el.scrollIntoView({block: 'center', behavior: 'smooth'});
+      }, 150);
       return Promise.resolve();
     }
     if(r.name === 'project') return bootFromHash().then(ok => { if(!ok) show('screen-home'); });
@@ -1720,7 +1788,8 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     orderKind: 'single',
     view: 'research',
     slide: 0,
-    sitePage: 0
+    sitePage: 0,
+    q: ''
   };
 
   function letterOf(name){
@@ -1997,9 +2066,13 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   function renderChips(){
     const box = $('#subjectChips');
     if(!box) return;
-    box.innerHTML = window.SUBJECTS.map(s =>
+    const vis = (window.SUBJECTS || []).filter(s => {
+      const c = (CATALOG || []).filter(x => x.id === s.id)[0];
+      return !c || c.visible !== false;
+    });
+    box.innerHTML = vis.map(s =>
       '<button type="button" class="chip' + (s.id === state.subjectId ? ' on' : '') + '" data-sub="' + s.id + '">' +
-      '<span class="ic">' + esc(letterOf(s.name)) + '</span>' + esc(s.name) + '<small>' + an(s.topics.length) + '</small></button>').join('');
+      '<span class="ic">' + esc(letterOf(s.name)) + '</span>' + esc(s.name) + '<small>' + an((s.topics || []).length) + '</small></button>').join('');
   }
   function retryBox(msg){
     return '<div class="retry-box"><b>مش قادر أحمّل بيانات المادة</b><p>' + esc(msg) + '</p>' +
@@ -2022,7 +2095,16 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       bindRetry(() => loadCatalog(true).then(() => { renderChips(); renderTopics(); }));
       return;
     }
-    grid.innerHTML = (s.topics || []).map((t, i) => {
+    const q = String(state.q || '').trim().toLowerCase();
+    const list = q ? (s.topics || []).filter(t =>
+      ((t.title || '') + ' ' + (t.summary || '') + ' ' + (t.unit || '') + ' ' + (t.method_type || '') + ' ' + ((t.keywords || []).join(' '))).toLowerCase().indexOf(q) >= 0
+    ) : (s.topics || []);
+    const cnt = $('#searchCount');
+    if(cnt) cnt.textContent = q ? (an(list.length) + ' نتيجة من ' + an((s.topics || []).length) + ' فكرة') : '';
+    if(q && !list.length){
+      grid.innerHTML = '<p class="hint" style="grid-column:1/-1;text-align:center;padding:24px 10px">مفيش فكرة بالكلمة دي في ' + esc(s.name) + '. جرّب كلمة تانية أو اختار مادة تانية من فوق.</p>';
+    } else
+    grid.innerHTML = list.map((t, i) => {
       const open = isEntitled(t.id);
       return '<button type="button" class="topic' + (t.id === state.topicId ? ' on' : '') + (open ? ' isopen' : ' locked') + '" data-topic="' + t.id + '" style="--i:' + i + '">' +
         '<span class="tt">' + esc(t.title) + '</span>' +
@@ -2312,7 +2394,9 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
         '<div class="sign"><span>توقيع الطالب: ....................</span><span>توقيع المعلم: ....................</span></div>' +
       '</div>';
     }).join('');
-    $('#papersBody').innerHTML = '<p class="hint" style="margin-bottom:12px">ورقتان لكل طالب: الأولى يشرح فيها الجزء الذي شارك فيه، والثانية يوثّق فيها مصادر بحثه. اضغط «حفظ PDF» وهي مفتوحة لطباعة كل الأوراق.</p><div class="papers">' + cards + '</div>';
+    $('#papersBody').innerHTML = '<p class="hint" style="margin-bottom:12px">ورقتان لكل طالب: الأولى يشرح فيها الجزء الذي شارك فيه، والثانية يوثّق فيها مصادر بحثه. اضغط «حفظ PDF» وهي مفتوحة لطباعة كل الأوراق.</p>' +
+      '<button class="btn mini primary" id="papersWordBtn" type="button" style="margin:0 0 14px">تحميل أوراق الطلاب Word</button>' +
+      '<div class="papers">' + cards + '</div>';
   }
 
   function renderSlides(){
@@ -2327,7 +2411,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     }).join('');
     $('#slidesBody').innerHTML =
       '<div class="slides-wrap">' +
-        '<div class="deck-top"><span>عرض تقديمي مقترح (' + an(p.slides.length) + ' شريحة) · يوم العرض ٢٩ مارس · كل طالب يعرض الجزء الخاص به</span><span>' + esc(c.topic.title) + '</span></div>' +
+        '<div class="deck-top"><span>عرض تقديمي مقترح (' + an(p.slides.length) + ' شريحة) · يوم العرض ٢٩ مارس · كل طالب يعرض الجزء الخاص به</span><span>' + esc(c.topic.title) + '</span><button class="btn mini primary" id="pptxBtn" type="button">تحميل PowerPoint</button></div>' +
         '<div id="deck">' + deck + '</div>' +
         '<div class="slide-nav"><button class="btn mini" id="prevSlide" type="button">→ السابق</button>' +
           '<div class="dots" id="dots"></div>' +
@@ -2367,23 +2451,27 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
 
   /* ---------- print / copy ---------- */
   function exportWord(){
-    const body = $('#researchBody');
+    if(!state.project) return;
+    const isPapers = state.view === 'papers';
+    const body = isPapers ? $('#papersBody') : $('#researchBody');
     if(!body) return;
     const title = (state.project && state.project.ctx.topic.title) || 'بحث';
     const html = '<html dir="rtl" lang="ar"><head><meta charset="utf-8">' +
       '<style>@page{size:A4;margin:2cm} body{font-family:"Times New Roman",Arial,sans-serif;direction:rtl;font-size:13px;line-height:1.9;color:#111}' +
       'h2{font-size:16px;margin:14px 0 6px} h3{font-size:13.5px;margin:10px 0 4px} p{margin:0 0 8px;text-align:justify}' +
       'ul{margin:0 0 10px 0;padding-right:18px} li{margin-bottom:4px} table{width:100%;border-collapse:collapse;margin:8px 0}' +
-      'td,th{border:1px solid #888;padding:5px;font-size:11.5px;text-align:right} .page-no{display:none} .sheet{page-break-after:always}</style></head><body>' +
+      'td,th{border:1px solid #888;padding:5px;font-size:11.5px;text-align:right} .page-no{display:none} .sheet,.paper{page-break-after:always}' +
+      '.paper{margin-bottom:18px} .paper-head{font-size:12px;font-weight:700;border-bottom:1px solid #999;padding-bottom:4px;margin-bottom:8px}' +
+      '.p-name{display:flex;justify-content:space-between;font-size:12px;margin:6px 0} .sign{display:flex;justify-content:space-between;margin-top:16px;font-size:12px}</style></head><body>' +
       body.innerHTML + '</body></html>';
     const blob = new Blob(['\ufeff' + html], {type: 'application/msword;charset=utf-8'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = title.replace(/[\\/:*?"<>|]/g, '') + '.doc';
+    a.download = title.replace(/[\\/:*?"<>|]/g, '') + (isPapers ? ' — أوراق الطلاب' : '') + '.doc';
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-    toast('اتنزّل ملف Word — تقدر تعدّله وتطبعه على A4');
+    toast(isPapers ? 'اتنزّلت أوراق الطلاب Word — كل ورقة في صفحة' : 'اتنزّل ملف Word — تقدر تعدّله وتطبعه على A4');
   }
 
   function printView(){
@@ -2416,6 +2504,84 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     ta.remove();
   }
 
+
+  /* ---------- PowerPoint export ---------- */
+  let PPTX_P = null;
+  function loadPptx(){
+    if(window.PptxGenJS) return Promise.resolve(window.PptxGenJS);
+    if(PPTX_P) return PPTX_P;
+    PPTX_P = new Promise((res, rej) => {
+      const urls = [
+        'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js',
+        'https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'
+      ];
+      let i = 0;
+      const next = () => {
+        if(i >= urls.length){ PPTX_P = null; return rej(new Error('pptx-lib')); }
+        const s = document.createElement('script');
+        s.src = urls[i++];
+        s.onload = () => window.PptxGenJS ? res(window.PptxGenJS) : next();
+        s.onerror = next;
+        document.head.appendChild(s);
+      };
+      next();
+    });
+    return PPTX_P;
+  }
+
+  function exportPptx(){
+    const p = state.project; if(!p) return;
+    const btn = $('#pptxBtn');
+    const label = btn ? btn.textContent : '';
+    if(btn){ btn.disabled = true; btn.textContent = 'بيجهّز الملف…'; }
+    const restore = () => { if(btn){ btn.disabled = false; btn.textContent = label || 'تحميل PowerPoint'; } };
+    loadPptx().then(Pptx => {
+      const pptx = new Pptx();
+      pptx.layout = 'LAYOUT_16x9';
+      pptx.rtlMode = true;
+      pptx.author = 'BAC HERO';
+      pptx.company = 'BAC HERO — من تطوير محمود أشرف';
+      pptx.subject = 'مشروع بحثي — ' + (p.ctx.subject.name || '');
+      pptx.title = p.ctx.topic.title || 'عرض تقديمي';
+      const GOLD = 'D9B45B', GOLD2 = 'F3DCA0', INK = 'F4EFE4', MUTED = 'A79F8F', BG = '07090D', FONT = 'Tahoma';
+      const n = p.slides.length;
+      p.slides.forEach((s, i) => {
+        const slide = pptx.addSlide();
+        slide.background = {color: BG};
+        slide.addShape(pptx.ShapeType.rect, {x:0, y:0, w:10, h:0.07, fill:{color: GOLD}});
+        slide.addShape(pptx.ShapeType.rect, {x:0, y:5.55, w:10, h:0.075, fill:{color:'1b1f27'}});
+        if(s.kind === 'cover'){
+          slide.addText(s.kick || 'BAC HERO', {x:0.55, y:1.25, w:8.9, h:0.4, align:'right', rtlMode:true, fontFace:FONT, fontSize:14, bold:true, color:GOLD});
+          slide.addText(s.title || '', {x:0.55, y:1.75, w:8.9, h:1.35, align:'right', rtlMode:true, fontFace:FONT, fontSize:34, bold:true, color:INK});
+          slide.addText(s.sub || '', {x:0.55, y:3.2, w:8.9, h:0.7, align:'right', rtlMode:true, fontFace:FONT, fontSize:16, color:MUTED});
+          slide.addText(s.who || (p.ctx.school && p.ctx.school !== '..........' ? p.ctx.school : ''), {x:0.55, y:4.05, w:8.9, h:0.6, align:'right', rtlMode:true, fontFace:FONT, fontSize:13, color:GOLD2});
+        } else {
+          slide.addText(s.kick || '', {x:0.55, y:0.42, w:8.9, h:0.35, align:'right', rtlMode:true, fontFace:FONT, fontSize:12, bold:true, color:GOLD});
+          slide.addText(s.title || '', {x:0.55, y:0.8, w:8.9, h:0.85, align:'right', rtlMode:true, fontFace:FONT, fontSize:23, bold:true, color:INK});
+          const bullets = (s.bullets || []).slice(0, 7).map(b => {
+            const txt = String(b || '').trim();
+            const numbered = /^[0-9\u0660-\u0669]/.test(txt);
+            return {text: (numbered ? '\u200F' : '\u200F• ') + txt, options:{breakLine:true}};
+          });
+          if(bullets.length){
+            slide.addText(bullets, {x:0.55, y:1.72, w:8.9, h:3.25, align:'right', rtlMode:true, fontFace:FONT, fontSize:15, color:INK, valign:'top', lineSpacingMultiple:1.25, paraSpaceAfter:8});
+          }
+        }
+        slide.addText('من تطوير محمود أشرف', {x:5.6, y:5.12, w:3.85, h:0.3, align:'right', rtlMode:true, fontFace:FONT, fontSize:9, color:MUTED});
+        slide.addText('BAC HERO', {x:0.55, y:5.12, w:2.6, h:0.3, align:'left', rtlMode:false, fontFace:FONT, fontSize:9, color:GOLD, charSpacing:1});
+        slide.addText((i + 1) + ' / ' + n, {x:3.3, y:5.12, w:3.4, h:0.3, align:'center', rtlMode:false, fontFace:FONT, fontSize:9, color:MUTED});
+      });
+      const name = String(p.ctx.topic.title || 'عرض تقديمي').replace(/[\\/:*?"<>|]/g, '').slice(0, 70);
+      return pptx.writeFile({fileName: name + ' — عرض تقديمي.pptx'});
+    }).then(() => {
+      restore();
+      toast('اتنزّل ملف PowerPoint — افتحه وعدّل فيه زي ما تحب');
+    }).catch(() => {
+      restore();
+      toast('مش قادر أجهّز PowerPoint دلوقتي — استخدم «حفظ PDF» وهو واقف على العرض.');
+    });
+  }
+
   /* ---------- events ---------- */
   function bind(){
     const on = (id, ev, fn) => { const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
@@ -2433,6 +2599,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     on('newBtn', 'click', newProject);
     on('pdfBtn', 'click', printView);
     on('wordBtn', 'click', exportWord);
+    on('topicSearch', 'input', (e) => { state.q = e.target.value || ''; renderTopics(); });
     on('copyBtn', 'click', copyResearch);
     on('linkBtn', 'click', () => {
       const url = projectLink();
@@ -2528,6 +2695,10 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       }
     });
 
+    document.addEventListener('click', (e) => {
+      if(e.target.closest('#pptxBtn')){ e.preventDefault(); exportPptx(); return; }
+      if(e.target.closest('#papersWordBtn')){ e.preventDefault(); exportWord(); return; }
+    });
     document.addEventListener('keydown', (e) => {
       if(state.view !== 'slides' || !$('#screen-result').classList.contains('active')) return;
       if(e.key === 'ArrowLeft') paintSlide(state.slide + 1);

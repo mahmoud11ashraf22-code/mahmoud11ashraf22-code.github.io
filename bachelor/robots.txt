@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /bachelor/admin/
+
+Sitemap: https://mahmoud11ashraf22-code.github.io/bachelor/sitemap.xml
