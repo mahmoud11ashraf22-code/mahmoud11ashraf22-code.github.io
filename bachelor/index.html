@@ -42,6 +42,8 @@
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP", "category": "free"}
 }
 </script>
+<link rel="preconnect" href="https://mahpay-api.mahmoud11ashraf2.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="https://mahpay-api.mahmoud11ashraf2.workers.dev">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -851,6 +853,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
 
     <p class="credit">من تطوير محمود أشرف</p>
     <p class="fineprint">راجع بحثك مع معلم المادة قبل التسليم، وتحقق من كل مصدر بنفسك.</p>
+    <p class="fineprint"><a href="topics.html" style="color:#f3dca0;text-decoration:underline">شوف كل أفكار البحث في المواد الثمانية</a></p>
   </section>
 
   <!-- ================= TOPICS ================= -->
@@ -2197,6 +2200,10 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   }
 
   function generate(){
+    if(navigator.onLine === false){
+      toast('إنت أوفلاين دلوقتي — الصفحة شغالة، بس تجهيز البحث محتاج نت. أول ما النت يرجع جرّب تاني.');
+      return;
+    }
     syncForm();
     const picked = topic(state.topicId);
     if(!picked) return;
@@ -2721,6 +2728,11 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
   }
 
   function boot(){
+    if('serviceWorker' in navigator){
+      try{
+        window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+      }catch(e){}
+    }
     bindAuth();
     bindPay();
     paintPrices();
