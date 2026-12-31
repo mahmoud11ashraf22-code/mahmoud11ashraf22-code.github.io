@@ -20,7 +20,12 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;line-height:1.8}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 22px;border-bottom:1px solid var(--line);margin-bottom:26px}
+header.top{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px;background:rgba(7,9,13,.94);backdrop-filter:blur(12px)}
+.findbar{position:sticky;top:66px;z-index:5;display:flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 0;background:linear-gradient(180deg,rgba(7,9,13,.96),rgba(7,9,13,.86))}
+.findbar input{flex:1;padding:12px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.4);color:var(--ink);font-family:inherit;font-size:14px;outline:none}
+.findbar input:focus{border-color:var(--gold);background:rgba(0,0,0,.55)}
+.findbar input::placeholder{color:#7c766a}
+.findbar span{font-size:12px;color:var(--gold2);white-space:nowrap;min-width:56px;text-align:left}
 .brand{display:flex;align-items:center;gap:10px}
 .brand b{letter-spacing:2px;color:var(--gold2);font-size:18px}
 .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:0}
@@ -59,6 +64,8 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
   <h1>أفكار بحث البكالوريا ٢٠٢٧ — كل المواد والمواضيع</h1>
   <p class="lead">8 مواد و76 فكرة بحث رسمية للصف الثاني الثانوي (البكالوريا المصرية). دوس على أي فكرة تفتح البحث كامل: بحث موثّق بالمصادر، أوراق الطلاب، عرض تقديمي ١٥ شريحة، وتحميل Word و PDF — مجانًا على حسابك.</p>
   <p class="note">القوائم دي من المصادر الرسمية لكل مادة. البحث الكامل بيتفتح على حساب مجاني، وبنسب كل مصدر في آخر البحث.</p>
+
+  <div class="findbar"><input id="q" type="search" placeholder="دوّر على فكرة بحث… (مثال: الذكاء الاصطناعي، الطاقة، الرواية)" autocomplete="off" aria-label="بحث في أفكار البحث"><span id="qc"></span></div>
 
   <nav class="navchips"><a href="#s-arabic">اللغة العربية</a><a href="#s-english">اللغة الأجنبية الأولى</a><a href="#s-history">التاريخ المصري</a><a href="#s-accounting">المحاسبة</a><a href="#s-french">اللغة الفرنسية</a><a href="#s-math">الرياضيات</a><a href="#s-physics">الفيزياء</a><a href="#s-programming">البرمجة والذكاء الاصطناعي</a></nav>
 
@@ -672,5 +679,27 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
     <p>راجع بحثك مع معلم المادة قبل التسليم، وتحقق من كل مصدر بنفسك.</p>
   </footer>
 </div>
+<script>
+(function(){
+  var q = document.getElementById('q'), qc = document.getElementById('qc');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.sub'));
+  function run(){
+    var v = (q.value || '').trim().toLowerCase(), n = 0;
+    secs.forEach(function(sec){
+      var vis = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll('.tp'), function(li){
+        var hit = !v || li.textContent.toLowerCase().indexOf(v) >= 0;
+        li.style.display = hit ? '' : 'none';
+        if(hit) vis++;
+      });
+      sec.style.display = vis ? '' : 'none';
+      n += vis;
+    });
+    qc.textContent = v ? (n + ' نتيجة') : '';
+  }
+  q.addEventListener('input', run);
+  q.addEventListener('search', run);
+})();
+</script>
 </body>
 </html>
