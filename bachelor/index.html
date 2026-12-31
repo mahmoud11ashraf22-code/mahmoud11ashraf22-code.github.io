@@ -46,8 +46,8 @@
 <link rel="dns-prefetch" href="https://mahpay-api.mahmoud11ashraf2.workers.dev">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#07090d;
@@ -92,6 +92,7 @@ body::after{
 img{max-width:100%}
 button{font-family:inherit;font-size:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit}
+[hidden]{display:none!important}
 h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:800;letter-spacing:-.2px}
 p{margin:0 0 10px}
 a{color:var(--gold2)}
@@ -299,6 +300,9 @@ a{color:var(--gold2)}
 .names{display:grid;gap:9px;margin-top:6px}
 .names label{display:flex;flex-direction:column;gap:5px}
 .names span{font-size:11.5px;color:#b7b0a2}
+.names input{width:100%;padding:12px 14px;border-radius:13px;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.10);font-size:14.5px;outline:none;transition:border-color .18s ease,background .18s ease}
+.names input::placeholder{color:#6d675c;font-size:13px}
+.names input:focus{border-color:var(--gold);background:rgba(0,0,0,.5)}
 
 /* ---------- loading ---------- */
 .loader{padding:70px 10px;text-align:center}
@@ -527,7 +531,8 @@ a{color:var(--gold2)}
 .lock-topic{margin:0 0 16px;font-size:13px;color:var(--gold2);background:rgba(217,180,91,.08);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 .lock-box .btn.ghost{margin-top:12px;width:100%}
 
-.tag.off{color:#0d0b07;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent;font-weight:700}
+.tag{display:inline-block;font-size:11px;line-height:1.9;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.tag.off{color:var(--gold2);background:rgba(217,180,91,.13);border-color:rgba(217,180,91,.34);font-weight:700}
 .tag.sug{color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line2)}
 .src-note{margin:6px 0 14px;font-size:12.5px;color:var(--muted);line-height:1.9}
 
@@ -800,16 +805,12 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
       <p class="pay-who" style="margin:0"><small>مسجل بيه</small><b id="myPhone" dir="ltr">—</b></p>
       <div class="my-stats">
         <div><b id="myCount">٠</b><small>بحث مفتوح</small></div>
-        <div><b id="myCredits">٠</b><small>فتحات متبقية</small></div>
+        <div><b id="myCredits">✓</b><small>مفيش دفع خالص</small></div>
       </div>
     </div>
     <div class="card">
       <div class="card-head"><b>بحوثي المفتوحة</b><small id="myCountLbl"></small></div>
       <div id="myList"></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><b>طلباتي</b><small>اللي مستني موافقة واللي اتفعّل</small></div>
-      <div id="myOrders"></div>
     </div>
     <div class="card">
       <div class="card-head"><b>تغيير كلمة السر</b></div>
@@ -1621,6 +1622,20 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     }).catch(() => paintPrices());
   }
 
+  const CKEY = 'bh_catalog_v1';
+  function catalogFromCache(){
+    try{
+      const raw = localStorage.getItem(CKEY);
+      if(!raw) return null;
+      const o = JSON.parse(raw);
+      if(!o || !o.subjects || !o.subjects.length) return null;
+      return o.subjects;
+    }catch(e){ return null; }
+  }
+  function cacheCatalog(subjects){
+    try{ localStorage.setItem(CKEY, JSON.stringify({t: Date.now(), subjects: subjects})); }catch(e){}
+  }
+
   function loadCatalog(force){
     if(CATALOG && !force) return Promise.resolve(CATALOG);
     return apiFetch('/api/catalog').then(r => {
@@ -1632,6 +1647,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
         if(+r.prices.bundle) PRICES.bundle = +r.prices.bundle;
         if(+r.prices.count) PRICES.count = +r.prices.count;
       }
+      cacheCatalog(CATALOG);
       paintPrices();
       return CATALOG;
     }).catch(() => { if(!CATALOG) CATALOG = []; if(!window.SUBJECTS) window.SUBJECTS = []; return CATALOG; });
@@ -1969,19 +1985,22 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     const nm = $('#myName'), ph = $('#myPhone'), c1 = $('#myCount'), c2 = $('#myCredits');
     if(nm) nm.textContent = ME.name || 'حسابي';
     if(ph) ph.textContent = ME.phone;
-    if(c1) c1.textContent = an((ME.unlocked || []).length);
-    if(c2) c2.textContent = an(ME.credits || 0);
+    const shown = {};
+    (window.SUBJECTS || []).forEach(s => (s.topics || []).forEach(t => { shown[t.id] = 1; }));
+    const openIds = (ME.unlocked || []).filter(id => shown[id]);
+    if(c1) c1.textContent = an(openIds.length);
+    if(c2) c2.textContent = '✓';
 
     const list = $('#myList');
     if(list){
-      const items = (ME.unlocked || []).map(id => {
+      const items = openIds.map(id => {
         const f = topic(id);
         return {id: id, title: f ? f.topic.title : id, subject: f ? f.subject.name : ''};
       });
       list.innerHTML = items.length
         ? items.map(it => '<div class="my-row"><div><b>' + esc(it.title) + '</b><small>' + esc(it.subject) + '</small></div>' +
             '<button class="btn mini primary" data-open="' + esc(it.id) + '" type="button">افتح</button></div>').join('')
-        : '<p class="hint">لسه مفيش بحث مفتوح على حسابك. اختار بحث من المواد، وادفع، وهيتفتح هنا لوحده.</p>';
+        : '<p class="hint">لسه مفيش بحث مفتوح على حسابك. اختار بحث من المواد وهيتفتح على طول — مجاني.</p>';
       const lbl = $('#myCountLbl');
       if(lbl) lbl.textContent = an(items.length) + ' بحث';
     }
@@ -2119,7 +2138,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
           (badgeOf(s) ? '<span class="tag off">' + esc(badgeOf(s)) + '</span>' : '') +
           (t.n_angles ? '<span class="tag off">' + an(t.n_angles) + ' زوايا</span>' : '') +
           (t.qsrc === 'platform' ? '<span class="tag off">أسئلة المنصة</span>' : '') +
-          '<span class="pick">' + (open ? '✓ مفتوح على حسابك' : '🔒 مقفول') + '</span></span>' +
+          '<span class="pick">' + (open ? '✓ مفتوح على حسابك' : (ME ? 'دوس عليه يفتح' : 'مجاني · ادخل يفتح')) + '</span></span>' +
       '</button>';
     }).join('');
     const note = $('#topicNote');
@@ -2736,6 +2755,13 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     bindAuth();
     bindPay();
     paintPrices();
+    const cached = catalogFromCache();
+    if(cached && !CATALOG){
+      CATALOG = cached;
+      window.SUBJECTS = CATALOG.map(s => ({id: s.id, name: s.name, icon: s.icon, desc: s.desc, topics: s.topics || []}));
+      renderSubjectGrid();
+      countUp();
+    }
     bindScroll();
     window.addEventListener('error', () => { try{ toast('حصلت مشكلة غير متوقعة — جرّب تحديث الصفحة.'); }catch(e){} });
     window.addEventListener('offline', () => toast('النت فصل — أول ما يرجع كمّل عادي.'));
@@ -2776,7 +2802,7 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
         }
       }
     }catch(e){}
-    const today = new Date('2026-12-08T00:00:00'), due = new Date('2027-03-29T00:00:00');
+    const today = new Date(), due = new Date('2027-03-29T00:00:00');
     const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const f = $('#projectForm');
     if(f && f.start && !f.start.value) f.start.value = iso(today);
