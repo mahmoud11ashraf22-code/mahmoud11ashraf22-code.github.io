@@ -26,6 +26,8 @@ header.top{position:sticky;top:0;z-index:6;display:flex;align-items:center;justi
 .findbar input:focus{border-color:var(--gold);background:rgba(0,0,0,.55)}
 .findbar input::placeholder{color:#7c766a}
 .findbar span{font-size:12px;color:var(--gold2);white-space:nowrap;min-width:56px;text-align:left}
+.savedchip{border:1px solid rgba(217,180,91,.35);background:rgba(217,180,91,.08);color:#f3dca0;border-radius:999px;padding:9px 13px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.savedchip.on{background:linear-gradient(160deg,rgba(243,220,160,.95),rgba(201,156,60,.95));color:#1b1304;border-color:transparent}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #f3dca0;outline-offset:3px;border-radius:10px}
 mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.6));color:#1b1304;border-radius:3px;padding:0 2px;font-weight:800}
 .tp-empty{margin:22px 0;padding:16px;border:1px dashed rgba(255,255,255,.14);border-radius:14px;text-align:center;color:#a79f8f;font-size:13.5px;line-height:1.8}
@@ -72,7 +74,7 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
   <p class="lead">8 مواد و76 فكرة بحث رسمية للصف الثاني الثانوي (البكالوريا المصرية). دوس على أي فكرة تفتح البحث كامل: بحث موثّق بالمصادر، أوراق الطلاب، عرض تقديمي ١٥ شريحة، وتحميل Word و PDF — مجانًا على حسابك.</p>
   <p class="note">القوائم دي من المصادر الرسمية لكل مادة. البحث الكامل بيتفتح على حساب مجاني، وبنسب كل مصدر في آخر البحث.</p>
 
-  <div class="findbar"><input id="q" type="search" placeholder="دوّر على فكرة بحث… (مثال: الذكاء الاصطناعي، الطاقة، الرواية)" autocomplete="off" aria-label="بحث في أفكار البحث"><span id="qc" aria-live="polite" role="status"></span></div>
+  <div class="findbar"><button id="savedChip" class="savedchip" type="button" hidden aria-pressed="false">★ المحفوظة</button><input id="q" type="search" placeholder="دوّر على فكرة بحث… (مثال: الذكاء الاصطناعي، الطاقة، الرواية)" autocomplete="off" aria-label="بحث في أفكار البحث"><span id="qc" aria-live="polite" role="status"></span></div>
 
   <nav class="navchips"><a href="#s-arabic">اللغة العربية</a><a href="#s-english">اللغة الأجنبية الأولى</a><a href="#s-history">التاريخ المصري</a><a href="#s-accounting">المحاسبة</a><a href="#s-french">اللغة الفرنسية</a><a href="#s-math">الرياضيات</a><a href="#s-physics">الفيزياء</a><a href="#s-programming">البرمجة والذكاء الاصطناعي</a></nav>
 
@@ -704,6 +706,32 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
   Array.prototype.forEach.call(document.querySelectorAll('.tp'), function(li){
     li.setAttribute('data-raw', li.innerHTML);
   });
+  var saved = [];
+  try{ saved = JSON.parse(localStorage.getItem('bh_saved_v1') || '[]'); }catch(e){ saved = []; }
+  if(!Array.isArray(saved)) saved = [];
+  var onlySaved = false;
+  var chip = document.getElementById('savedChip');
+  if(chip && saved.length){
+    chip.hidden = false;
+    chip.textContent = '★ المحفوظة (' + an(saved.length) + ')';
+    chip.addEventListener('click', function(){
+      onlySaved = !onlySaved;
+      chip.classList.toggle('on', onlySaved);
+      chip.setAttribute('aria-pressed', onlySaved ? 'true' : 'false');
+      run();
+    });
+  }
+  function isSavedItem(li){
+    var a = li.querySelector('a');
+    var href = a ? (a.getAttribute('href') || '') : '';
+    var tid = href.split('#/topic/')[1] || '';
+    tid = tid.split(/[?#]/)[0];
+    if(!tid) return false;
+    for(var i = 0; i < saved.length; i++){
+      if(tid === String(saved[i])) return true;
+    }
+    return false;
+  }
   var empty = document.createElement('p');
   empty.className = 'tp-empty';
   empty.hidden = true;
@@ -744,16 +772,19 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
       Array.prototype.forEach.call(sec.querySelectorAll('.tp'), function(li){
         paint(li, v);
         var hit = !v || norm(li.textContent).toLowerCase().indexOf(v) >= 0;
+        if(hit && onlySaved && !isSavedItem(li)) hit = false;
         li.style.display = hit ? '' : 'none';
         if(hit) vis++;
       });
       sec.style.display = vis ? '' : 'none';
       n += vis;
     });
-    qc.textContent = v ? (an(n) + ' نتيجة') : '';
-    if(v && !n){
+    qc.textContent = (v || onlySaved) ? (an(n) + ' نتيجة') : '';
+    if((v || onlySaved) && !n){
       empty.hidden = false;
-      empty.textContent = 'مفيش فكرة بحث فيها «' + q.value.trim() + '». جرّب كلمة أقصر أو مختلفة، أو امسح البحث تشوف كل الأفكار.';
+      empty.textContent = onlySaved && !v
+        ? 'مفيش أفكار محفوظة ظاهرة هنا. افتح المنصة واحفظ أي فكرة بالنجمة ★ وهيظهر هنا.'
+        : 'مفيش فكرة بحث فيها «' + q.value.trim() + '». جرّب كلمة أقصر أو مختلفة، أو امسح البحث تشوف كل الأفكار.';
     } else {
       empty.hidden = true;
     }

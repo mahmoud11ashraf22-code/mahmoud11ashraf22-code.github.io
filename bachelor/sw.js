@@ -1,5 +1,5 @@
 /* BAC HERO — offline shell */
-const V = 'bh-shell-v3';
+const V = 'bh-shell-v4';
 const SHELL = ['./', './index.html', './config.json', './favicon.svg', './manifest.webmanifest', './apple-touch-icon-180.png', './topics.html'];
 
 self.addEventListener('install', (e) => {

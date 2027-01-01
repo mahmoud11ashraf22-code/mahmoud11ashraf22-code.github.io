@@ -26,5 +26,17 @@
       "sizes": "any",
       "type": "image/svg+xml"
     }
+  ],
+  "id": "./",
+  "shortcuts": [
+    {
+      "name": "كل أفكار البحث",
+      "short_name": "الأفكار",
+      "url": "./topics.html",
+      "description": "٧٦ فكرة بحث رسمية في ٨ مواد"
+    }
+  ],
+  "categories": [
+    "education"
   ]
 }
