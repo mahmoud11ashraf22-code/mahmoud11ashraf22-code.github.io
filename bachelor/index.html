@@ -483,6 +483,12 @@ a{color:var(--gold2)}
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- keyboard focus ---------- */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible,[role="button"]:focus-visible{
+  outline:2px solid var(--gold2);outline-offset:3px;border-radius:10px;
+}
+.screen:focus{outline:0}
+
 /* ---------- shared project + back to top ---------- */
 .shared-note{margin:10px 0 0;padding:10px 14px;border:1px dashed rgba(217,180,91,.45);border-radius:14px;background:rgba(217,180,91,.07);font-size:12.5px;color:#d8d2c4;display:flex;flex-wrap:wrap;align-items:center;gap:10px;line-height:1.7}
 .shared-note b{color:#f3dca0}
@@ -2222,13 +2228,13 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
       bindRetry(() => loadCatalog(true).then(() => { renderChips(); renderTopics(); }));
       return;
     }
-    const q = String(state.q || '').trim().toLowerCase();
+    const q = normDigits(state.q || '').trim().toLowerCase();
     const all = s.topics || [];
     const list = all.filter(t => {
       if(state.savedOnly && !isSaved(t.id)) return false;
       if(state.method && t.method_type !== state.method) return false;
       if(!q) return true;
-      return ((t.title || '') + ' ' + (t.summary || '') + ' ' + (t.unit || '') + ' ' + (t.method_type || '') + ' ' + ((t.keywords || []).join(' '))).toLowerCase().indexOf(q) >= 0;
+      return normDigits((t.title || '') + ' ' + (t.summary || '') + ' ' + (t.unit || '') + ' ' + (t.method_type || '') + ' ' + ((t.keywords || []).join(' '))).toLowerCase().indexOf(q) >= 0;
     });
     const cnt = $('#searchCount');
     if(cnt) cnt.textContent = (q || state.method) ? (an(list.length) + ' نتيجة من ' + an(all.length) + ' فكرة') : '';
@@ -2343,6 +2349,9 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
     renderTopics();
   });
 
+  function normDigits(v){
+    return String(v == null ? '' : v).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+  }
   function hiHtml(txt, q){
     const safe = esc(txt);
     if(!q) return safe;
@@ -2352,11 +2361,11 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
   function renderHomeSearch(){
     const box = $('#hsResults'), inp = $('#homeSearch');
     if(!box || !inp) return;
-    const q = String(inp.value || '').trim().toLowerCase();
+    const q = normDigits(inp.value || '').trim().toLowerCase();
     if(q.length < 2){ box.hidden = true; box.innerHTML = ''; return; }
     const hits = [];
     visibleSubjects().forEach(s => (s.topics || []).forEach(t => {
-      const hay = ((t.title || '') + ' ' + (t.summary || '') + ' ' + (t.method_type || '') + ' ' + (t.unit || '')).toLowerCase();
+      const hay = normDigits((t.title || '') + ' ' + (t.summary || '') + ' ' + (t.method_type || '') + ' ' + (t.unit || '')).toLowerCase();
       if(hay.indexOf(q) >= 0) hits.push({s: s, t: t});
     }));
     box.hidden = false;
@@ -2404,6 +2413,8 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
     if(!picked){ toast('اختار فكرة الأول'); return; }
     const d = draftFor(state.topicId);
     if(d) state.form = Object.assign({}, state.form, d);
+    const prof = savedProfile();
+    ['school','admin','teacher','group','classNo'].forEach(k => { if(!state.form[k] && prof[k]) state.form[k] = prof[k]; });
     $('#formPicked').innerHTML = '<div><small>المادة</small><br><b>' + esc(picked.subject.name) + '</b></div>' +
       '<div style="border-inline-start:1px solid rgba(255,255,255,.12);padding-inline-start:10px"><small>الفكرة</small><br><b>' + esc(picked.topic.title) + '</b></div>';
     fillForm();
@@ -2411,11 +2422,21 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
   }
 
   /* ---------- generation ---------- */
+  const PKEY = 'bh_profile_v1';
+  function savedProfile(){
+    try{ const o = JSON.parse(localStorage.getItem(PKEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; }
+  }
+  function saveProfile(){
+    const o = savedProfile();
+    ['school','admin','teacher','group','classNo'].forEach(k => { if(state.form[k] && String(state.form[k]).trim()) o[k] = state.form[k]; });
+    try{ localStorage.setItem(PKEY, JSON.stringify(o)); }catch(e){}
+  }
   function collectForm(){
     const f = $('#projectForm');
     if(!f) return;
     ['school','admin','teacher','group','classNo','start','due'].forEach(k => { if(f[k]) state.form[k] = f[k].value; });
     $$('#studentNames input').forEach(el => { const i = +el.dataset.name; state.form.students[i] = el.value; });
+    saveProfile();
   }
 
   function showPaywall(kind){
