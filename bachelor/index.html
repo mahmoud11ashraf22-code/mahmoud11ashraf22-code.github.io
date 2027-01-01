@@ -711,6 +711,12 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
 .lock-note{font-size:12px;color:#a79f8f;margin:6px 0 0}
 /* ---------- topic search + subject chips + pptx ---------- */
 .subj-chips{margin:2px 0 12px;padding-bottom:6px}
+@media (max-width:600px){
+  .subj-chips{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:6px}
+  .subj-chips .chip{padding:7px 12px;font-size:12.5px}
+}
+mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.6));color:#1b1304;border-radius:4px;padding:0 3px;font-weight:800}
+.hs-count{margin:0;padding:9px 14px;font-size:11.5px;color:var(--gold2);border-bottom:1px solid rgba(255,255,255,.06);font-weight:700}
 .topic-search{position:relative;margin:0 0 12px}
 .home-search{margin:14px 0 4px}
 .home-search input{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line2);background:rgba(0,0,0,.38);color:var(--ink);font-family:inherit;font-size:13.5px;outline:none;transition:border-color .18s,background .18s}
@@ -2232,6 +2238,12 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     });
   }
 
+  function hiHtml(txt, q){
+    const safe = esc(txt);
+    if(!q) return safe;
+    const rx = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    return safe.replace(rx, '<mark class="hl">$1</mark>');
+  }
   function renderHomeSearch(){
     const box = $('#hsResults'), inp = $('#homeSearch');
     if(!box || !inp) return;
@@ -2244,8 +2256,8 @@ body.maint-on .topbar,body.maint-on .steps,body.maint-on #main{display:none!impo
     }));
     box.hidden = false;
     box.innerHTML = hits.length
-      ? hits.slice(0, 8).map(h => '<button type="button" class="hs-item" data-hs-sub="' + esc(h.s.id) + '" data-hs-topic="' + esc(h.t.id) + '"><b>' + esc(h.t.title) + '</b><small>' + esc(h.s.name) + (h.t.method_type ? ' · ' + esc(h.t.method_type) : '') + '</small></button>').join('') +
-        (hits.length > 8 ? '<p class="hint" style="padding:10px 14px;margin:0">فيه ' + an(hits.length - 8) + ' نتيجة كمان — ضيّق البحث أو ادخل المادة.</p>' : '')
+      ? '<p class="hs-count" aria-live="polite">' + an(hits.length) + (hits.length === 1 ? ' نتيجة' : ' نتيجة') + (hits.length > 8 ? ' — أول ' + an(8) + ' بس' : '') + '</p>' + hits.slice(0, 8).map(h => '<button type="button" class="hs-item" data-hs-sub="' + esc(h.s.id) + '" data-hs-topic="' + esc(h.t.id) + '"><b>' + hiHtml(h.t.title || '', q) + '</b><small>' + esc(h.s.name) + (h.t.method_type ? ' · ' + esc(h.t.method_type) : '') + '</small></button>').join('') +
+        (hits.length > 8 ? '<p class="hint" style="padding:10px 14px;margin:0">لو مش لاقيها — ضيّق البحث أو ادخل المادة.</p>' : '')
       : '<p class="hint" style="padding:12px 14px;margin:0">مفيش فكرة بالكلمة دي. جرّب كلمة تانية.</p>';
   }
 

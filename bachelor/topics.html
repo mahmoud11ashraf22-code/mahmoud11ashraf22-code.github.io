@@ -26,6 +26,8 @@ header.top{position:sticky;top:0;z-index:6;display:flex;align-items:center;justi
 .findbar input:focus{border-color:var(--gold);background:rgba(0,0,0,.55)}
 .findbar input::placeholder{color:#7c766a}
 .findbar span{font-size:12px;color:var(--gold2);white-space:nowrap;min-width:56px;text-align:left}
+mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.6));color:#1b1304;border-radius:3px;padding:0 2px;font-weight:800}
+.tp-empty{margin:22px 0;padding:16px;border:1px dashed rgba(255,255,255,.14);border-radius:14px;text-align:center;color:#a79f8f;font-size:13.5px;line-height:1.8}
 .brand{display:flex;align-items:center;gap:10px}
 .brand b{letter-spacing:2px;color:var(--gold2);font-size:18px}
 .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:0}
@@ -69,7 +71,7 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
   <p class="lead">8 مواد و76 فكرة بحث رسمية للصف الثاني الثانوي (البكالوريا المصرية). دوس على أي فكرة تفتح البحث كامل: بحث موثّق بالمصادر، أوراق الطلاب، عرض تقديمي ١٥ شريحة، وتحميل Word و PDF — مجانًا على حسابك.</p>
   <p class="note">القوائم دي من المصادر الرسمية لكل مادة. البحث الكامل بيتفتح على حساب مجاني، وبنسب كل مصدر في آخر البحث.</p>
 
-  <div class="findbar"><input id="q" type="search" placeholder="دوّر على فكرة بحث… (مثال: الذكاء الاصطناعي، الطاقة، الرواية)" autocomplete="off" aria-label="بحث في أفكار البحث"><span id="qc"></span></div>
+  <div class="findbar"><input id="q" type="search" placeholder="دوّر على فكرة بحث… (مثال: الذكاء الاصطناعي، الطاقة، الرواية)" autocomplete="off" aria-label="بحث في أفكار البحث"><span id="qc" aria-live="polite" role="status"></span></div>
 
   <nav class="navchips"><a href="#s-arabic">اللغة العربية</a><a href="#s-english">اللغة الأجنبية الأولى</a><a href="#s-history">التاريخ المصري</a><a href="#s-accounting">المحاسبة</a><a href="#s-french">اللغة الفرنسية</a><a href="#s-math">الرياضيات</a><a href="#s-physics">الفيزياء</a><a href="#s-programming">البرمجة والذكاء الاصطناعي</a></nav>
 
@@ -696,11 +698,49 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
 (function(){
   var q = document.getElementById('q'), qc = document.getElementById('qc');
   var secs = Array.prototype.slice.call(document.querySelectorAll('.sub'));
+  var ARD = '٠١٢٣٤٥٦٧٨٩';
+  function an(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+  Array.prototype.forEach.call(document.querySelectorAll('.tp'), function(li){
+    li.setAttribute('data-raw', li.innerHTML);
+  });
+  var empty = document.createElement('p');
+  empty.className = 'tp-empty';
+  empty.hidden = true;
+  if(secs.length && secs[0].parentNode) secs[0].parentNode.insertBefore(empty, secs[0]);
+
+  function paint(li, v){
+    var prev = li.getAttribute('data-pv');
+    if(prev === null) prev = '';
+    if(prev === v) return;
+    li.innerHTML = li.getAttribute('data-raw');
+    li.setAttribute('data-pv', v);
+    if(!v) return;
+    var walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(t){
+      var txt = t.nodeValue || '', low = txt.toLowerCase(), i = low.indexOf(v);
+      if(i < 0) return;
+      var frag = document.createDocumentFragment(), last = 0;
+      while(i >= 0){
+        if(i > last) frag.appendChild(document.createTextNode(txt.slice(last, i)));
+        var m = document.createElement('mark');
+        m.className = 'hl';
+        m.textContent = txt.slice(i, i + v.length);
+        frag.appendChild(m);
+        last = i + v.length;
+        i = low.indexOf(v, last);
+      }
+      if(last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      if(t.parentNode) t.parentNode.replaceChild(frag, t);
+    });
+  }
+
   function run(){
     var v = (q.value || '').trim().toLowerCase(), n = 0;
     secs.forEach(function(sec){
       var vis = 0;
       Array.prototype.forEach.call(sec.querySelectorAll('.tp'), function(li){
+        paint(li, v);
         var hit = !v || li.textContent.toLowerCase().indexOf(v) >= 0;
         li.style.display = hit ? '' : 'none';
         if(hit) vis++;
@@ -708,7 +748,13 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
       sec.style.display = vis ? '' : 'none';
       n += vis;
     });
-    qc.textContent = v ? (n + ' نتيجة') : '';
+    qc.textContent = v ? (an(n) + ' نتيجة') : '';
+    if(v && !n){
+      empty.hidden = false;
+      empty.textContent = 'مفيش فكرة بحث فيها «' + q.value.trim() + '». جرّب كلمة أقصر أو مختلفة، أو امسح البحث تشوف كل الأفكار.';
+    } else {
+      empty.hidden = true;
+    }
   }
   q.addEventListener('input', run);
   q.addEventListener('search', run);
