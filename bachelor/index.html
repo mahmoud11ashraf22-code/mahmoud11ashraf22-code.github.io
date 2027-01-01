@@ -248,6 +248,7 @@ a{color:var(--gold2)}
 .topic .tfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
 .topic .tag{font-size:11px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 .topic .pick{font-size:11.5px;color:var(--gold2);opacity:0;transition:opacity .2s}
+.linklike{background:none;border:0;color:var(--gold2);font-family:inherit;font-size:inherit;font-weight:800;cursor:pointer;text-decoration:underline;padding:0;margin-inline-start:4px}
 .topic .save{font-size:17px;line-height:1;color:var(--gold2);cursor:pointer;padding:1px 5px 2px;border-radius:9px;opacity:.7;transition:opacity .18s,background .18s;user-select:none}
 .topic .save:hover{opacity:1;background:rgba(217,180,91,.14)}
 .topic .save[aria-pressed="true"]{opacity:1;color:#f3dca0}
@@ -2213,7 +2214,8 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
       grid.innerHTML = '<p class="hint" style="grid-column:1/-1;text-align:center;padding:24px 10px">' +
         (state.savedOnly && !q && !state.method
           ? 'مفيش أفكار محفوظة في ' + esc(s.name) + ' لسه — دوس على ☆ جنب أي فكرة تحفظها وترجع لها في أي وقت.'
-          : 'مفيش فكرة مطابقة في ' + esc(s.name) + '. جرّب كلمة تانية أو شيل الفلتر.') + '</p>';
+          : 'مفيش فكرة مطابقة في ' + esc(s.name) + '. جرّب كلمة تانية أو شيل الفلتر.' +
+            (q ? ' <button class="linklike" type="button" data-allsearch="1">دوّر في كل المواد</button>' : '')) + '</p>';
     } else
     grid.innerHTML = list.map((t, i) => {
       const open = isEntitled(t.id);
@@ -2230,6 +2232,12 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
           '<span class="pick">' + (open ? '✓ مفتوح على حسابك' : (ME ? 'دوس عليه يفتح' : 'مجاني · ادخل يفتح')) + '</span></span>' +
       '</button>';
     }).join('');
+    if(q){
+      $$('#topicGrid .topic').forEach(el => {
+        const t = el.querySelector('.tt'); if(t) paintText(t, q);
+        const m = el.querySelector('.ts'); if(m) paintText(m, q);
+      });
+    }
     const note = $('#topicNote');
     if(note) note.textContent = badgeOf(s)
       ? 'عناوين وأسئلة المادة دي من ' + badgeOf(s).replace('من ', '') + ' بالترتيب. البحث الكامل بيفتح على طول على حسابك.'
@@ -2245,6 +2253,31 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
     return (window.SUBJECTS || []).filter(s => {
       const c = (CATALOG || []).filter(x => x.id === s.id)[0];
       return !c || c.visible !== false;
+    });
+  }
+
+  function paintText(root, q){
+    if(!q || !root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = []; let n;
+    while((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(t => {
+      const txt = t.nodeValue || '';
+      let i = txt.toLowerCase().indexOf(q);
+      if(i < 0) return;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      while(i >= 0){
+        if(i > last) frag.appendChild(document.createTextNode(txt.slice(last, i)));
+        const m = document.createElement('mark');
+        m.className = 'hl';
+        m.textContent = txt.slice(i, i + q.length);
+        frag.appendChild(m);
+        last = i + q.length;
+        i = txt.toLowerCase().indexOf(q, last);
+      }
+      if(last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      if(t.parentNode) t.parentNode.replaceChild(frag, t);
     });
   }
 
@@ -2882,6 +2915,17 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
       }
       const sv = e.target.closest('[data-save]');
       if(sv){ e.preventDefault(); e.stopPropagation(); toggleSaved(sv.getAttribute('data-save')); renderTopics(); return; }
+      const as = e.target.closest('[data-allsearch]');
+      if(as){
+        const qq = String(state.q || '');
+        state.q = '';
+        location.hash = '#/';
+        setTimeout(() => {
+          const i = $('#homeSearch');
+          if(i){ i.value = qq; i.dispatchEvent(new Event('input')); i.focus(); }
+        }, 150);
+        return;
+      }
       const sf = e.target.closest('[data-saved-filter]');
       if(sf){ state.savedOnly = !state.savedOnly; renderTopics(); return; }
       const tp = e.target.closest('[data-topic]');
