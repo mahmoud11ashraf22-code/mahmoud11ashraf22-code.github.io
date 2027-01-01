@@ -483,6 +483,15 @@ a{color:var(--gold2)}
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- shared project + back to top ---------- */
+.shared-note{margin:10px 0 0;padding:10px 14px;border:1px dashed rgba(217,180,91,.45);border-radius:14px;background:rgba(217,180,91,.07);font-size:12.5px;color:#d8d2c4;display:flex;flex-wrap:wrap;align-items:center;gap:10px;line-height:1.7}
+.shared-note b{color:#f3dca0}
+.shared-note .btn{margin-inline-start:auto}
+.tag.shared{background:rgba(217,180,91,.16);color:#f3dca0;border:1px solid rgba(217,180,91,.4)}
+#resTop{position:fixed;bottom:24px;left:14px;z-index:8;width:44px;height:44px;border-radius:999px;border:1px solid var(--line2);background:rgba(7,9,13,.92);color:var(--gold2);font-size:18px;font-weight:900;backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.45);cursor:pointer;display:grid;place-items:center}
+@media (max-width:560px){#resTop{bottom:152px;left:12px;width:40px;height:40px;font-size:16px}}
+@media print{#resTop{display:none!important}}
+
 /* ---------- print ---------- */
 @page{size:A4;margin:0}
 @media print{
@@ -978,12 +987,14 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
 
   <!-- ================= RESULT ================= -->
   <section class="screen wide" id="screen-result">
+  <button id="resTop" type="button" aria-label="أول البحث" hidden>↑</button>
     <div class="result-head">
       <div>
         <p class="where">خلصت — بحثك جاهز. ابدأ من تبويب «البحث»، وبعده أوراق الطلاب والعرض التقديمي.</p>
         <small class="kicker" id="resSubject">—</small>
         <h2 id="resTitle">—</h2>
         <div class="meta" id="resMeta"></div>
+        <div class="shared-note" id="sharedNote" hidden><span><b>ده مشروع مشترك</b> — البيانات والتواريخ اللي فوق صاحب المشروع كتبها. تقدر تعمل نسختك بنفس الفكرة في دقيقة.</span><button class="btn mini primary" type="button" data-home="1">اعمل مشروعك المجاني</button></div>
         <button class="share-link" id="linkBtn" type="button">انسخ لينك المشروع</button>
         <button class="share-link" id="editBtn" type="button" style="margin-inline-start:14px">تعديل بيانات المشروع</button>
       </div>
@@ -1857,6 +1868,18 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
       requestAnimationFrame(tick);
     });
   }
+  let resTopUpd = null;
+  function bindResTop(){
+    const btn = $('#resTop');
+    if(!btn) return;
+    resTopUpd = () => {
+      const onResult = document.querySelector('#screen-result.active');
+      btn.hidden = !(onResult && window.scrollY > 600);
+    };
+    window.addEventListener('scroll', resTopUpd, {passive: true});
+    btn.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+    resTopUpd();
+  }
   function bindScroll(){
     const bar = document.querySelector('.topbar');
     if(!bar) return;
@@ -2520,12 +2543,17 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
       c.school,
       'تسليم ' + c.due
     ];
-    $('#resMeta').innerHTML = chips.map(x => '<span>' + esc(x) + '</span>').join('');
+    const shared = /^#p=/.test(location.hash || '');
+    if(shared) chips.push('مشروع مشترك');
+    $('#resMeta').innerHTML = chips.map(x => '<span' + (x === 'مشروع مشترك' ? ' class="tag shared"' : '') + '>' + esc(x) + '</span>').join('');
+    const sn = $('#sharedNote');
+    if(sn) sn.hidden = !shared;
     renderResearch(); renderPapers(); renderSlides(); renderSite();
     state.view = 'research'; state.slide = 0; state.sitePage = 0;
     $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === 'research'));
     $$('.panel').forEach(el => el.classList.toggle('active', el.id === 'panel-research'));
     show('screen-result');
+    if(resTopUpd) resTopUpd();
   }
 
   const RSKEY = 'bh_reader_scale';
@@ -2915,6 +2943,12 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
       }
       const sv = e.target.closest('[data-save]');
       if(sv){ e.preventDefault(); e.stopPropagation(); toggleSaved(sv.getAttribute('data-save')); renderTopics(); return; }
+      if(e.target.closest('[data-home]')){
+        location.hash = '#/';
+        show('screen-home');
+        window.scrollTo({top:0, behavior:'smooth'});
+        return;
+      }
       const as = e.target.closest('[data-allsearch]');
       if(as){
         const qq = String(state.q || '');
@@ -3029,6 +3063,7 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
       countUp();
     }
     bindScroll();
+    bindResTop();
     window.addEventListener('error', () => { try{ toast('حصلت مشكلة غير متوقعة — جرّب تحديث الصفحة.'); }catch(e){} });
     window.addEventListener('offline', () => toast('النت فصل — أول ما يرجع كمّل عادي.'));
     window.addEventListener('online', () => toast('النت رجع ✓'));
