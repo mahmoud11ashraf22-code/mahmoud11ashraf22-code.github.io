@@ -488,6 +488,9 @@ a{color:var(--gold2)}
 .shared-note b{color:#f3dca0}
 .shared-note .btn{margin-inline-start:auto}
 .tag.shared{background:rgba(217,180,91,.16);color:#f3dca0;border:1px solid rgba(217,180,91,.4)}
+#readBar{position:fixed;top:0;left:0;right:0;height:3px;z-index:41;background:transparent;pointer-events:none}
+#readBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(217,180,91,.9),rgba(243,220,160,.95));transition:width .12s linear;box-shadow:0 0 10px rgba(217,180,91,.5)}
+@media print{#readBar{display:none!important}}
 #resTop{position:fixed;bottom:24px;left:14px;z-index:8;width:44px;height:44px;border-radius:999px;border:1px solid var(--line2);background:rgba(7,9,13,.92);color:var(--gold2);font-size:18px;font-weight:900;backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.45);cursor:pointer;display:grid;place-items:center}
 @media (max-width:560px){#resTop{bottom:152px;left:12px;width:40px;height:40px;font-size:16px}}
 @media print{#resTop{display:none!important}}
@@ -755,6 +758,7 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
+<div id="readBar" aria-hidden="true"><i></i></div>
 
 <header class="topbar">
   <button class="brand" id="brandBtn" type="button">
@@ -1872,9 +1876,15 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
   function bindResTop(){
     const btn = $('#resTop');
     if(!btn) return;
+    const bar = document.querySelector('#readBar i');
     resTopUpd = () => {
       const onResult = document.querySelector('#screen-result.active');
       btn.hidden = !(onResult && window.scrollY > 600);
+      if(bar){
+        if(!onResult){ bar.style.width = '0'; return; }
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 200 ? Math.min(100, Math.round((window.scrollY / h) * 100)) : 0) + '%';
+      }
     };
     window.addEventListener('scroll', resTopUpd, {passive: true});
     btn.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
@@ -2317,6 +2327,14 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
     toast(had ? 'اتشالت من المحفوظة' : 'اتحفظت في ★ المحفوظة');
   }
   document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+    if(e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey){
+      const onHome = document.querySelector('#screen-home.active');
+      const field = onHome ? document.getElementById('homeSearch') : document.getElementById('topicSearch');
+      if(field && field.offsetParent !== null){ e.preventDefault(); field.focus(); field.select && field.select(); }
+      return;
+    }
     if(e.key !== 'Enter' && e.key !== ' ') return;
     const el = e.target && e.target.closest ? e.target.closest('[data-save]') : null;
     if(!el) return;

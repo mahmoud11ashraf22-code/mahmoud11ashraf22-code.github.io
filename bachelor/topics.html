@@ -758,6 +758,24 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
   }
   q.addEventListener('input', run);
   q.addEventListener('search', run);
+  q.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter') return;
+    e.preventDefault();
+    var first = null, items = document.querySelectorAll('.tp');
+    for(var i = 0; i < items.length; i++){
+      if(items[i].style.display !== 'none'){ first = items[i].querySelector('a'); break; }
+    }
+    if(first) first.click();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target || {};
+    var tag = (t.tagName || '').toLowerCase();
+    if(tag === 'input' || tag === 'textarea' || t.isContentEditable) return;
+    e.preventDefault();
+    q.focus();
+    if(q.select) q.select();
+  });
 })();
 </script>
 </body>
