@@ -248,6 +248,9 @@ a{color:var(--gold2)}
 .topic .tfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
 .topic .tag{font-size:11px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 .topic .pick{font-size:11.5px;color:var(--gold2);opacity:0;transition:opacity .2s}
+.topic .save{font-size:17px;line-height:1;color:var(--gold2);cursor:pointer;padding:1px 5px 2px;border-radius:9px;opacity:.7;transition:opacity .18s,background .18s;user-select:none}
+.topic .save:hover{opacity:1;background:rgba(217,180,91,.14)}
+.topic .save[aria-pressed="true"]{opacity:1;color:#f3dca0}
 .topic.on .pick{opacity:1}
 
 /* ---------- sticky bar ---------- */
@@ -1760,7 +1763,7 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
       show('screen-home');
       return;
     }
-    state.subjectId = id; state.topicId = null; state.q = ''; state.method = '';
+    state.subjectId = id; state.topicId = null; state.q = ''; state.method = ''; state.savedOnly = false;
     const qEl = $('#topicSearch'); if(qEl) qEl.value = '';
     const cEl = $('#searchCount'); if(cEl) cEl.textContent = '';
     const s = subjById(id) || {};
@@ -2188,6 +2191,7 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
     const q = String(state.q || '').trim().toLowerCase();
     const all = s.topics || [];
     const list = all.filter(t => {
+      if(state.savedOnly && !isSaved(t.id)) return false;
       if(state.method && t.method_type !== state.method) return false;
       if(!q) return true;
       return ((t.title || '') + ' ' + (t.summary || '') + ' ' + (t.unit || '') + ' ' + (t.method_type || '') + ' ' + ((t.keywords || []).join(' '))).toLowerCase().indexOf(q) >= 0;
@@ -2198,13 +2202,18 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
     if(chipsEl){
       const types = [];
       all.forEach(t => { const m = t.method_type; if(m && types.indexOf(m) < 0) types.push(m); });
-      chipsEl.innerHTML = (types.length > 1
+      const savedN = all.filter(t => isSaved(t.id)).length;
+      chipsEl.innerHTML = '<button class="chip' + (state.savedOnly ? ' on' : '') + '" data-saved-filter="1" type="button">★ المحفوظة' + (savedN ? ' (' + an(savedN) + ')' : '') + '</button>' +
+        (types.length > 1
         ? '<button class="chip' + (!state.method ? ' on' : '') + '" data-method="" type="button">كل الأفكار</button>' +
           types.map(m => '<button class="chip' + (state.method === m ? ' on' : '') + '" data-method="' + esc(m) + '" type="button">' + esc(m) + '</button>').join('')
         : '');
     }
     if(!list.length){
-      grid.innerHTML = '<p class="hint" style="grid-column:1/-1;text-align:center;padding:24px 10px">مفيش فكرة مطابقة في ' + esc(s.name) + '. جرّب كلمة تانية أو شيل الفلتر.</p>';
+      grid.innerHTML = '<p class="hint" style="grid-column:1/-1;text-align:center;padding:24px 10px">' +
+        (state.savedOnly && !q && !state.method
+          ? 'مفيش أفكار محفوظة في ' + esc(s.name) + ' لسه — دوس على ☆ جنب أي فكرة تحفظها وترجع لها في أي وقت.'
+          : 'مفيش فكرة مطابقة في ' + esc(s.name) + '. جرّب كلمة تانية أو شيل الفلتر.') + '</p>';
     } else
     grid.innerHTML = list.map((t, i) => {
       const open = isEntitled(t.id);
@@ -2213,7 +2222,8 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
         (t.unit ? '<span class="unit">الوحدة: ' + esc(t.unit) + '</span>' : '') +
         (t.variables ? '<span class="unit">المتغير المستقل: ' + esc(t.variables.independent) + ' · المتغير التابع: ' + esc(t.variables.dependent) + '</span>' : '') +
         '<span class="ts">' + esc(t.summary) + '</span>' +
-        '<span class="tfoot"><span class="tag">' + esc(t.method_type || s.name) + '</span>' +
+        '<span class="tfoot"><span class="save" role="button" tabindex="0" data-save="' + t.id + '" aria-label="' + (isSaved(t.id) ? 'شيل من المحفوظة' : 'احفظ الفكرة في المحفوظة') + '" aria-pressed="' + (isSaved(t.id) ? 'true' : 'false') + '">' + (isSaved(t.id) ? '★' : '☆') + '</span>' +
+          '<span class="tag">' + esc(t.method_type || s.name) + '</span>' +
           (badgeOf(s) ? '<span class="tag off">' + esc(badgeOf(s)) + '</span>' : '') +
           (t.n_angles ? '<span class="tag off">' + an(t.n_angles) + ' زوايا</span>' : '') +
           (t.qsrc === 'platform' ? '<span class="tag off">أسئلة المنصة</span>' : '') +
@@ -2237,6 +2247,27 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
       return !c || c.visible !== false;
     });
   }
+
+  /* ---------- المحفوظة (favorites) ---------- */
+  const SKEY = 'bh_saved_v1';
+  function savedIds(){
+    try{ const a = JSON.parse(localStorage.getItem(SKEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+  }
+  function isSaved(id){ return savedIds().indexOf(id) >= 0; }
+  function toggleSaved(id){
+    const a = savedIds(), had = a.indexOf(id) >= 0;
+    const next = had ? a.filter(x => x !== id) : a.concat([id]);
+    try{ localStorage.setItem(SKEY, JSON.stringify(next)); }catch(e){}
+    toast(had ? 'اتشالت من المحفوظة' : 'اتحفظت في ★ المحفوظة');
+  }
+  document.addEventListener('keydown', (e) => {
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target && e.target.closest ? e.target.closest('[data-save]') : null;
+    if(!el) return;
+    e.preventDefault();
+    toggleSaved(el.getAttribute('data-save'));
+    renderTopics();
+  });
 
   function hiHtml(txt, q){
     const safe = esc(txt);
@@ -2849,6 +2880,10 @@ mark.hl{background:linear-gradient(180deg,rgba(243,220,160,.9),rgba(217,180,91,.
         location.hash = '#/subject/' + sub.dataset.sub;
         return;
       }
+      const sv = e.target.closest('[data-save]');
+      if(sv){ e.preventDefault(); e.stopPropagation(); toggleSaved(sv.getAttribute('data-save')); renderTopics(); return; }
+      const sf = e.target.closest('[data-saved-filter]');
+      if(sf){ state.savedOnly = !state.savedOnly; renderTopics(); return; }
       const tp = e.target.closest('[data-topic]');
       if(tp){ state.topicId = tp.dataset.topic; renderTopics(); return; }
       const hs = e.target.closest('[data-hs-topic]');
